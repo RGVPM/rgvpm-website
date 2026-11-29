@@ -119,8 +119,9 @@ export const BUILD_FEE = 399;
 
 /** The monthly plans and add-ons — single source of truth for pricing schema and llms.txt. */
 export const PLANS = [
-  { name: "Plant the Flag (website)", price: 397, description: "A custom website built, hosted, and maintained for you, plus one inbox for every lead and automatic text and email follow-up. One-time $399 build fee, waived with any add-on. Every add-on builds on this." },
+  { name: "Plant the Flag (website)", price: 397, description: "A custom website built, hosted, and maintained for you, plus one inbox for every lead and automatic text and email follow-up. AI-ready setup included: business details marked up for AI tools, ChatGPT listing claimed, same info on Google, Bing and Apple. One-time $399 build fee, waived with any add-on. Every add-on builds on this." },
   { name: "Local SEO & Google Profile add-on", price: 297, description: "Google Business Profile built out, city and service pages, on-page cleanup, monthly content and a monthly report." },
+  { name: "AI Visibility add-on", price: 197, description: "Your listings on ChatGPT, Google, Bing and Apple claimed and fixed. Your website fixed so AI tools can read it. The same customer questions checked every month in ChatGPT, Google's AI answers and more. One new service page or FAQ a month, and a monthly report on where you showed up in those checks and what changed." },
   { name: "Content Crew add-on", price: 297, description: "You shoot, we edit: 1 reel and 1 branded creative a week, plus stories. Also sold on its own." },
   { name: "Full Service Social add-on", price: 1497, description: "2 reels and 1 post a week, unlimited stories, a monthly on-site shoot; we post and answer DMs. Also sold on its own." },
   { name: "Ads Management add-on", price: 497, description: "Google or Meta ads built and managed for you. Ad spend is billed by Google and Meta directly." },
@@ -146,6 +147,7 @@ export const PRICING_TERMS = [
   "Every plan and add-on is month-to-month. No long-term contracts.",
   "Ad spend is not included. Google and Meta bill it to you directly; the Ads Management add-on covers running the campaigns.",
   "Content Crew and Full Service Social are also sold on their own, without the website.",
+  "AI Visibility does not promise a spot in ChatGPT or any AI answer. Each month we check the same questions and report what we found.",
   "We no longer sell bundles to new clients. Existing Build the Machine and Own the Market clients keep their plans and prices.",
 ] as const;
 

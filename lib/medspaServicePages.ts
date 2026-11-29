@@ -42,6 +42,7 @@ export type MedspaServicePage = {
 
 const WEBSITE = PLANS[0];
 const SEO = planPrice("Local SEO & Google Profile add-on");
+const AI_VIS = planPrice("AI Visibility add-on");
 const ADS = planPrice("Ads Management add-on");
 const CREW = planPrice("Content Crew add-on");
 const FULL = planPrice("Full Service Social add-on");
@@ -84,7 +85,7 @@ export const MEDSPA_SERVICE_PAGES: Record<MedspaServiceSlug, MedspaServicePage> 
         { icon: "target", title: "A page per treatment", text: "Each treatment gets its own page: what it is, who it's for, what to expect and how to book." },
         { icon: "bolt", title: "Fast on phones", text: "Most clients find you on a phone. We build for phones first and keep pages fast." },
         { icon: "chat", title: "One lead inbox", text: "Forms, calls and texts land in one inbox, with missed-call text back and automatic email and text follow-up." },
-        { icon: "cpu", title: "Ready for Google and AI", text: "LocalBusiness and FAQ schema and clean titles, so Google and AI tools can read your site." },
+        { icon: "cpu", title: "Ready for Google and AI", text: "LocalBusiness and FAQ schema and clean titles, so Google and AI tools can read your site. We claim your ChatGPT listing and put the same info on Google, Bing and Apple." },
       ],
     },
     pricing: {
@@ -205,7 +206,7 @@ export const MEDSPA_SERVICE_PAGES: Record<MedspaServiceSlug, MedspaServicePage> 
       { q: "How long does med spa SEO take to work?", a: "Local SEO usually takes 60 to 90 days to start showing real movement, and it keeps building after that. Google profile changes can move sooner. Busy markets take longer." },
       { q: "Can you guarantee my med spa ranks first on Google?", a: "No. Nobody controls Google's rankings, so no honest agency can promise a spot. We can promise the work: a built-out profile, strong treatment pages, monthly content and a clear report." },
       { q: "What's the difference between SEO and a Google Business Profile?", a: "Your Google Business Profile is the listing that shows up in the map results. SEO is the bigger job: the profile plus your website pages, content and code. Our add-on covers both." },
-      { q: "Does med spa SEO help with ChatGPT and AI search?", a: "It helps. AI tools read the same pages and schema that Google does. Clear treatment pages, FAQ answers and business details make it easier for them to understand your practice. Our free ScanRank tool scores how ready your site is." },
+      { q: "Does med spa SEO help with ChatGPT and AI search?", a: `It helps. AI tools read the same pages and schema that Google does. Clear treatment pages, FAQ answers and business details make it easier for them to understand your practice. Our free ScanRank tool scores how ready your site is. For monthly checks in ChatGPT and Google's AI answers, add AI Visibility for ${usd(AI_VIS)}/mo.` },
       { q: "Is there a contract?", a: "No. The SEO add-on and the website are both month-to-month. You can cancel any time." },
     ],
     offers: ["Plant the Flag (website)", "Local SEO & Google Profile add-on"],

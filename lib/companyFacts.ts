@@ -38,6 +38,7 @@ function plan(name: (typeof PLANS)[number]["name"]) {
 
 const base = PLANS[0];
 const seo = plan("Local SEO & Google Profile add-on");
+const aiVis = plan("AI Visibility add-on");
 const crew = plan("Content Crew add-on");
 const social = plan("Full Service Social add-on");
 const ads = plan("Ads Management add-on");
@@ -121,6 +122,7 @@ export const COMPANY_FACT_GROUPS: FactGroup[] = [
       },
       { q: "What is included in the website plan?", a: `${base.name}: ${base.description}` },
       { q: "What is included in Local SEO & Google Profile?", a: seo.description },
+      { q: "What is included in AI Visibility?", a: aiVis.description },
       { q: "What is included in Content Crew?", a: crew.description },
       { q: "What is included in Full Service Social?", a: social.description },
       { q: "What is included in Ads Management?", a: ads.description },

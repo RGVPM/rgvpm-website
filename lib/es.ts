@@ -55,6 +55,7 @@ export const ES_PLANS = [
       "Hosting y mantenimiento incluidos",
       "Mensaje de texto automático cuando pierde una llamada",
       "Recordatorios de citas y campañas por texto y correo",
+      "Listo para IA: datos de su negocio marcados para herramientas de IA, perfil en ChatGPT reclamado y la misma información en Google, Bing y Apple",
     ],
   },
   {
@@ -62,6 +63,13 @@ export const ES_PLANS = [
     name: "Local SEO y Perfil de Google",
     price: price("Local SEO & Google Profile add-on"),
     text: "Su Perfil de Negocio de Google completo, páginas por ciudad y por servicio, mejoras en su sitio, contenido mensual y un reporte cada mes.",
+    bullets: [],
+  },
+  {
+    tier: "Complemento",
+    name: "Visibilidad en IA",
+    price: price("AI Visibility add-on"),
+    text: "Sus perfiles en ChatGPT, Google, Bing y Apple reclamados y corregidos, y su sitio arreglado para que las herramientas de IA lo puedan leer. Cada mes revisamos las mismas preguntas de clientes en ChatGPT, las respuestas de IA de Google y más. Una página de servicio o pregunta frecuente nueva al mes y un reporte mensual.",
     bullets: [],
   },
   {
@@ -159,11 +167,11 @@ export const ES_PRECIOS = {
 
 export const ES_PRECIOS_INTRO = {
   heading: "¿Cuánto cuesta una agencia de marketing digital?",
-  answer: `Con nosotros, todo empieza con un sitio web a la medida por ${money(ES_BASE_PRICE)} al mes, que ya incluye su bandeja de prospectos y seguimiento automático por texto y correo. Después agrega solo lo que necesita: SEO local, contenido, redes sociales o anuncios, desde ${money(ES_ADDON_FROM)} al mes cada uno.`,
+  answer: `Con nosotros, todo empieza con un sitio web a la medida por ${money(ES_BASE_PRICE)} al mes, que ya incluye su bandeja de prospectos y seguimiento automático por texto y correo. Después agrega solo lo que necesita: SEO local, visibilidad en IA, contenido, redes sociales o anuncios, desde ${money(ES_ADDON_FROM)} al mes cada uno.`,
 };
 
 export const ES_PRECIOS_FAQS = [
-  { q: "¿Cómo funcionan sus precios?", a: `Todo plan empieza con un sitio web: Plant the Flag, ${money(ES_BASE_PRICE)} al mes, con su bandeja de prospectos y seguimiento automático por texto y correo. De ahí agrega solo los trabajos que quiere delegar: Local SEO y Perfil de Google (${money(price("Local SEO & Google Profile add-on"))} al mes), Content Crew (${money(price("Content Crew add-on"))} al mes) o Full Service Social (${money(price("Full Service Social add-on"))} al mes), y Manejo de Anuncios (${money(price("Ads Management add-on"))} al mes).` },
+  { q: "¿Cómo funcionan sus precios?", a: `Todo plan empieza con un sitio web: Plant the Flag, ${money(ES_BASE_PRICE)} al mes, con su bandeja de prospectos y seguimiento automático por texto y correo. De ahí agrega solo los trabajos que quiere delegar: Local SEO y Perfil de Google (${money(price("Local SEO & Google Profile add-on"))} al mes), Visibilidad en IA (${money(price("AI Visibility add-on"))} al mes), Content Crew (${money(price("Content Crew add-on"))} al mes) o Full Service Social (${money(price("Full Service Social add-on"))} al mes), y Manejo de Anuncios (${money(price("Ads Management add-on"))} al mes).` },
   { q: "¿Hay un cargo de construcción?", a: "Solo si contrata el sitio web solo: un cargo único de $399 que cubre el diseño y la construcción de su sitio. Si agrega cualquier complemento, ese cargo no se cobra. No hay cargos de instalación ni de activación." },
   { q: "¿Tengo que firmar un contrato largo?", a: "No. Todos los planes y complementos son mes a mes. Preferimos ganarnos su confianza cada mes en vez de amarrarlo con un contrato." },
   { q: "¿La inversión en anuncios sale de la mensualidad?", a: "No. El complemento de Manejo de Anuncios cubre el manejo de sus campañas. La inversión en anuncios la paga usted: Google y Meta le cobran directamente, y nosotros la manejamos." },

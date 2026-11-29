@@ -12,7 +12,7 @@ const BOOKING = "https://api.rgvperformancemarketing.com/widget/bookings/rgvpmdi
 /** The build fee applies to the website on its own; any add-on waives it. */
 const BASE = { name: "Plant the Flag", price: 397, buildFee: 399 };
 
-type AddonId = "seo" | "content" | "social" | "ads";
+type AddonId = "seo" | "ai" | "content" | "social" | "ads";
 
 const ADDONS: { id: AddonId; name: string; price: number; text: string }[] = [
   {
@@ -20,6 +20,12 @@ const ADDONS: { id: AddonId; name: string; price: number; text: string }[] = [
     name: "Local SEO & Google Profile",
     price: 297,
     text: "Google Business Profile built out, city and service pages, monthly content and a report.",
+  },
+  {
+    id: "ai",
+    name: "AI Visibility",
+    price: 197,
+    text: "Listings fixed on ChatGPT, Google, Bing and Apple. Monthly AI checks, 1 new page or FAQ and a report.",
   },
   {
     id: "content",
@@ -301,6 +307,7 @@ export default function PricingPlans() {
               "Instant ping when a new lead comes in, text and email back from your phone",
               "Follow-up on autopilot: missed-call text back, email and text campaigns, appointment reminders",
               "Mobile-first and bilingual if you need it",
+              "AI-ready setup: business details marked up for AI tools, ChatGPT listing claimed, same info on Google, Bing and Apple",
               "We keep it live and patched so you don't babysit WordPress",
             ]}
             ctaLabel="Get Started →"
