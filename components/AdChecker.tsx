@@ -345,6 +345,7 @@ function ResultCard({ f, tone }: { f: Flag; tone: "fail" | "tip" }) {
               <span key={i}>
                 {i > 0 && ", "}
                 <mark className={`adc-mark adc-mark--${f.severity}`}>{m.text}</mark>
+                {m.means && <> (looks like &ldquo;{m.means}&rdquo;)</>}
               </span>
             ))}
           </p>
