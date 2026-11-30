@@ -10,6 +10,7 @@ import { ES_PATHS, esAlternates } from "@/lib/es";
 import { TEXAS_CITIES } from "@/lib/texasMedspa";
 import { VS_PAGES, GUIDE_PATH } from "@/lib/vsPages";
 import { MEDSPA_SERVICE_LIST } from "@/lib/medspaServicePages";
+import { FREE_TEMPLATES, FREE_TOOLS_PATH, templatePath } from "@/lib/freeTemplates";
 
 /**
  * Last real content update for non-blog pages. Bump this by hand when page
@@ -33,6 +34,8 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/research/texas-med-spa-website-report-2026": "2026-11-22",
   "/scanrank": "2026-11-22",
   "/med-spa-ad-checker": "2026-11-25",
+  [FREE_TOOLS_PATH]: "2026-11-29",
+  ...Object.fromEntries(FREE_TEMPLATES.map((t) => [templatePath(t.slug), "2026-11-29"])),
   "/areas-we-serve": "2026-11-22",
   "/built-by-rgvpm": "2026-11-22",
   "/company-facts": "2026-11-22",
@@ -58,6 +61,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/research/texas-med-spa-website-report-2026",
     "/scanrank",
     "/med-spa-ad-checker",
+    // Free tools hub + the four email-gated templates (lib/freeTemplates.ts).
+    FREE_TOOLS_PATH,
+    ...FREE_TEMPLATES.map((t) => templatePath(t.slug)),
     "/areas-we-serve",
     // Texas metro med spa pages (lib/texasMedspa.ts).
     ...TEXAS_CITIES.map((c) => c.path),

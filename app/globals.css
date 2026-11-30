@@ -3274,3 +3274,111 @@ a.rg-contact-value:hover { color: var(--blue-ink); }
   .rg-built-list li { grid-template-columns: 1fr; gap: 4px; }
   .rg-built-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s4); max-width: 400px; }
 }
+
+/* ── Free tools (/free-tools and its templates) ──────────────────
+   The unlock card reuses the ScanRank gate styles (.avc-unlock, .avc-lead-form).
+   ─────────────────────────────────────────────────────────────── */
+.ft-wrap { max-width: 880px; }
+.ft-band-tight { padding-block: var(--section-y-tight); }
+.ft-steps { list-style: decimal; margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 70ch; }
+.ft-steps li { font-size: 16.5px; line-height: 1.65; color: var(--navy); padding-left: 4px; }
+.ft-steps li::marker { color: var(--blue-ink); font-weight: 700; }
+.ft-intro { font-size: 17px; line-height: 1.7; color: var(--navy); margin: 0 0 var(--s5); max-width: 70ch; }
+.ft-h2 { font-size: clamp(30px, 3.4vw, 44px); color: var(--navy); margin: 0 0 var(--s3); }
+.ft-group-title { font-size: clamp(26px, 2.8vw, 34px); color: var(--navy); margin: var(--s7) 0 var(--s4); }
+.ft-block {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: clamp(18px, 3vw, 28px); margin: 0 0 var(--s4); min-width: 0;
+}
+.ft-kicker {
+  display: block; margin: 0 0 6px; font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-ink);
+}
+.ft-block h3 { font-size: 19px; font-weight: 700; color: var(--navy); margin: 0 0 10px; line-height: 1.3; }
+.ft-block p, .ft-block li { font-size: 15.5px; line-height: 1.65; color: var(--muted); }
+.ft-block p { margin: 0 0 10px; }
+.ft-block ul { list-style: disc; margin: 0 0 12px; padding-left: 1.2em; }
+.ft-block li + li { margin-top: 4px; }
+.ft-block li::marker { color: var(--blue-ink); }
+.ft-block strong { color: var(--navy); font-weight: 600; }
+.ft-note {
+  font-size: 15px; line-height: 1.6; color: var(--navy); margin: 0 0 var(--s5); padding: 14px 16px;
+  background: #fff; border-left: 4px solid var(--orange); border-radius: 0 10px 10px 0; max-width: 72ch;
+}
+.ft-note--blue { border-left-color: var(--blue); background: var(--blue-wash); }
+/* Copy blocks */
+.ft-copy { margin: 12px 0 4px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--cream); min-width: 0; }
+.ft-copy-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--border);
+}
+.ft-copy-label {
+  font-family: var(--font-dm-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted); min-width: 0; overflow-wrap: anywhere;
+}
+.ft-copy-btn {
+  flex-shrink: 0; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--blue);
+  background: var(--blue); color: #fff; font-family: var(--font-dm-sans), sans-serif; font-weight: 700;
+  font-size: 14px; cursor: pointer; transition: background var(--t-fast) var(--ease);
+}
+.ft-copy-btn:hover { background: var(--blue-deep); }
+.ft-copy-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.ft-copy-text {
+  padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15.5px; line-height: 1.65; color: var(--navy);
+}
+.ft-fill { background: var(--blue-wash); color: var(--blue-ink); border-radius: 4px; padding: 0 3px; font-weight: 600; }
+.ft-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The gate: locked part stays in the HTML, clipped with a fade */
+.ft-gated { position: relative; max-height: 420px; overflow: hidden; }
+.ft-gated::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 260px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(253,248,236,0) 0%, rgba(253,248,236,0.92) 60%, var(--cream) 100%);
+}
+.ft-gated > * { filter: blur(0.6px); }
+.ft-gated--open { max-height: none; overflow: visible; }
+.ft-gated--open::after { display: none; }
+.ft-gated--open > * { filter: none; }
+.ft-unlock { margin: var(--s4) 0 0; }
+.ft-unlock-done { margin: var(--s4) 0; }
+/* Cross-links */
+.ft-more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ft-more-link {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 20px; text-decoration: none;
+  border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--cream);
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-med) var(--ease);
+}
+.ft-more-link:hover { border-color: var(--blue); transform: translateY(-2px); }
+.ft-more-link strong { font-size: 16.5px; color: var(--navy); }
+.ft-more-link span { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+/* Hub cards: a small "type" line under the title, upright (no italics) */
+.ft-card-type { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--blue-ink); }
+/* GBP checklist */
+.ft-progress {
+  position: sticky; top: 92px; z-index: 5; display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px; margin: 0 0 var(--s5); background: var(--navy); color: var(--cream); border-radius: var(--r-md);
+  box-shadow: 0 12px 30px -18px rgba(16,34,63,0.6);
+}
+.ft-progress-count { font-weight: 700; font-size: 16px; white-space: nowrap; }
+.ft-progress-bar { flex: 1 1 60px; min-width: 60px; height: 8px; border-radius: 999px; background: rgba(253,248,236,0.2); overflow: hidden; }
+.ft-progress-bar span { display: block; height: 100%; background: var(--blue); border-radius: 999px; transition: width var(--t-med) var(--ease); }
+.ft-progress-reset {
+  flex-shrink: 0; background: none; border: 1px solid rgba(253,248,236,0.5); color: var(--cream); border-radius: 999px;
+  min-height: 36px; padding: 0 14px; font-family: var(--font-dm-sans), sans-serif; font-weight: 600; font-size: 13.5px; cursor: pointer;
+}
+.ft-progress-reset:hover { background: rgba(253,248,236,0.12); }
+.ft-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ft-check { background: #fff; border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 14px; }
+.ft-check:has(input:checked) { border-color: var(--blue); background: #F3F9FE; }
+.ft-check-row { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; min-height: 32px; }
+.ft-check-row input { width: 22px; height: 22px; margin: 1px 0 0; flex-shrink: 0; accent-color: var(--blue); cursor: pointer; }
+.ft-check-row span { font-size: 15.5px; line-height: 1.5; color: var(--navy); font-weight: 600; }
+.ft-check:has(input:checked) .ft-check-row span { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(16,34,63,0.35); }
+.ft-check details { margin: 6px 0 0 34px; }
+.ft-check summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--blue-ink); min-height: 28px; display: inline-flex; align-items: center; }
+.ft-check details p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.ft-group-count { font-family: var(--font-dm-mono), ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: var(--muted); margin-left: 10px; font-weight: 400; }
+@media (max-width: 720px) {
+  .ft-more { grid-template-columns: 1fr; }
+  .ft-progress { top: 88px; gap: 10px; padding: 12px 14px; }
+  .ft-copy-head { padding-left: 12px; }
+}

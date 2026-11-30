@@ -9,6 +9,7 @@ import { TEXAS_CITIES } from "@/lib/texasMedspa";
 import { VS_PAGES, GUIDE_PATH } from "@/lib/vsPages";
 import { MEDSPA_SERVICE_LIST } from "@/lib/medspaServicePages";
 import { COMPANY_FACTS_UPDATED } from "@/lib/companyFacts";
+import { FREE_TEMPLATES, FREE_TOOLS_PATH, templatePath } from "@/lib/freeTemplates";
 
 /**
  * /llms.txt — a Markdown brief for AI assistants and answer engines
@@ -97,6 +98,11 @@ export function GET() {
     lines.push("");
   }
 
+  lines.push("## Free tools and templates for med spas");
+  lines.push(`All free tools on one page: [Free Tools for Med Spas](${u(FREE_TOOLS_PATH)}). ScanRank and the Med Spa Ad Checker are listed under Services. Each template shows its first part to everyone; the rest opens after a short name and email form.`);
+  for (const t of FREE_TEMPLATES) lines.push(`- [${t.title}](${u(templatePath(t.slug))}): ${t.description}`);
+  lines.push("");
+
   lines.push("## Original research");
   lines.push(`- [The Texas Med Spa Website Report 2026](${u("/research/texas-med-spa-website-report-2026")}): Aggregate results from a November 2026 scan of 686 med spa and aesthetic practice homepages, mostly in Texas: online booking, tap-to-call, text and chat, schema, llms.txt, AI crawler rules, reviews and published prices, with methodology.`);
   lines.push("");
@@ -134,6 +140,7 @@ export function GET() {
   for (const v of VS_PAGES) lines.push(`- [${v.metaTitle}](${u(v.path)}): ${v.description}`);
   lines.push(`- [ScanRank: AI readiness score for med spas](${u("/scanrank")})`);
   lines.push(`- [Med Spa Ad Checker: will Meta reject your ad?](${u("/med-spa-ad-checker")})`);
+  lines.push(`- [Free Tools for Med Spas](${u(FREE_TOOLS_PATH)})`);
   lines.push(`- [Areas We Serve](${u("/areas-we-serve")})`);
   lines.push(`- [About](${u("/about")})`);
   lines.push(`- [Company Facts](${u("/company-facts")}): short, quotable answers about RGV Performance Marketing, updated ${COMPANY_FACTS_UPDATED}`);
