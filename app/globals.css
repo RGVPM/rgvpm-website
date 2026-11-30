@@ -2582,6 +2582,7 @@ a:hover > .rg-brandmark img,
 /* About "coming soon": content stays in the HTML, blurred and inert */
 .rg-soon { position: relative; }
 .rg-soon-blur { filter: blur(9px); user-select: none; pointer-events: none; }
+.rg-soon-blur img { filter: blur(14px); }
 .rg-soon-pin {
   position: sticky;
   top: 30vh;
