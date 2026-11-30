@@ -108,7 +108,7 @@ export function GET() {
   lines.push("");
 
   lines.push("## Med spa marketing in Texas metros");
-  lines.push("Remote service from Harlingen (no office in these cities). Each page covers the local market (U.S. Census figures) and Texas Medical Board rules on cosmetic procedures.");
+  lines.push("Based in Harlingen, in the Rio Grande Valley; other metros are served remotely (no office in those cities). Each page covers the local market (U.S. Census figures) and Texas Medical Board rules on cosmetic procedures. The McAllen and Brownsville pages add Rio Grande Valley results from The Texas Med Spa Website Report 2026.");
   for (const c of TEXAS_CITIES) lines.push(`- [${c.metaTitle}](${u(c.path)}): ${c.metaDescription}`);
   lines.push("");
 

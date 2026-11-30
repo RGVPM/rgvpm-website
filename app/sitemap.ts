@@ -24,7 +24,7 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/": "2026-11-22",
   "/about": "2026-11-22",
   "/pricing": "2026-11-22",
-  "/medspa-marketing": "2026-11-25",
+  "/medspa-marketing": "2026-11-30",
   "/growth99-alternatives": "2026-11-22",
   "/med-spa-marketing-agency-pricing": "2026-11-22",
   [GUIDE_PATH]: "2026-11-25",
@@ -33,10 +33,10 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/research/texas-med-spa-website-report-2026": "2026-11-22",
   "/scanrank": "2026-11-22",
   "/med-spa-ad-checker": "2026-11-25",
-  "/areas-we-serve": "2026-11-22",
+  "/areas-we-serve": "2026-11-30",
   "/built-by-rgvpm": "2026-11-22",
   "/company-facts": "2026-11-22",
-  ...Object.fromEntries(TEXAS_CITIES.map((c) => [c.path, "2026-11-22"])),
+  ...Object.fromEntries(TEXAS_CITIES.map((c) => [c.path, c.slug === "mcallen" || c.slug === "brownsville" ? "2026-11-30" : "2026-11-22"])),
   ...Object.fromEntries(MEDSPA_SERVICE_LIST.map((p) => [p.path, p.slug === "website" ? "2026-11-25" : "2026-11-22"])),
 };
 

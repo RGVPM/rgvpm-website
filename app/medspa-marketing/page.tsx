@@ -236,7 +236,7 @@ export default function MedspaMarketingPage() {
               <span className="rg-pill">Texas</span>
               <h2 className="rg-display rg-svc-h2">Med Spa Marketing Across Texas</h2>
               <p style={{ fontSize: 16, color: "var(--muted)", lineHeight: 1.7, marginTop: 14 }}>
-                We&apos;re based in Harlingen and work with practices in every big Texas metro, remotely. Each page covers that market and the Texas Medical Board rules that shape your marketing.
+                We&apos;re based in Harlingen, in the Rio Grande Valley, and work with practices in every big Texas metro. Each page covers that market and the Texas Medical Board rules that shape your marketing.
               </p>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }} className="svc-grid-responsive">
