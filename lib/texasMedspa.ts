@@ -2,9 +2,15 @@ import type { IconName } from "@/components/Icon";
 
 // Texas metro med spa marketing pages, added 2026-11-22 (Derrick-approved):
 // /med-spa-marketing-houston-tx, -san-antonio-tx, -dallas-tx, -austin-tx.
+// Rio Grande Valley pages added 2026-11-30 (90-day plan week 9): /med-spa-marketing-mcallen-tx
+// (Hidalgo County) and /med-spa-marketing-brownsville-tx (Cameron County, home base Harlingen).
 //
 // Rules for anyone editing these:
 // - RGVPM has no office in these cities. We work remotely from Harlingen. Never imply a local office or address.
+//   The two Valley pages may say we're based in Harlingen, but still no street address (service-area business).
+// - Valley "website" counts come from The Texas Med Spa Website Report 2026 sample (aggregates only, no practice
+//   named), split by the city in each row: Hidalgo = McAllen, Edinburg, Mission, Pharr, Weslaco, Mercedes,
+//   Donna, Palmview; Cameron = Brownsville, Harlingen, Los Fresnos. Valley total 125 also includes Starr County.
 // - Every number below comes from a public source listed in that city's `sources`, read 2026-11-22.
 //   Census figures: Vintage 2024 metro/county estimates (cbsa-est2024-alldata.csv) and ACS 2024 1-year
 //   tables C16001 (language at home, age 5+) and B19013 (median household income). Re-check before changing.
@@ -15,7 +21,7 @@ import type { IconName } from "@/components/Icon";
 export type Source = { label: string; url: string };
 
 export type TexasCity = {
-  slug: "houston" | "san-antonio" | "dallas" | "austin";
+  slug: "houston" | "san-antonio" | "dallas" | "austin" | "mcallen" | "brownsville";
   path: string;
   city: string;
   metroName: string;
@@ -35,6 +41,11 @@ export type TexasCity = {
   remoteSteps: { title: string; text: string }[];
   rulesNote: string;
   shootNote: string;
+  /** Pill + heading for the "how we work" band. Defaults: "Working Remotely" / "How We Work With {city} Practices". */
+  workPill?: string;
+  workHeading?: string;
+  /** Line under the Sources list. Default: "Read November 22, 2026." */
+  sourcesNote?: string;
   faqs: { q: string; a: string }[];
   sources: Source[];
 };
@@ -51,6 +62,20 @@ const SRC_ACS_INCOME: Source = {
   label: "U.S. Census Bureau, American Community Survey 2024 1-year, table B19013 (median household income)",
   url: "https://data.census.gov/table/ACSDT1Y2024.B19013",
 };
+
+const SRC_ACS5_LANGUAGE: Source = {
+  label: "U.S. Census Bureau, American Community Survey 2020-2024 5-year, table C16001 (language spoken at home)",
+  url: "https://data.census.gov/table/ACSDT5Y2024.C16001",
+};
+const SRC_ACS5_INCOME: Source = {
+  label: "U.S. Census Bureau, American Community Survey 2020-2024 5-year, table B19013 (median household income)",
+  url: "https://data.census.gov/table/ACSDT5Y2024.B19013",
+};
+const SRC_REPORT: Source = {
+  label: "RGV Performance Marketing, The Texas Med Spa Website Report 2026 (686 homepages checked November 2026)",
+  url: "https://rgvperformancemarketing.com/research/texas-med-spa-website-report-2026",
+};
+const VALLEY_SOURCES_NOTE = "Census figures read November 30, 2026. Texas rules read November 22, 2026.";
 
 export const TEXAS_RULE_SOURCES: Source[] = [
   { label: "Texas Medical Board, FAQs (med spa services, med spa registration, IV hydration)", url: "https://www.tmb.texas.gov/email-us" },
@@ -339,6 +364,137 @@ export const TEXAS_CITIES: TexasCity[] = [
       { q: "How do Texas rules affect our website copy?", a: "The Texas Medical Board treats cosmetic injections and prescription devices as medicine that a physician delegates. Your pages should say who performs each treatment and avoid promising results. We write them that way, and you approve them before they go live." },
     ],
     sources: [SRC_CENSUS_METRO, SRC_ACS_INCOME],
+  },
+  {
+    slug: "mcallen",
+    path: "/med-spa-marketing-mcallen-tx",
+    city: "McAllen",
+    metroName: "McAllen-Edinburg-Mission",
+    metaTitle: "Med Spa Marketing in McAllen, TX",
+    metaDescription:
+      "Med spa marketing for McAllen, Edinburg, Mission and Pharr practices: bilingual websites, Google, social and ads from a Harlingen team. Published prices.",
+    keywordCluster: [
+      "med spa marketing mcallen",
+      "medspa marketing mcallen tx",
+      "med spa seo mcallen",
+      "med spa marketing edinburg",
+      "med spa marketing rio grande valley",
+      "aesthetic practice marketing mcallen",
+    ],
+    h1: "Med Spa Marketing for McAllen and Hidalgo County Practices",
+    heroSub:
+      "We're based in Harlingen, in the same Valley. We build bilingual websites, Google profiles, social and ads for med spas in McAllen, Edinburg, Mission, Pharr and Weslaco, at prices you can read before we talk.",
+    marketHeading: "One Metro, Many Towns",
+    market: [
+      "The Census Bureau counted 914,820 people in the McAllen-Edinburg-Mission metro in July 2024. The metro is all of Hidalgo County, and it added 44,030 residents between April 2020 and July 2024, about 5%.",
+      "Clients cross between McAllen, Edinburg, Mission, Pharr and Weslaco every day, but most pick an injector close to home or work. A client in Mission and a client in Weslaco see different map results for the same search, so your Google profile and pages should name the towns you actually serve.",
+      "Spanish is the language at home for most of the market. The Census Bureau's 2020 to 2024 survey found 78.9% of residents 5 and older speak Spanish at home. If your front desk books in Spanish, your treatment pages, Google posts and ads should too.",
+    ],
+    stats: [
+      { value: "915K", label: "people in the McAllen metro (Hidalgo County), July 2024" },
+      { value: "44,030", label: "people added from April 2020 to July 2024" },
+      { value: "78.9%", label: "of residents 5 and older speak Spanish at home" },
+      { value: "$54,338", label: "median household income, 2020 to 2024 survey" },
+    ],
+    landscapeHeading: "What Hidalgo County Med Spa Websites Are Missing",
+    landscape: [
+      "In November 2026 we checked 686 med spa and aesthetic practice homepages for The Texas Med Spa Website Report 2026, and 83 of them were in Hidalgo County. Of those 83, 37 linked to online booking, 50 had a phone number you can tap to call, and 13 offered a way to text or chat. 41 offered neither online booking nor text or chat.",
+      "Across all 686 homepages, 57% linked to online booking and 38% offered neither booking nor text or chat. In Hidalgo County it was 45% and about half. A client who can't book or send a text at 9 p.m. can easily move on to the next practice on the map, so that gap is where we'd start. The sample came from our own lists, so read it as a snapshot of the market, not a count of every practice.",
+      "Texas has no med spa registration, so there's no official list of Hidalgo County med spas. We pull the map results for your top treatments from your address and show you what the profiles above yours have. We never name or knock another practice on your site.",
+    ],
+    playbookHeading: "What We'd Do First for a McAllen-Area Practice",
+    playbook: [
+      { icon: "calendar", title: "Book or text from a phone", text: "A Book button and tap-to-call at the top of every page, plus a text option, so a client can reach you after hours without filling out a form." },
+      { icon: "chat", title: "English and Spanish pages", text: "Your key treatment pages, Google posts and ads in both languages, and follow-up texts that go out in the language the client used." },
+      { icon: "map-pin", title: "A page for each town you serve", text: "McAllen, Edinburg, Mission, Pharr or Weslaco, whichever your clients come from, with your treatments and how to find you. No copy-paste city pages." },
+    ],
+    remoteIntro:
+      "We're based in Harlingen, so McAllen-area practices work with a team from the same Valley. Day to day the work runs over text, email and video calls, with one inbox and a monthly check-in. We don't have a McAllen office.",
+    remoteSteps: [
+      { title: "A 15-minute call", text: "Tell us your treatments, who you pay now and which towns your clients come from, in English or Spanish." },
+      { title: "Kickoff with Kelsey", text: "Kelsey runs onboarding. Send your logins and photos, and plan on about an hour with us." },
+      { title: "Your site in 8 to 10 days", text: "We build, host and maintain it, with Spanish pages if your front desk books in Spanish." },
+      { title: "A monthly check-in", text: "One call and one report on calls, forms and booked consults." },
+    ],
+    rulesNote:
+      "In the Valley that applies to your Spanish pages and ads too. We translate the credential and supervision details, not just the headline.",
+    shootNote:
+      "Full Service Social includes a monthly on-site shoot for practices near us in South Texas, and Hidalgo County is close to home. Content Crew is the lighter option: your team films on a phone and we edit.",
+    workPill: "Close to Home",
+    sourcesNote: VALLEY_SOURCES_NOTE,
+    faqs: [
+      { q: "Are you a McAllen agency?", a: "We're based in Harlingen, in Cameron County, and we work with practices across the Rio Grande Valley, including McAllen, Edinburg, Mission, Pharr and Weslaco. We don't have a McAllen office." },
+      { q: "Do you market in Spanish for McAllen med spas?", a: "Yes. About 79% of Hidalgo County residents 5 and older speak Spanish at home, according to the Census Bureau. We write Spanish treatment pages, Google posts and ads, and set up follow-up texts in Spanish for clients who write in Spanish." },
+      { q: "What do McAllen-area med spa websites usually miss?", a: "In our November 2026 check of 83 Hidalgo County med spa homepages, about half had no online booking link and no way to text or chat. Adding both is usually our first step." },
+      { q: "What does med spa marketing cost in McAllen?", a: "The same as anywhere else we work. Prices are published on this page and on our pricing page, and every plan is month-to-month. Ad spend goes straight to Google or Meta." },
+      { q: "Can you get us into the Google map results in McAllen?", a: "We can't promise a ranking, and nobody honest can. We build out your Google Business Profile at your real address, add pages for the towns you serve, and keep your photos, categories and services current." },
+    ],
+    sources: [SRC_CENSUS_METRO, SRC_ACS5_LANGUAGE, SRC_ACS5_INCOME, SRC_REPORT],
+  },
+  {
+    slug: "brownsville",
+    path: "/med-spa-marketing-brownsville-tx",
+    city: "Brownsville",
+    metroName: "Brownsville-Harlingen",
+    metaTitle: "Med Spa Marketing in Brownsville, TX",
+    metaDescription:
+      "Med spa marketing for Brownsville, Harlingen and San Benito practices from a Harlingen team: bilingual websites, Google, social and ads. Published prices.",
+    keywordCluster: [
+      "med spa marketing brownsville",
+      "med spa marketing harlingen",
+      "medspa marketing brownsville tx",
+      "med spa seo brownsville",
+      "aesthetic practice marketing harlingen",
+    ],
+    h1: "Med Spa Marketing for Brownsville and Harlingen Practices",
+    heroSub:
+      "Harlingen is home. We build bilingual websites, Google profiles, social and ads for med spas across Cameron County, from Brownsville to Harlingen and San Benito, at prices you can read before we talk.",
+    marketHeading: "Two Cities, One County",
+    market: [
+      "The Brownsville-Harlingen metro is all of Cameron County: 431,874 people in July 2024, up 10,748 since April 2020, according to the Census Bureau.",
+      "Brownsville and Harlingen sit at opposite ends of the county, and Google shows each one its own map results. Your profile and pages should name the city your practice is in, then the nearby towns your clients come from, like San Benito or Los Fresnos.",
+      "The Census Bureau's 2020 to 2024 survey found 71.3% of residents 5 and older speak Spanish at home, and a median household income of $52,601. Spanish treatment pages and clear prices, packages or memberships give clients here a reason to call you first.",
+    ],
+    stats: [
+      { value: "432K", label: "people in the Brownsville-Harlingen metro (Cameron County), July 2024" },
+      { value: "10,748", label: "people added from April 2020 to July 2024" },
+      { value: "71.3%", label: "of residents 5 and older speak Spanish at home" },
+      { value: "$52,601", label: "median household income, 2020 to 2024 survey" },
+    ],
+    landscapeHeading: "What Cameron County Med Spa Websites Are Missing",
+    landscape: [
+      "For The Texas Med Spa Website Report 2026 we checked 41 med spa and aesthetic practice homepages in Brownsville, Harlingen and Los Fresnos in November 2026. 19 linked to online booking, 19 had a phone number you can tap to call, and 6 offered a way to text or chat. 20 of the 41 offered neither online booking nor text or chat.",
+      "Across all 125 Rio Grande Valley homepages in the report, 45% linked to online booking, against 57% across all 686. A client who can't book or send a text after hours can easily move on to the next practice on the map, so that's where we'd start. The sample came from our own lists, so read it as a snapshot of the market, not a count of every practice.",
+      "Texas has no med spa registration, so there's no official list of Cameron County med spas. We pull the map results for your top treatments from your address and show you what the profiles above yours have. We never name or knock another practice on your site.",
+    ],
+    playbookHeading: "What We'd Do First for a Cameron County Practice",
+    playbook: [
+      { icon: "map-pin", title: "Win your end of the county", text: "We focus your Google profile and pages on the city your practice is in, Brownsville or Harlingen, then add the nearby towns your clients come from." },
+      { icon: "chat", title: "Book or text, in both languages", text: "A Book button, tap-to-call and a text option on every page, with Spanish treatment pages if your front desk books in Spanish." },
+      { icon: "calendar", title: "Prices and packages up front", text: "If you sell memberships or packages, we put them on your treatment pages and in your follow-up, so clients can plan before they call." },
+    ],
+    remoteIntro:
+      "Our home base is Harlingen, in Cameron County. Day to day the work runs over text, email and video calls, with one inbox and a monthly check-in.",
+    remoteSteps: [
+      { title: "A 15-minute call", text: "Tell us your treatments, who you pay now and where your clients come from, in English or Spanish." },
+      { title: "Kickoff with Kelsey", text: "Kelsey runs onboarding. Send your logins and photos, and plan on about an hour with us." },
+      { title: "Your site in 8 to 10 days", text: "We build, host and maintain it, with Spanish pages if your front desk books in Spanish." },
+      { title: "A monthly check-in", text: "One call and one report on calls, forms and booked consults." },
+    ],
+    rulesNote:
+      "In the Valley that applies to your Spanish pages and ads too. We translate the credential and supervision details, not just the headline.",
+    shootNote:
+      "Cameron County is home, so the monthly on-site shoot in Full Service Social fits Brownsville and Harlingen practices. Content Crew is the lighter option: your team films on a phone and we edit.",
+    workPill: "Close to Home",
+    sourcesNote: VALLEY_SOURCES_NOTE,
+    faqs: [
+      { q: "Are you based in Cameron County?", a: "Yes. RGV Performance Marketing is based in Harlingen, Texas. We work with med spas and aesthetic practices in Brownsville, Harlingen, San Benito and across the Rio Grande Valley, and with practices nationwide." },
+      { q: "Do you market in Spanish for Brownsville med spas?", a: "Yes. About 71% of Cameron County residents 5 and older speak Spanish at home, according to the Census Bureau. We write Spanish treatment pages, Google posts and ads, and set up follow-up texts in Spanish for clients who write in Spanish." },
+      { q: "What do Brownsville and Harlingen med spa websites usually miss?", a: "In our November 2026 check of 41 Cameron County med spa homepages, about half had no online booking link and no way to text or chat. Adding both is usually our first step." },
+      { q: "What does med spa marketing cost in Brownsville or Harlingen?", a: "The same as anywhere else we work. Prices are published on this page and on our pricing page, and every plan is month-to-month. Ad spend goes straight to Google or Meta." },
+      { q: "Do Texas rules limit what we can say in ads?", a: "They shape it. The Texas Medical Board treats cosmetic injections and prescription devices as medicine, and Google and Meta have their own health ad policies. We write copy that names who performs each treatment and never promises results." },
+    ],
+    sources: [SRC_CENSUS_METRO, SRC_ACS5_LANGUAGE, SRC_ACS5_INCOME, SRC_REPORT],
   },
 ];
 
