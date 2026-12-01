@@ -155,12 +155,13 @@ export default function Nav() {
             <BrandMark size={52} priority />
           </Link>
 
-          {/* Desktop nav from lg up: five short links and the CTA fit a
-              1024px row. Below that the mobile menu takes over. */}
+          {/* Desktop nav from lg up: eight short links and the CTA fit a
+              1024px row because the gap shrinks with the viewport. Below that
+              the mobile menu takes over. */}
           <div
             ref={menuRef}
             className="hidden lg:flex"
-            style={{ alignItems: "center", gap: 28 }}
+            style={{ alignItems: "center", gap: "clamp(18px, 1.9vw, 28px)" }}
           >
             {NAV_LINKS.map((item) => {
               const active = isActive(item.href);
