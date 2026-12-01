@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
-import MetaPixel from "@/components/offer/MetaPixel";
 import PurchaseTracker from "@/components/offer/PurchaseTracker";
 import { OfferTopBar } from "@/components/offer/OfferChrome";
 import { GridTexture } from "@/components/home/Primitives";
@@ -47,7 +46,6 @@ const NEXT_STEPS = [
 export default function ThankYouPage() {
   return (
     <div className="lp-root">
-      <MetaPixel />
       {/* useSearchParams() needs a Suspense boundary to keep the rest of the
           page statically rendered. */}
       <Suspense fallback={null}>

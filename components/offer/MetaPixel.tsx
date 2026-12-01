@@ -8,8 +8,8 @@ import { TRACKING } from "@/lib/offer";
  *
  * Renders nothing at all until TRACKING.metaPixelId is filled in, so the
  * page never ships a pixel with a placeholder ID, a broken <img> beacon, or
- * a console error. Scoped to the landing route rather than the root layout:
- * the rest of the site keeps running GA4 only, exactly as it does today.
+ * a console error. Rendered once, site-wide, from app/layout.tsx so every page
+ * (the free tools included) builds retargeting audiences.
  *
  * The four remaining events (ViewContent, InitiateCheckout, Lead, Purchase)
  * are fired from the components that own the interaction, via lib/track.ts.
