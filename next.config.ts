@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
       // /results was retired (Sept 2026). Google had it indexed, and the
       // hero + client marquee used to link there, so send stragglers home.
       { source: "/results", destination: "/", permanent: true },
+      // The free templates hub was built at /free-tools, then merged into /tools.
+      { source: "/free-tools", destination: "/tools", permanent: true },
+      { source: "/free-tools/:slug", destination: "/tools/:slug", permanent: true },
       // City SEO blog posts retired Sept 2026: near-duplicates of each other
       // that competed with the city service pages for the same keywords.
       { source: "/blog/brownsville-seo-how-to-rank-local-business", destination: "/local-seo-brownsville-tx", permanent: true },

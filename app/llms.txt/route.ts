@@ -9,6 +9,7 @@ import { TEXAS_CITIES } from "@/lib/texasMedspa";
 import { VS_PAGES, GUIDE_PATH } from "@/lib/vsPages";
 import { MEDSPA_SERVICE_LIST } from "@/lib/medspaServicePages";
 import { COMPANY_FACTS_UPDATED } from "@/lib/companyFacts";
+import { FREE_TEMPLATES, FREE_TOOLS_PATH, templatePath } from "@/lib/freeTemplates";
 
 /**
  * /llms.txt — a Markdown brief for AI assistants and answer engines
@@ -22,7 +23,7 @@ const SERVICES: { name: string; path: string; summary: string }[] = [
   { name: "Website Design", path: "/services/website-design", summary: "Fast, mobile-first, SEO-ready websites with lead capture built in." },
   { name: "AI Consulting & Builds", path: "/services/ai-implementation", summary: "AI strategy and consulting, custom AI agents and tools, AI receptionist, instant lead follow-up, chatbots, and workflow automation." },
   { name: "Free AI Inbox Agent + Claude Code Starter Kit", path: "/claude-code-templates", summary: "A free Google Apps Script agent that reviews your Gmail every morning at 8 and emails you a briefing (optional Claude AI summary), plus a CLAUDE.md template, a Claude Code cheat sheet, and a 5-day email course." },
-  { name: "Free tools", path: "/tools", summary: "Hub for RGV Performance Marketing's free tools: ScanRank and the Med Spa Ad Checker." },
+  { name: "Free tools", path: "/tools", summary: "Hub for RGV Performance Marketing's free tools and templates: ScanRank, the Med Spa Ad Checker and four med spa templates." },
   { name: "ScanRank: AI readiness score for med spas", path: "/scanrank", summary: "A free tool that scores a med spa website out of 100 on whether Google and AI assistants can find, understand and recommend it: AI crawler access, business schema, titles, booking and contact links, speed, sitemap and llms.txt, with a suggested fix for each." },
   { name: "Med Spa Ad Checker", path: "/med-spa-ad-checker", summary: "A free tool that checks Facebook and Instagram ad text for common reasons Meta rejects med spa ads: personal-attribute \"you\" statements, body shaming, prescription drug names like Botox and semaglutide, before-and-after images, 18+ targeting, guaranteed or fast results and unproven health claims. Flags the exact words, explains why and suggests a rewrite, with a source link for every rule. Runs in the browser; no email needed." },
   { name: "Learn Claude Code 1-on-1", path: "/learn-claude-code", summary: "One-on-one and team sessions teaching business owners to build real tools with AI coding agents like Claude Code and Codex. No coding background needed." },
@@ -98,6 +99,11 @@ export function GET() {
     lines.push("");
   }
 
+  lines.push("## Free tools and templates for med spas");
+  lines.push(`All free tools on one page: [Free Tools for Med Spas](${u(FREE_TOOLS_PATH)}). ScanRank and the Med Spa Ad Checker are listed under Services. Each template shows its first part to everyone; the rest opens after a short name and email form.`);
+  for (const t of FREE_TEMPLATES) lines.push(`- [${t.title}](${u(templatePath(t.slug))}): ${t.description}`);
+  lines.push("");
+
   lines.push("## Original research");
   lines.push(`- [The Texas Med Spa Website Report 2026](${u("/research/texas-med-spa-website-report-2026")}): Aggregate results from a November 2026 scan of 686 med spa and aesthetic practice homepages, mostly in Texas: online booking, tap-to-call, text and chat, schema, llms.txt, AI crawler rules, reviews and published prices, with methodology.`);
   lines.push("");
@@ -135,6 +141,7 @@ export function GET() {
   for (const v of VS_PAGES) lines.push(`- [${v.metaTitle}](${u(v.path)}): ${v.description}`);
   lines.push(`- [ScanRank: AI readiness score for med spas](${u("/scanrank")})`);
   lines.push(`- [Med Spa Ad Checker: will Meta reject your ad?](${u("/med-spa-ad-checker")})`);
+  lines.push(`- [Free Tools for Med Spas](${u(FREE_TOOLS_PATH)})`);
   lines.push(`- [Areas We Serve](${u("/areas-we-serve")})`);
   lines.push(`- [About](${u("/about")})`);
   lines.push(`- [Company Facts](${u("/company-facts")}): short, quotable answers about RGV Performance Marketing, updated ${COMPANY_FACTS_UPDATED}`);

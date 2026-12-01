@@ -1,110 +1,149 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { canonical, breadcrumbSchema, SITE, socialMeta } from "@/lib/site";
 import PageHero from "@/components/PageHero";
+import FaqAccordion from "@/components/FaqAccordion";
 import InnerCTA from "@/components/InnerCTA";
 import JsonLd from "@/components/JsonLd";
+import { canonical, breadcrumbSchema, faqSchema, SITE, socialMeta, ORGANIZATION_ID } from "@/lib/site";
+import { FREE_TEMPLATES, FREE_TOOLS_PATH, OTHER_FREE_TOOLS, templatePath } from "@/lib/freeTemplates";
 
-/**
- * The free tools hub, and the menu's "Tools" link. Same hat cards as the
- * services hub so it reads as part of the same site. Add a tool here, in
- * the footer, the sitemap and llms.txt when one ships.
- */
-type Tool = { name: string; sub: string; text: string; href: string; cta: string };
+const path = FREE_TOOLS_PATH;
+const url = canonical(path);
+const title = "Free Tools for Med Spas";
+const description =
+  "Free tools and templates for med spas: an AI readiness score, a Meta ad checker, a treatment page template, 20 patient FAQs, review texts and a Google profile checklist.";
 
-const TOOLS: Tool[] = [
+export const metadata: Metadata = {
+  title: "Free Tools and Templates for Med Spas",
+  description,
+  alternates: { canonical: url },
+  ...socialMeta({ url, title: `Free Tools and Templates for Med Spas | ${SITE.name}`, description }),
+};
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Free Tools", path },
+];
+
+type Card = { href: string; type: string; title: string; text: string; cta: string };
+
+const CARDS: Card[] = [
+  ...OTHER_FREE_TOOLS.map((o) => ({ href: o.path, type: "Free tool", title: o.title, text: o.card, cta: "Use the tool" })),
+  ...FREE_TEMPLATES.map((t) => ({ href: templatePath(t.slug), type: "Free template", title: t.title, text: t.card, cta: "Get the template" })),
+];
+
+const faqs = [
   {
-    name: "ScanRank",
-    sub: "+ AI readiness score",
-    text: "Enter your website and get a score out of 100 on whether Google and AI assistants like ChatGPT can find and understand it, with a fix for each problem.",
-    href: "/scanrank",
-    cta: "Score my site",
+    q: "Are these tools really free?",
+    a: "Yes. ScanRank and the Med Spa Ad Checker give you results right away. The templates show the first part to everyone, and the rest opens when you enter your name and email once.",
   },
   {
-    name: "Ad Checker",
-    sub: "+ will Meta reject your ad?",
-    text: "Drop in your Facebook or Instagram ad and tap Grade. You get a pass or fail, the words that could get it flagged, and what to write instead.",
-    href: "/med-spa-ad-checker",
-    cta: "Check my ad",
+    q: "Who are these templates for?",
+    a: "Med spa and aesthetic practice owners, managers and front desk teams who want to fix their website, Google profile and reviews themselves.",
+  },
+  {
+    q: "Can you do this work for my spa instead?",
+    a: "Yes. Book fifteen minutes with Kelsey and we'll tell you how we'd handle it for your spa. You can also see our plans on the pricing page.",
   },
 ];
 
-const url = canonical("/tools");
-const title = "Free Marketing Tools for Med Spas";
-const description =
-  "Free tools from RGV Performance Marketing: ScanRank scores how well Google and AI assistants can read your website, and the Ad Checker grades your Meta ad before you spend.";
-
-export const metadata: Metadata = {
-  title,
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${url}#webpage`,
+  url,
+  name: title,
   description,
-  alternates: { canonical: url },
-  ...socialMeta({ url, title: `${title} | ${SITE.name}`, description }),
+  isAccessibleForFree: true,
+  publisher: { "@id": ORGANIZATION_ID },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: CARDS.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.title,
+      url: canonical(c.href),
+    })),
+  },
 };
 
-export default function ToolsHub() {
+export default function FreeToolsPage() {
   return (
     <>
-      <JsonLd
-        data={[
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Tools", path: "/tools" },
-          ]),
-        ]}
-      />
+      <JsonLd data={[pageSchema, breadcrumbSchema(crumbs), faqSchema(faqs)]} />
       <main>
         <PageHero
           tone="blue"
-          eyebrow="Free tools"
-          title={
-            <>
-              Check Your Marketing.
-              <br />
-              <span style={{ color: "var(--navy)" }}>Free, in a Minute.</span>
-            </>
-          }
-          subtitle="Tools we built for our own clients, open to everyone. No sign-up needed to see your results."
-          crumbs={[{ name: "Home", path: "/" }, { name: "Tools", path: "/tools" }]}
+          eyebrow="Free for med spas"
+          title={title}
+          subtitle="We give away the how-to. Use these to fix your website, your Google profile and your reviews yourself. If you'd rather we do it, book 15 minutes with Kelsey."
+          crumbs={crumbs}
         />
 
         <section className="rg-svc-band" style={{ background: "#fff" }}>
           <div className="rg-container">
             <ul className="rg-hats" style={{ marginTop: 0 }}>
-              {TOOLS.map((t, i) => (
-                <li key={t.href} className="rg-reveal">
-                  <Link href={t.href} className="rg-hat">
-                    <span className="rg-hat-pill">Tool {String(i + 1).padStart(2, "0")}</span>
-                    <h2 className="rg-display rg-hat-title">{t.name}</h2>
-                    <p className="rg-hat-sub">{t.sub}</p>
+              {CARDS.map((c) => (
+                <li key={c.href}>
+                  <Link href={c.href} className="rg-hat">
+                    <span className="rg-hat-pill">{c.type}</span>
+                    <h2 className="rg-display rg-hat-title">{c.title}</h2>
                     <span className="rg-hat-rule" aria-hidden="true" />
-                    <p className="rg-hat-text">{t.text}</p>
-                    <p className="rg-hat-from">Free</p>
+                    <p className="rg-hat-text">{c.text}</p>
                     <span className="rg-hat-more">
-                      {t.cta} <span aria-hidden="true">→</span>
+                      {c.cta} <span aria-hidden="true">→</span>
                     </span>
                   </Link>
                 </li>
               ))}
-              <li className="rg-reveal">
-                <a href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer" className="rg-hat rg-hat--navy">
-                  <span className="rg-hat-pill">Want it fixed?</span>
-                  <h2 className="rg-display rg-hat-title">Talk to Our Team</h2>
-                  <p className="rg-hat-sub">+ we&rsquo;ll fix what the tools found</p>
-                  <span className="rg-hat-rule" aria-hidden="true" />
-                  <p className="rg-hat-text">
-                    Got a low score or a failed ad? Book a quick call and we&rsquo;ll walk
-                    through what to fix first.
-                  </p>
-                  <span className="rg-hat-more">
-                    Book with us! <span aria-hidden="true">→</span>
-                  </span>
-                </a>
-              </li>
             </ul>
           </div>
         </section>
 
-        <InnerCTA />
+        <section className="rg-svc-band ft-band-tight" style={{ background: "var(--cream)" }}>
+          <div className="rg-container ft-wrap">
+            <span className="rg-pill">How it works</span>
+            <h2 className="rg-display rg-svc-h2">Use Them in This Order</h2>
+            <ol className="ft-steps">
+              <li>
+                Run <Link href="/scanrank" className="rg-text-link">ScanRank</Link>{" "}on your website to see what Google and
+                AI tools can and can&apos;t read.
+              </li>
+              <li>
+                Fix your Google profile with the{" "}
+                <Link href={templatePath("google-business-profile-checklist")} className="rg-text-link">checklist</Link>.
+              </li>
+              <li>
+                Build one page per treatment with the{" "}
+                <Link href={templatePath("treatment-page-template")} className="rg-text-link">treatment page template</Link>{" "}
+                and the <Link href={templatePath("patient-faq-list")} className="rg-text-link">patient FAQs</Link>.
+              </li>
+              <li>
+                Start asking every patient for a review with the{" "}
+                <Link href={templatePath("review-request-texts")} className="rg-text-link">review request texts</Link>.
+              </li>
+              <li>
+                Running Facebook or Instagram ads? Check each one with the{" "}
+                <Link href="/med-spa-ad-checker" className="rg-text-link">Med Spa Ad Checker</Link> before you publish.
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section className="rg-svc-band" style={{ background: "#fff" }}>
+          <div className="rg-container">
+            <div style={{ textAlign: "center", marginBottom: 32 }}>
+              <span className="rg-pill">FAQ</span>
+              <h2 className="rg-display rg-svc-h2">Free Tools Questions</h2>
+            </div>
+            <FaqAccordion items={faqs} />
+          </div>
+        </section>
+
+        <InnerCTA
+          heading="Rather We Do It for You?"
+          text="Book fifteen minutes with Kelsey. Tell us what you want done and we'll tell you how we'd handle it for your spa."
+        />
       </main>
     </>
   );
