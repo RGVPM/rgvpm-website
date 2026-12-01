@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "Medspa Marketing", path: "/medspa-marketing" },
+  { name: "Tools", path: "/tools" },
   { name: "ScanRank", path },
 ];
 
