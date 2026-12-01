@@ -101,8 +101,9 @@ export default function PrivacyPage() {
 
         <h2 style={h2}>6. Cookies</h2>
         <p style={p}>
-          We use cookies for analytics purposes only &mdash; to understand how visitors use our site
-          so we can improve it. We do not use cookies to sell your data.
+          We use cookies and similar tools, including Google Analytics and the Meta Pixel, to
+          understand how visitors use our site and to show our ads to people who have visited it.
+          We do not use cookies to sell your data.
         </p>
 
         <h2 style={h2}>7. Data Retention</h2>

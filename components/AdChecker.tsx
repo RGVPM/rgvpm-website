@@ -104,6 +104,8 @@ export default function AdChecker() {
   function grade() {
     if (!hasAd) return;
     setGraded(true);
+    // Tool users are the retargeting audience; most never leave an email.
+    track("ViewContent", { content_name: "Med Spa Ad Checker result" });
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 

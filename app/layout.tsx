@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import JsonLd from "@/components/JsonLd";
+import MetaPixel from "@/components/offer/MetaPixel";
 import { businessSchema, websiteSchema, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             gtag('config', 'G-4G6Y27NLZ4');
           `}
         </Script>
+        <MetaPixel />
         <Script
           src="https://widgets.leadconnectorhq.com/loader.js"
           data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"

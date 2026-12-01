@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import JsonLd from "@/components/JsonLd";
-import MetaPixel from "@/components/offer/MetaPixel";
 import { OfferTopBar, StickyMobileCta } from "@/components/offer/OfferChrome";
 import OfferHero from "@/components/offer/OfferHero";
 import LeadFlow from "@/components/offer/LeadFlow";
@@ -63,7 +62,6 @@ export const metadata: Metadata = {
 export default function WebsiteOfferPage() {
   return (
     <div className="lp-root">
-      <MetaPixel />
       <JsonLd
         data={[
           serviceSchema(),
