@@ -33,6 +33,7 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/research/texas-med-spa-website-report-2026": "2026-11-22",
   "/scanrank": "2026-11-22",
   "/med-spa-ad-checker": "2026-11-25",
+  "/tools": "2026-12-01",
   "/areas-we-serve": "2026-11-30",
   "/built-by-rgvpm": "2026-11-22",
   "/company-facts": "2026-11-22",
@@ -56,6 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Med spa service pages (lib/medspaServicePages.ts).
     ...MEDSPA_SERVICE_LIST.map((p) => p.path),
     "/research/texas-med-spa-website-report-2026",
+    "/tools",
     "/scanrank",
     "/med-spa-ad-checker",
     "/areas-we-serve",
