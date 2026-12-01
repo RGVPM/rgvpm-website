@@ -181,18 +181,6 @@ export default function AboutPage() {
           </ul>
         </PageHero>
 
-        {/* ── Coming soon: the sections below stay in the HTML (so Google still
-             reads them) but are blurred and inert until the new About page is
-             ready. To bring them back, unwrap .rg-soon. ── */}
-        <div className="rg-soon">
-          <div className="rg-soon-pin">
-            <div className="rg-soon-card" role="status">
-              <span className="rg-soon-kicker">New About page</span>
-              <p className="rg-display rg-soon-title">Coming Soon</p>
-              <p className="rg-soon-text">We&rsquo;re putting the finishing touches on this page. Check back shortly.</p>
-            </div>
-          </div>
-          <div className="rg-soon-blur" inert>
         {/* ── The team ─────────────────────────────────────────── */}
         <section aria-labelledby="team-heading" className="rg-svc-band" style={{ background: "#fff" }}>
           <div className="rg-container">
@@ -329,8 +317,6 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-          </div>
-        </div>
 
         <InnerCTA />
       </main>
