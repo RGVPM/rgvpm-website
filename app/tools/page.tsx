@@ -106,7 +106,7 @@ export default function FreeToolsPage() {
             <h2 className="rg-display rg-svc-h2">Use Them in This Order</h2>
             <ol className="ft-steps">
               <li>
-                Run <Link href="/scanrank" className="rg-text-link">ScanRank</Link> on your website to see what Google and
+                Run <Link href="/scanrank" className="rg-text-link">ScanRank</Link>{" "}on your website to see what Google and
                 AI tools can and can&apos;t read.
               </li>
               <li>

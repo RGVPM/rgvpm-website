@@ -1,5 +1,5 @@
 /**
- * The free tools hub (/free-tools) and its four email-gated templates.
+ * The free tools hub (/tools) and its four email-gated templates.
  *
  * One list feeds the hub cards, each template page's metadata and hero,
  * the "more free tools" cross-links, the sitemap and llms.txt, so a title
@@ -12,7 +12,7 @@
  * to approve, not medical advice.
  */
 
-export const FREE_TOOLS_PATH = "/free-tools";
+export const FREE_TOOLS_PATH = "/tools";
 
 export type FreeTemplateSlug =
   | "treatment-page-template"
@@ -90,7 +90,7 @@ export function getTemplate(slug: FreeTemplateSlug): FreeTemplate {
   return t;
 }
 
-/** The two free tools that live outside /free-tools. */
+/** The two free tools that live outside /tools. */
 export const OTHER_FREE_TOOLS = [
   {
     path: "/scanrank",

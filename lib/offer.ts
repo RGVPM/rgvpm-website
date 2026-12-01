@@ -32,8 +32,8 @@ import { SITE } from "@/lib/site";
    app/layout.tsx and is left untouched; the helper in lib/track.ts mirrors
    each conversion event into gtag as well.                                */
 export const TRACKING = {
-  /** TODO(owner): paste the Meta Pixel ID, e.g. "1234567890123456". */
-  metaPixelId: "",
+  /** "RGVPM Website" dataset in the RGV Performance Marketing business portfolio. */
+  metaPixelId: "1366092435692430",
   /** Standard events this page fires. Names match Meta's spec exactly. */
   events: {
     pageView: "PageView",

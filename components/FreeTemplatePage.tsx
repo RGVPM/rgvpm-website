@@ -15,7 +15,7 @@ import {
   type FreeTemplateSlug,
 } from "@/lib/freeTemplates";
 
-/** Metadata for one /free-tools/<slug> page. */
+/** Metadata for one /tools/<slug> page. */
 export function templateMetadata(slug: FreeTemplateSlug): Metadata {
   const t = getTemplate(slug);
   const url = canonical(templatePath(slug));

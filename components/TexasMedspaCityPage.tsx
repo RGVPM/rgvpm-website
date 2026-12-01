@@ -146,8 +146,8 @@ export default function TexasMedspaCityPage({ city: c }: { city: TexasCity }) {
         <section className="rg-svc-band" style={{ background: "var(--cream)" }}>
           <div className="rg-container">
             <div style={{ maxWidth: 680, marginBottom: 40 }}>
-              <span className="rg-pill">Working Remotely</span>
-              <h2 className="rg-display rg-svc-h2">How We Work With {c.city} Practices</h2>
+              <span className="rg-pill">{c.workPill ?? "Working Remotely"}</span>
+              <h2 className="rg-display rg-svc-h2">{c.workHeading ?? `How We Work With ${c.city} Practices`}</h2>
               <p style={{ fontSize: 16, color: "var(--muted)", lineHeight: 1.7, marginTop: 14 }}>{c.remoteIntro}</p>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 20 }} className="steps-grid-responsive">
@@ -216,7 +216,7 @@ export default function TexasMedspaCityPage({ city: c }: { city: TexasCity }) {
 
         <section className="rg-svc-band" style={{ background: "#fff" }}>
           <div className="rg-container" style={{ maxWidth: 820 }}>
-            <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--navy)" }}>Other Texas metros</h2>
+            <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--navy)" }}>Other Texas markets</h2>
             <p style={{ fontSize: 15, color: "var(--navy)", lineHeight: 1.7, marginTop: 8 }}>
               {others.map((o, i) => (
                 <span key={o.slug}>
@@ -233,7 +233,7 @@ export default function TexasMedspaCityPage({ city: c }: { city: TexasCity }) {
                 </li>
               ))}
             </ul>
-            <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, marginTop: 10 }}>Read November 22, 2026.</p>
+            <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, marginTop: 10 }}>{c.sourcesNote ?? "Read November 22, 2026."}</p>
           </div>
         </section>
 

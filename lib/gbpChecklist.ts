@@ -1,5 +1,5 @@
 /**
- * The 40 checks on /free-tools/google-business-profile-checklist.
+ * The 40 checks on /tools/google-business-profile-checklist.
  *
  * Item ids are saved in the visitor's localStorage, so never rename an id
  * once it's live (a renamed id silently unticks that box for everyone).

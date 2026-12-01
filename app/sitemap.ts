@@ -25,7 +25,7 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/": "2026-11-22",
   "/about": "2026-11-22",
   "/pricing": "2026-11-22",
-  "/medspa-marketing": "2026-11-25",
+  "/medspa-marketing": "2026-11-30",
   "/growth99-alternatives": "2026-11-22",
   "/med-spa-marketing-agency-pricing": "2026-11-22",
   [GUIDE_PATH]: "2026-11-25",
@@ -34,12 +34,12 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/research/texas-med-spa-website-report-2026": "2026-11-22",
   "/scanrank": "2026-11-22",
   "/med-spa-ad-checker": "2026-11-25",
-  [FREE_TOOLS_PATH]: "2026-11-29",
-  ...Object.fromEntries(FREE_TEMPLATES.map((t) => [templatePath(t.slug), "2026-11-29"])),
-  "/areas-we-serve": "2026-11-22",
+  [FREE_TOOLS_PATH]: "2026-12-01",
+  ...Object.fromEntries(FREE_TEMPLATES.map((t) => [templatePath(t.slug), "2026-12-01"])),
+  "/areas-we-serve": "2026-11-30",
   "/built-by-rgvpm": "2026-11-22",
   "/company-facts": "2026-11-22",
-  ...Object.fromEntries(TEXAS_CITIES.map((c) => [c.path, "2026-11-22"])),
+  ...Object.fromEntries(TEXAS_CITIES.map((c) => [c.path, c.slug === "mcallen" || c.slug === "brownsville" ? "2026-11-30" : "2026-11-22"])),
   ...Object.fromEntries(MEDSPA_SERVICE_LIST.map((p) => [p.path, p.slug === "website" ? "2026-11-25" : "2026-11-22"])),
 };
 
@@ -61,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/research/texas-med-spa-website-report-2026",
     "/scanrank",
     "/med-spa-ad-checker",
-    // Free tools hub + the four email-gated templates (lib/freeTemplates.ts).
+    // Free tools hub (/tools) + the four email-gated templates (lib/freeTemplates.ts).
     FREE_TOOLS_PATH,
     ...FREE_TEMPLATES.map((t) => templatePath(t.slug)),
     "/areas-we-serve",

@@ -3275,7 +3275,7 @@ a.rg-contact-value:hover { color: var(--blue-ink); }
   .rg-built-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s4); max-width: 400px; }
 }
 
-/* ── Free tools (/free-tools and its templates) ──────────────────
+/* ── Free tools (/tools and its templates) ──────────────────
    The unlock card reuses the ScanRank gate styles (.avc-unlock, .avc-lead-form).
    ─────────────────────────────────────────────────────────────── */
 .ft-wrap { max-width: 880px; }

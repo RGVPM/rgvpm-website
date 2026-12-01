@@ -23,6 +23,7 @@ const SERVICES: { name: string; path: string; summary: string }[] = [
   { name: "Website Design", path: "/services/website-design", summary: "Fast, mobile-first, SEO-ready websites with lead capture built in." },
   { name: "AI Consulting & Builds", path: "/services/ai-implementation", summary: "AI strategy and consulting, custom AI agents and tools, AI receptionist, instant lead follow-up, chatbots, and workflow automation." },
   { name: "Free AI Inbox Agent + Claude Code Starter Kit", path: "/claude-code-templates", summary: "A free Google Apps Script agent that reviews your Gmail every morning at 8 and emails you a briefing (optional Claude AI summary), plus a CLAUDE.md template, a Claude Code cheat sheet, and a 5-day email course." },
+  { name: "Free tools", path: "/tools", summary: "Hub for RGV Performance Marketing's free tools and templates: ScanRank, the Med Spa Ad Checker and four med spa templates." },
   { name: "ScanRank: AI readiness score for med spas", path: "/scanrank", summary: "A free tool that scores a med spa website out of 100 on whether Google and AI assistants can find, understand and recommend it: AI crawler access, business schema, titles, booking and contact links, speed, sitemap and llms.txt, with a suggested fix for each." },
   { name: "Med Spa Ad Checker", path: "/med-spa-ad-checker", summary: "A free tool that checks Facebook and Instagram ad text for common reasons Meta rejects med spa ads: personal-attribute \"you\" statements, body shaming, prescription drug names like Botox and semaglutide, before-and-after images, 18+ targeting, guaranteed or fast results and unproven health claims. Flags the exact words, explains why and suggests a rewrite, with a source link for every rule. Runs in the browser; no email needed." },
   { name: "Learn Claude Code 1-on-1", path: "/learn-claude-code", summary: "One-on-one and team sessions teaching business owners to build real tools with AI coding agents like Claude Code and Codex. No coding background needed." },
@@ -114,7 +115,7 @@ export function GET() {
   lines.push("");
 
   lines.push("## Med spa marketing in Texas metros");
-  lines.push("Remote service from Harlingen (no office in these cities). Each page covers the local market (U.S. Census figures) and Texas Medical Board rules on cosmetic procedures.");
+  lines.push("Based in Harlingen, in the Rio Grande Valley; other metros are served remotely (no office in those cities). Each page covers the local market (U.S. Census figures) and Texas Medical Board rules on cosmetic procedures. The McAllen and Brownsville pages add Rio Grande Valley results from The Texas Med Spa Website Report 2026.");
   for (const c of TEXAS_CITIES) lines.push(`- [${c.metaTitle}](${u(c.path)}): ${c.metaDescription}`);
   lines.push("");
 

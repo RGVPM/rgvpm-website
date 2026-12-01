@@ -82,7 +82,7 @@ export default function AreasWeServePage() {
             <span className="rg-pill">Texas</span>
             <h2 className="rg-display rg-svc-h2">Med Spa Marketing in Texas Metros</h2>
             <p style={{ fontSize: 16, color: "var(--muted)", lineHeight: 1.7, marginTop: 14, maxWidth: 680 }}>
-              We work with practices in every big Texas metro remotely from Harlingen. Each page covers that market and the Texas rules that shape med spa marketing.
+              We&apos;re based in Harlingen and work with practices in the Rio Grande Valley and every big Texas metro. Each page covers that market and the Texas rules that shape med spa marketing.
             </p>
             <ul className="areas-grid" style={{ listStyle: "none", padding: 0, marginTop: 28 }}>
               {TEXAS_CITIES.map((c) => (
