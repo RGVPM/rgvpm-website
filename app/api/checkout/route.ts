@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SITE } from "@/lib/site";
 
 /**
- * GET /api/checkout?plan=site&add=seo,ads
+ * GET /api/checkout?plan=site&add=seo,ai,ads
  *
  * Self-serve signup: turns the pricing page's picks into a Stripe Checkout
  * session (a monthly subscription, plus the one-time build fee when the
@@ -13,14 +13,15 @@ import { SITE } from "@/lib/site";
  * Until those env vars are set, it falls back to the website payment link,
  * then to the booking page, so the button never dead-ends.
  */
-type Addon = "seo" | "content" | "social" | "ads";
+type Addon = "seo" | "ai" | "content" | "social" | "ads";
 
-const ADDONS: Addon[] = ["seo", "content", "social", "ads"];
+const ADDONS: Addon[] = ["seo", "ai", "content", "social", "ads"];
 
 const PRICE_ENV: Record<"site" | Addon | "buildFee", string> = {
   site: "STRIPE_PRICE_SITE",
   buildFee: "STRIPE_PRICE_BUILD_FEE",
   seo: "STRIPE_PRICE_SEO",
+  ai: "STRIPE_PRICE_AI_VISIBILITY",
   content: "STRIPE_PRICE_CONTENT",
   social: "STRIPE_PRICE_SOCIAL",
   ads: "STRIPE_PRICE_ADS",

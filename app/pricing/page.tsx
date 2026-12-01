@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 
 const base = PLANS[0];
 const seo = planPrice("Local SEO & Google Profile add-on");
+const ai = planPrice("AI Visibility add-on");
 const crew = planPrice("Content Crew add-on");
 const social = planPrice("Full Service Social add-on");
 const ads = planPrice("Ads Management add-on");
@@ -34,15 +35,19 @@ const addons = PLANS.slice(1);
 const pricingFaqs = [
   {
     q: "How much does RGV Performance Marketing cost?",
-    a: `Every plan starts with the ${base.name}, ${usd(base.price)}/mo, which includes your custom website, hosting, one lead inbox and automatic text and email follow-up. Add-ons go on top: Local SEO & Google Profile (+${usd(seo)}/mo), Content Crew (+${usd(crew)}/mo), Full Service Social (+${usd(social)}/mo) and Ads Management (+${usd(ads)}/mo). Everything is month-to-month.`,
+    a: `Every plan starts with the ${base.name}, ${usd(base.price)}/mo, which includes your custom website, hosting, one lead inbox and automatic text and email follow-up. Add-ons go on top: Local SEO & Google Profile (+${usd(seo)}/mo), AI Visibility (+${usd(ai)}/mo), Content Crew (+${usd(crew)}/mo), Full Service Social (+${usd(social)}/mo) and Ads Management (+${usd(ads)}/mo). Everything is month-to-month.`,
   },
   {
     q: "How does your pricing work?",
-    a: `You start with a website: Plant the Flag, ${usd(base.price)}/mo. It includes your lead inbox and automatic follow-up by text and email. From there you add only the jobs you want handed off: Local SEO & Google Profile (${usd(seo)}/mo), Content Crew (${usd(crew)}/mo) or Full Service Social (${usd(social)}/mo), and Ads Management (${usd(ads)}/mo).`,
+    a: `You start with a website: Plant the Flag, ${usd(base.price)}/mo. It includes your lead inbox and automatic follow-up by text and email. From there you add only the jobs you want handed off: Local SEO & Google Profile (${usd(seo)}/mo), AI Visibility (${usd(ai)}/mo), Content Crew (${usd(crew)}/mo) or Full Service Social (${usd(social)}/mo), and Ads Management (${usd(ads)}/mo).`,
   },
   {
     q: "Is text and email follow-up included?",
     a: "Yes, with every website. Leads from calls, forms and chats land in one inbox, and follow-up runs on its own: missed-call text back, email and text campaigns, and appointment reminders. No add-on needed.",
+  },
+  {
+    q: "What is the AI Visibility add-on?",
+    a: `It's ${usd(ai)}/mo. We claim and fix your listings on ChatGPT, Google, Bing and Apple, and fix your website so AI tools can read it. Every month we check the same customer questions in ChatGPT, Google's AI answers and more, add one new service page or FAQ, and send a report on where you showed up and what changed. We can't promise a spot in any AI answer, and no one can see everything AI tools say. It's month-to-month.`,
   },
   {
     q: "Are there contracts?",

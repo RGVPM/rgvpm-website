@@ -52,9 +52,10 @@ export const MEDSPA_COMPARE = [
 
 export const MEDSPA_PRICING = {
   base: { name: "Website", price: "$397", text: "Custom site built, hosted and maintained, with one lead inbox and automatic follow-up." },
-  baseNote: "Plus a one-time $399 build fee, waived when you add SEO, social or ads.",
+  baseNote: "Plus a one-time $399 build fee, waived when you add any add-on.",
   addons: [
     { name: "Local SEO & Google Profile", price: "+$297" },
+    { name: "AI Visibility", price: "+$197" },
     { name: "Content Crew (you shoot, we edit)", price: "+$297" },
     { name: "Ads Management", price: "+$497" },
     { name: "Full Service Social", price: "+$1,497" },

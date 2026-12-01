@@ -11,6 +11,7 @@ import { canonical, breadcrumbSchema, faqSchema, SITE, LOCAL_BUSINESS_ID, social
 /** Prices pulled from PLANS by exact name (planPrice throws at build time if a name drifts). */
 const PRICE_ROWS = [
   { label: "Local SEO & Google Profile", price: planPrice("Local SEO & Google Profile add-on") },
+  { label: "AI Visibility", price: planPrice("AI Visibility add-on") },
   { label: "Content Crew (you shoot, we edit)", price: planPrice("Content Crew add-on") },
   { label: "Ads Management", price: planPrice("Ads Management add-on") },
   { label: "Full Service Social", price: planPrice("Full Service Social add-on") },
