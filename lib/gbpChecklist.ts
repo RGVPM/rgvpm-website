@@ -91,7 +91,7 @@ export const GBP_GROUPS: GbpGroup[] = [
   {
     title: "Reviews",
     items: [
-      { id: "ask-every-patient", text: "You ask every patient for a review, the same way.", why: "Asking only happy patients is review gating, and Google bans it. Use the review request texts template." },
+      { id: "ask-every-patient", text: "You ask every patient for a review, the same way.", why: "Asking only happy patients is review gating, and Google bans it." },
       { id: "reply-all", text: "Every review gets a reply within 2 days.", why: "Good and bad. A reply shows future patients that someone is listening." },
       { id: "hipaa-replies", text: "Replies never confirm someone is a patient or mention their treatment.", why: "That's a HIPAA risk, even when the patient mentions it first." },
       { id: "no-incentives", text: "You never offer anything for a review.", why: "Google bans discounts, gifts and raffles for reviews." },

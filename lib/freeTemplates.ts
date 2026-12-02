@@ -1,5 +1,5 @@
 /**
- * The free tools hub (/tools) and its four email-gated templates.
+ * The free tools hub (/tools) and its three email-gated templates.
  *
  * One list feeds the hub cards, each template page's metadata and hero,
  * the "more free tools" cross-links, the sitemap and llms.txt, so a title
@@ -17,7 +17,6 @@ export const FREE_TOOLS_PATH = "/tools";
 export type FreeTemplateSlug =
   | "treatment-page-template"
   | "patient-faq-list"
-  | "review-request-texts"
   | "google-business-profile-checklist";
 
 export interface FreeTemplate {
@@ -57,17 +56,6 @@ export const FREE_TEMPLATES: FreeTemplate[] = [
       "The questions patients type before they book, what a good answer must include, and a fill-in answer for each one you can copy onto your site.",
     card: "The 20 questions patients ask before they book, with what each answer needs and a fill-in answer to copy.",
     short: "20 patient FAQs",
-  },
-  {
-    slug: "review-request-texts",
-    title: "Review Request Texts That Get Replies",
-    metaTitle: "Med Spa Review Request Texts and Scripts (Free)",
-    description:
-      "Free review request texts for med spas: same-day text, follow-up, front desk script, QR card, email and HIPAA-safe reply templates, with timing tips.",
-    subtitle:
-      "Copy-ready texts, a front desk script, QR card wording and reply templates that keep you inside Google's rules and patient privacy.",
-    card: "Texts, a front desk script, QR card wording and HIPAA-safe reply templates for Google reviews.",
-    short: "Review request texts",
   },
   {
     slug: "google-business-profile-checklist",

@@ -11,7 +11,7 @@ const path = FREE_TOOLS_PATH;
 const url = canonical(path);
 const title = "Free Tools for Med Spas";
 const description =
-  "Free tools and templates for med spas: an AI readiness score, a Meta ad checker, a treatment page template, 20 patient FAQs, review texts and a Google profile checklist.";
+  "Free tools and templates for med spas: an AI readiness score, a Meta ad checker, a treatment page template, 20 patient FAQs and a Google profile checklist.";
 
 export const metadata: Metadata = {
   title: "Free Tools and Templates for Med Spas",
@@ -117,10 +117,6 @@ export default function FreeToolsPage() {
                 Build one page per treatment with the{" "}
                 <Link href={templatePath("treatment-page-template")} className="rg-text-link">treatment page template</Link>{" "}
                 and the <Link href={templatePath("patient-faq-list")} className="rg-text-link">patient FAQs</Link>.
-              </li>
-              <li>
-                Start asking every patient for a review with the{" "}
-                <Link href={templatePath("review-request-texts")} className="rg-text-link">review request texts</Link>.
               </li>
               <li>
                 Running Facebook or Instagram ads? Check each one with the{" "}

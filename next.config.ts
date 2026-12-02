@@ -47,6 +47,8 @@ const nextConfig: NextConfig = {
       // /ai-visibility-check. Keep the old URL (and its scan endpoint) working.
       { source: "/ai-visibility-check", destination: "/scanrank", permanent: true },
       { source: "/ai-visibility-check/:path*", destination: "/scanrank/:path*", permanent: true },
+      // Review request texts template removed Dec 2026. Send the old URL to the tools hub.
+      { source: "/tools/review-request-texts", destination: "/tools", permanent: true },
     ];
   },
 };
