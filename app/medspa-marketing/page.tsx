@@ -14,7 +14,6 @@ import {
   MEDSPA_PRICING,
   MEDSPA_DIFFERENCES,
   MEDSPA_STEPS,
-  MEDSPA_CLIENTS,
   MEDSPA_FAQS,
 } from "@/lib/medspa";
 import { TEXAS_CITIES } from "@/lib/texasMedspa";
@@ -219,14 +218,6 @@ export default function MedspaMarketingPage() {
                 </div>
               ))}
             </div>
-            <p style={{ marginTop: 48, fontSize: 15, fontWeight: 600, color: "var(--navy)", textAlign: "center" }}>Aesthetics and wellness businesses we&apos;ve worked with</p>
-            <ul style={{ listStyle: "none", margin: "20px 0 0", padding: 0, display: "flex", flexWrap: "wrap", gap: "24px 48px", justifyContent: "center", alignItems: "center" }}>
-              {MEDSPA_CLIENTS.map((c) => (
-                <li key={c.name}>
-                  <Image src={c.logo} alt={c.name} width={170} height={72} style={{ width: "auto", height: 64, maxWidth: 170, objectFit: "contain" }} />
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
