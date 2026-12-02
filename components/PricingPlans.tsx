@@ -238,11 +238,11 @@ function SocialCompare() {
       </div>
       <p className="rg-plan-fine">
         Only need social? Both work on their own, no website from us required:{" "}
-        <a href={BOOKING} target="_blank" rel="noopener noreferrer" className="rg-text-link">
+        <a href="/api/checkout?plan=content" className="rg-text-link">
           start Content Crew
         </a>{" "}
         or{" "}
-        <a href="https://api.rgvperformancemarketing.com/payment-link/6a25076203b17c94f5714f74" target="_blank" rel="noopener noreferrer" className="rg-text-link">
+        <a href="/api/checkout?plan=social" className="rg-text-link">
           start Full Service Social
         </a>
         .
