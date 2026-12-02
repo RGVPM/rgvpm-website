@@ -3,6 +3,7 @@ import { SITE } from "@/lib/site";
 
 /**
  * GET /api/checkout?plan=site&add=seo,ads
+ * GET /api/checkout?plan=content | plan=social   (social on its own, no website)
  *
  * Self-serve signup: turns the pricing page's picks into a Stripe Checkout
  * session (a monthly subscription, plus the one-time build fee when the
@@ -31,16 +32,22 @@ const FALLBACK_LINK = "https://buy.stripe.com/7sY9ATeDa4ui3dwg7T7Zu0F";
 
 export async function GET(req: NextRequest) {
   const params = req.nextUrl.searchParams;
+  const key = process.env.STRIPE_SECRET_KEY;
   const planParam = params.get("plan");
   if (planParam === "machine" || planParam === "market") {
     return NextResponse.redirect(`${SITE.url}/pricing`, 303);
+  }
+  // Content Crew and Full Service Social are also sold on their own, without the website.
+  if (planParam === "content" || planParam === "social") {
+    const price = process.env[PRICE_ENV[planParam]];
+    if (!key || !price) return NextResponse.redirect(SITE.bookingUrl, 303);
+    return startSession(key, [price], planParam, "");
   }
   const picked = Array.from(new Set((params.get("add") ?? "").split(",")))
     .filter((a): a is Addon => (ADDONS as string[]).includes(a));
   // Content Crew and Full Service Social are either/or; keep the bigger one.
   const addons = picked.includes("social") ? picked.filter((a) => a !== "content") : picked;
 
-  const key = process.env.STRIPE_SECRET_KEY;
   // The build fee is only for the website on its own; any add-on waives it.
   const fee = addons.length === 0 ? (["buildFee"] as const) : [];
   const items = (["site", ...addons, ...fee] as const).map((k) => process.env[PRICE_ENV[k]]);
@@ -49,6 +56,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(addons.length === 0 ? FALLBACK_LINK : SITE.bookingUrl, 303);
   }
 
+  return startSession(key, items as string[], "site", addons.join(","));
+}
+
+async function startSession(key: string, prices: string[], plan: string, addons: string) {
   const body = new URLSearchParams({
     mode: "subscription",
     success_url: `${SITE.url}/welcome?session_id={CHECKOUT_SESSION_ID}`,
@@ -56,11 +67,11 @@ export async function GET(req: NextRequest) {
     allow_promotion_codes: "true",
     billing_address_collection: "auto",
     "phone_number_collection[enabled]": "true",
-    "subscription_data[metadata][plan]": "site",
-    "subscription_data[metadata][addons]": addons.join(","),
+    "subscription_data[metadata][plan]": plan,
+    "subscription_data[metadata][addons]": addons,
   });
-  items.forEach((price, i) => {
-    body.set(`line_items[${i}][price]`, price!);
+  prices.forEach((price, i) => {
+    body.set(`line_items[${i}][price]`, price);
     body.set(`line_items[${i}][quantity]`, "1");
   });
 
