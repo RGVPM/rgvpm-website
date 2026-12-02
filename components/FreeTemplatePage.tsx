@@ -28,7 +28,7 @@ export function templateMetadata(slug: FreeTemplateSlug): Metadata {
 }
 
 /**
- * Shared shell for the four free templates: hero, "How to use this",
+ * Shared shell for the three free templates: hero, "How to use this",
  * the template itself (children, usually a FreeTemplateGate), cross-links
  * to the other free tools, a short FAQ and the booking band.
  */

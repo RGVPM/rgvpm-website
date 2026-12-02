@@ -61,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/research/texas-med-spa-website-report-2026",
     "/scanrank",
     "/med-spa-ad-checker",
-    // Free tools hub (/tools) + the four email-gated templates (lib/freeTemplates.ts).
+    // Free tools hub (/tools) + the three email-gated templates (lib/freeTemplates.ts).
     FREE_TOOLS_PATH,
     ...FREE_TEMPLATES.map((t) => templatePath(t.slug)),
     "/areas-we-serve",

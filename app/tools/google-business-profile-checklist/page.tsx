@@ -1,7 +1,6 @@
-import Link from "next/link";
 import FreeTemplatePage, { templateMetadata } from "@/components/FreeTemplatePage";
 import GbpChecklist from "@/components/GbpChecklist";
-import { getTemplate, templatePath } from "@/lib/freeTemplates";
+import { getTemplate } from "@/lib/freeTemplates";
 import { GBP_TOTAL } from "@/lib/gbpChecklist";
 
 const SLUG = "google-business-profile-checklist" as const;
@@ -40,10 +39,6 @@ export default function GbpChecklistPage() {
         </>,
         `Work top to bottom. Tick each box when it's done. Your progress saves on this device, so you can stop and come back.`,
         "Tap \"Why this matters\" on any line for the reason and a tip.",
-        <>
-          For the review lines, use the{" "}
-          <Link href={templatePath("review-request-texts")} className="rg-text-link">review request texts</Link>.
-        </>,
         `Run the last group, the monthly check, on the first of every month.`,
       ]}
     >

@@ -6,7 +6,7 @@ import { track } from "@/lib/track";
 import { useLocalString, FREE_TEMPLATES_UNLOCK_KEY } from "@/lib/localStore";
 
 /**
- * Email gate shared by the four free templates under /tools.
+ * Email gate shared by the three free templates under /tools.
  *
  * `free` renders normally. `locked` is always in the HTML (so Google and AI
  * tools can read the whole template) but, until the visitor unlocks, it is
