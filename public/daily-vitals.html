@@ -97,7 +97,19 @@ footer a{color:inherit}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
 
 /* hero */
-.hero{padding-block:clamp(132px,13vw,172px) clamp(72px,8vw,112px);background:radial-gradient(55% 45% at 50% 85%,rgba(11,140,235,.16),transparent 70%),radial-gradient(50% 35% at 50% 0%,#ffffff,transparent 70%);overflow:hidden}
+.hero{position:relative;isolation:isolate;padding-block:clamp(132px,13vw,172px) clamp(72px,8vw,112px);background:radial-gradient(60% 50% at 50% 92%,rgba(11,140,235,.22),transparent 70%),radial-gradient(42% 34% at 50% 70%,rgba(226,203,166,.38),transparent 72%),radial-gradient(50% 35% at 50% 0%,#ffffff,transparent 70%);overflow:hidden}
+/* faint dot grid, faded out toward the edges */
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(rgba(16,34,63,.13) 1px,transparent 1.4px) 0 0/22px 22px;-webkit-mask:radial-gradient(65% 55% at 50% 38%,#000,transparent 75%);mask:radial-gradient(65% 55% at 50% 38%,#000,transparent 75%)}
+/* the "vitals" line: a heartbeat trace under the headline that draws in, then a bright blip runs along it */
+.pulse{display:block;width:min(720px,100%);height:clamp(54px,6vw,72px);margin-block:-10px -6px;pointer-events:none;overflow:visible}
+.pulse path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pulse .base{stroke:url(#pulseFade);stroke-width:2.5}
+.pulse .blip{stroke:var(--blue);stroke-width:3;stroke-dasharray:90 1910;stroke-dashoffset:2000;filter:drop-shadow(0 0 6px rgba(11,140,235,.7));opacity:0}
+.live{position:relative;width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
+.live::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--blue);opacity:0}
+.proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.proof span{display:inline-flex;align-items:center;gap:8px}
+.proof span::before{content:"";width:14px;height:14px;border-radius:50%;background:rgba(11,140,235,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.2' fill='none' stroke='%230b8ceb' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
 .hero-copy{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;max-width:1000px;margin:0 auto}
 .hero h1{font-size:clamp(56px,7.2vw,112px);line-height:.88}
 .hero h1>span{display:block}
@@ -332,6 +344,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 @keyframes fanR{from{opacity:.4;transform:translateX(calc(-50% + clamp(250px,27vw,330px))) translateY(110px) rotate(2deg)}to{opacity:1;transform:translateX(calc(-50% + clamp(250px,27vw,330px))) translateY(48px) rotate(7deg)}}
 @keyframes fanM{from{opacity:.4;transform:translateX(-50%) translateY(60px)}to{opacity:1;transform:translateX(-50%)}}
 @keyframes drop{from{opacity:.4;transform:translateY(-14px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:2000}to{stroke-dashoffset:0}}
+@keyframes blip{0%{stroke-dashoffset:2000;opacity:0}6%{opacity:1}70%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
 @keyframes rv{from{opacity:.25;transform:translateY(48px)}to{opacity:1;transform:none}}
 @keyframes gauge{from{stroke-dashoffset:251.3}to{stroke-dashoffset:35.2}}
 @keyframes ping{0%,100%{box-shadow:inset 0 0 0 1px rgba(11,140,235,.45),0 0 0 0 rgba(11,140,235,.3)}50%{box-shadow:inset 0 0 0 1px rgba(11,140,235,.45),0 0 0 8px rgba(11,140,235,0)}}
@@ -342,6 +357,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .fan .r{animation:fanR 1.1s var(--spring) .35s both}
   .fan .mail{animation:fanM .9s var(--out) .2s both}
   .toast{animation:drop .7s var(--spring) .9s both}
+  .pulse .base{stroke-dasharray:2000;animation:draw 2.4s var(--out) .3s both}
+  .pulse .blip{animation:blip 3.6s linear 2.4s infinite}
+  .live::after{animation:ring 1.8s var(--out) infinite}
   .msg.new{animation:ping 2.4s var(--out) infinite}
   .plan.mem{animation:spin 7s linear infinite}
   @supports (animation-timeline:view()){
@@ -421,13 +439,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="pill">Daily Vitals: a CEO Summary on your CRM</span>
+        <span class="pill"><span class="live" aria-hidden="true"></span>Daily Vitals: a CEO Summary on your CRM</span>
         <h1><span>Your whole med spa.</span><span>Summed up by <span class="blue">8 AM.</span></span></h1>
+        <svg class="pulse" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="pulseFade" x1="0" x2="1"><stop offset="0" stop-color="#0b8ceb" stop-opacity="0"/><stop offset=".3" stop-color="#0b8ceb" stop-opacity=".6"/><stop offset=".5" stop-color="#0b8ceb"/><stop offset=".7" stop-color="#0b8ceb" stop-opacity=".6"/><stop offset="1" stop-color="#0b8ceb" stop-opacity="0"/></linearGradient></defs>
+          <path class="base" pathLength="2000" d="M0 40 H300 l14 -7 l12 7 H420 l10 0 l9 -36 l13 66 l11 -44 l9 14 H600 l14 -7 l12 7 H1000"/>
+          <path class="blip" pathLength="2000" d="M0 40 H300 l14 -7 l12 7 H420 l10 0 l9 -36 l13 66 l11 -44 l9 14 H600 l14 -7 l12 7 H1000"/>
+        </svg>
         <p class="sub">Daily Vitals reads your CRM overnight and emails you what's booked, what's slipping, and what to do today.</p>
         <div class="ctas">
           <a class="btn btn-blue" href="#pricing">Get Daily Vitals<span class="ar" aria-hidden="true">→</span></a>
           <a class="btn btn-line plain" href="#sample">See a sample</a>
         </div>
+        <p class="proof"><span>Set up for you</span><span>Read-only</span><span>Cancel any month</span></p>
       </div>
 
       <div class="fan" aria-label="You read your Daily Vitals at 8 AM, and your front desk works the list">
@@ -450,9 +474,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
               <span class="kick">The 20-second read</span>
               <span class="t">A strong month. Follow-up is the gap.</span>
               <div class="row">
-                <div class="k"><b>212</b><span>visits, 30 days</span></div>
-                <div class="k"><b>86%</b><span>showed</span></div>
-                <div class="k"><b>141</b><span>booked ahead</span></div>
+                <div class="k"><b data-up="212">212</b><span>visits, 30 days</span></div>
+                <div class="k"><b data-up="86" data-suf="%">86%</b><span>showed</span></div>
+                <div class="k"><b data-up="141">141</b><span>booked ahead</span></div>
               </div>
               <div class="flag"><i></i><span><b>38 people almost booked.</b> The list is inside.</span></div>
               <div class="flag"><i></i><span><b>9 patients waiting on a reply.</b> 5 texts, 3 emails, 1 call.</span></div>
@@ -841,6 +865,19 @@ var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     done(); dlg.showModal();
     history.replaceState(null, '', location.pathname + '#pricing');
   }
+})();
+</script>
+
+<script>
+/* Hero email numbers count up once on load (final values are already in the HTML). */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.mail [data-up]').forEach(function(el){
+    var end = +el.getAttribute('data-up'), suf = el.getAttribute('data-suf') || '', t0 = null;
+    function step(t){ if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(end * e) + suf; if (p < 1) requestAnimationFrame(step); }
+    setTimeout(function(){ requestAnimationFrame(step); }, 500);
+  });
 })();
 </script>
 
