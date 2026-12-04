@@ -33,6 +33,9 @@ export async function POST() {
     "line_items[0][quantity]": "1",
     allow_promotion_codes: "true",
     "phone_number_collection[enabled]": "true",
+    // Required first and last name, saved on the Stripe customer.
+    "name_collection[individual][enabled]": "true",
+    "name_collection[individual][optional]": "false",
     "custom_fields[0][key]": "medspa",
     "custom_fields[0][label][type]": "custom",
     "custom_fields[0][label][custom]": "Med spa name",
