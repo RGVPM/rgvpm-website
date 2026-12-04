@@ -9,7 +9,7 @@
 <meta property="og:title" content="Daily Vitals: your med spa, summed up by 8 AM">
 <meta property="og:description" content="A CEO Summary on your CRM, emailed every morning. By RGV Performance Marketing.">
 
-<meta name="description" content="Daily Vitals is a CEO Summary on your med spa's CRM: it reads your CRM overnight and emails you a one-page summary by 8 AM. $99/mo, month to month.">
+<meta name="description" content="Daily Vitals is the AI agent that delivers your CEO Summary of your CRM. It reads your CRM overnight and emails you a one-page summary by 8 AM. $99/mo, month to month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
@@ -360,6 +360,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .pulse .base{stroke-dasharray:2000;animation:draw 2.4s var(--out) .3s both}
   .pulse .blip{animation:blip 3.6s linear 2.4s infinite}
   .live::after{animation:ring 1.8s var(--out) infinite}
+  .agent:not(.live-one)::after{animation:shim 3.2s linear infinite}
   .msg.new{animation:ping 2.4s var(--out) infinite}
   .plan.mem{animation:spin 7s linear infinite}
   @supports (animation-timeline:view()){
@@ -392,10 +393,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .co-done p{color:var(--fg-2);max-width:40ch}
 .co-f{padding:12px 20px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;color:var(--fg-3);text-align:center}
 
+/* coming soon: navy band, waitlist form left, redacted agent cards right */
+.soon{background:radial-gradient(60% 70% at 100% 0%,rgba(11,140,235,.32),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(90,180,255,.12),transparent 70%),var(--navy);color:#fff;overflow:hidden}
+.soon .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.soon h2{font-size:clamp(48px,5.6vw,84px);line-height:.9}
+.soon h2 .blue{color:var(--blue-soft)}
+.soon .sub{color:var(--on-navy);margin-top:20px}
+.soon .pill{background:rgba(11,140,235,.16);color:var(--blue-soft);box-shadow:inset 0 0 0 1px rgba(90,180,255,.3);margin-bottom:22px}
+.wl{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:560px}
+.wl input{width:100%;min-width:0;height:58px;padding:0 20px;border:0;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--navy-line);color:#fff;font:inherit;font-size:16px;transition:box-shadow .3s var(--out),background .3s var(--out)}
+.wl input::placeholder{color:var(--on-navy-3)}
+.wl input:focus{outline:0;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px var(--blue-soft)}
+.wl .btn{grid-column:1/-1;border:0;cursor:pointer;font-family:inherit;width:100%}
+.wl .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wl-msg{grid-column:1/-1;font-size:14px;color:var(--on-navy);min-height:1.4em}
+.wl-msg.err{color:#ffb4ae}
+.wl-done{margin-top:32px;display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--navy-line);max-width:560px}
+.wl-done .ok{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--blue);font-size:22px}
+.wl-done b{display:block;font-size:18px}
+.wl-done span{color:var(--on-navy);font-size:15px}
+.agents{display:flex;flex-direction:column;gap:14px}
+.agent{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--navy-line);overflow:hidden}
+.agent.live-one{background:rgba(11,140,235,.14);box-shadow:inset 0 0 0 1px rgba(90,180,255,.4)}
+.agent .no{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.07);font-family:var(--f-mono);font-size:13px;color:var(--blue-soft)}
+.agent.live-one .no{background:var(--blue);color:#fff}
+.agent b{display:block;font-size:17px}
+.agent .redact{display:inline-block;height:14px;border-radius:4px;background:rgba(255,255,255,.18);vertical-align:middle}
+.agent span{display:block;font-size:14px;color:var(--on-navy);margin-top:4px}
+.agent .st{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--on-navy);white-space:nowrap}
+.agent.live-one .st{background:var(--blue);color:#fff}
+.agent:not(.live-one)::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);background-size:250% 100%;background-position:120% 0}
+
 /* responsive */
 @media (max-width:1000px){
   .links{display:none}
-  .time .wrap,.how .wrap,.sample .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+  .time .wrap,.how .wrap,.sample .wrap,.faq .wrap,.soon .wrap{grid-template-columns:minmax(0,1fr)}
   .how-l,.notes,.faq-l{position:static}
   .how-l .core{aspect-ratio:16/10}
   .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -418,6 +450,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .ctas{width:100%}
   .ctas .btn{width:100%}
   .nav .brand span{display:none}
+  .wl{grid-template-columns:minmax(0,1fr)}
+  .hero .pill{border-radius:18px;line-height:1.5;text-align:left;letter-spacing:.12em}
+  .agent{grid-template-columns:44px minmax(0,1fr);gap:12px}
+  .agent .no{width:44px;height:44px}
+  .agent .st{grid-column:2;justify-self:start}
   .step{grid-template-columns:52px minmax(0,1fr);gap:14px}
   .node{width:52px;height:52px;font-size:12px}
   .rail::before{left:25px}
@@ -429,7 +466,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <nav class="nav" aria-label="Main">
   <div class="nav-in">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">V</span><span>Daily Vitals<small class="by">by RGVPM</small></span></a>
-    <div class="links"><a href="#time">Time saved</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a href="#time">Time saved</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#agents">More agents</a><a href="#faq">FAQ</a></div>
     <a class="btn btn-blue" href="#pricing">Get Daily Vitals<span class="ar" aria-hidden="true">→</span></a>
   </div>
 </nav>
@@ -439,7 +476,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="pill"><span class="live" aria-hidden="true"></span>Daily Vitals: a CEO Summary on your CRM</span>
+        <span class="pill"><span class="live" aria-hidden="true"></span>Daily Vitals: the AI agent that delivers your CEO Summary of your CRM</span>
         <h1><span>Your whole med spa.</span><span>Summed up by <span class="blue">8 AM.</span></span></h1>
         <svg class="pulse" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id="pulseFade" x1="0" x2="1"><stop offset="0" stop-color="#0b8ceb" stop-opacity="0"/><stop offset=".3" stop-color="#0b8ceb" stop-opacity=".6"/><stop offset=".5" stop-color="#0b8ceb"/><stop offset=".7" stop-color="#0b8ceb" stop-opacity=".6"/><stop offset="1" stop-color="#0b8ceb" stop-opacity="0"/></linearGradient></defs>
@@ -696,6 +733,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     </div>
   </section>
 
+  <!-- COMING SOON -->
+  <section class="sec soon" id="agents">
+    <div class="wrap">
+      <div class="rv">
+        <span class="pill"><span class="live" aria-hidden="true"></span>In the lab</span>
+        <h2>Daily Vitals is agent #1. <span class="blue">More are on the way.</span></h2>
+        <p class="sub">We're building a team of AI agents that each take one job off your plate. Get on the list and you'll hear about each one first, before it opens to everyone.</p>
+        <form class="wl" id="waitlist" name="more-agents" novalidate>
+          <input type="hidden" name="form-name" value="more-agents">
+          <input type="hidden" name="landing_page" value="/daily-vitals">
+          <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+          <input name="name" type="text" placeholder="Your name" autocomplete="name" required aria-label="Your name">
+          <input name="email" type="email" placeholder="you@yourmedspa.com" autocomplete="email" required aria-label="Email">
+          <button class="btn btn-blue" type="submit">Get early access<span class="ar" aria-hidden="true">→</span></button>
+          <p class="wl-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="agents rv" aria-label="Agents">
+        <div class="agent live-one"><span class="no">01</span><div><b>Daily Vitals</b><span>Your CEO Summary by 8 AM</span></div><span class="st">Live now</span></div>
+        <div class="agent"><span class="no">02</span><div><b><span class="redact" style="width:132px"></span></b><span>Answers every review in your voice</span></div><span class="st">In the lab</span></div>
+        <div class="agent"><span class="no">03</span><div><b><span class="redact" style="width:104px"></span></b><span>Wins back no-shows and cancellations</span></div><span class="st">In the lab</span></div>
+        <div class="agent"><span class="no">04</span><div><b><span class="redact" style="width:150px"></span></b><span>Follows up with every new lead in minutes</span></div><span class="st">In the lab</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="sec faq" id="faq">
     <div class="wrap">
@@ -877,6 +940,29 @@ var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function step(t){ if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3);
       el.textContent = Math.round(end * e) + suf; if (p < 1) requestAnimationFrame(step); }
     setTimeout(function(){ requestAnimationFrame(step); }, 500);
+  });
+})();
+</script>
+
+<script>
+/* "More agents" waitlist: posts to Netlify Forms (form "more-agents", registered in the site's public/__forms.html). */
+(function(){
+  var f = document.getElementById('waitlist'); if (!f) return;
+  var msg = f.querySelector('.wl-msg');
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = f.elements.namedItem('name').value.trim(), email = f.elements.namedItem('email').value.trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = 'wl-msg err'; msg.textContent = 'Add your name and a valid email.'; return; }
+    var btn = f.querySelector('button'); btn.disabled = true; msg.className = 'wl-msg'; msg.textContent = 'Sending...';
+    var body = new URLSearchParams(); new FormData(f).forEach(function(v, k){ body.append(k, String(v)); });
+    fetch('/__forms.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+      .then(function(r){ if (!r.ok) throw new Error(r.status);
+        var d = document.createElement('div'); d.className = 'wl-done'; d.setAttribute('role','status');
+        d.innerHTML = '<span class="ok" aria-hidden="true">✓</span><div><b></b><span>We\'ll email you the moment the next agent is ready.</span></div>';
+        d.querySelector('b').textContent = "You're on the list, " + name.split(' ')[0] + '.';
+        f.replaceWith(d);
+      })
+      .catch(function(){ btn.disabled = false; msg.className = 'wl-msg err'; msg.textContent = "That didn't go through. Try again, or text 956-793-9152."; });
   });
 })();
 </script>
