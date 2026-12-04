@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
       // VBS partner pricing (Nov 2026): plans only for Valley Beauty Supply
       // customers. Built in rgv-marketing clients/rgvpm/vbs-landing.
       { source: "/vbs", destination: "/vbs.html" },
+      // Daily Vitals (Dec 2026): CEO Summary product page with on-page Stripe
+      // checkout via /api/daily-vitals/checkout. Built in rgv-marketing
+      // clients/rgvpm/ceo-summary-agent (build.py).
+      { source: "/daily-vitals", destination: "/daily-vitals.html" },
     ];
   },
   async redirects() {
