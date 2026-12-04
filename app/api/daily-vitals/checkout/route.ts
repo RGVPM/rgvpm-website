@@ -1,8 +1,8 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import { SITE } from "@/lib/site";
 
 /**
- * POST /api/daily-vitals/checkout  { "plan": "standard" | "member" }
+ * POST /api/daily-vitals/checkout
  *
  * On-page checkout for Daily Vitals (public/daily-vitals.html). Creates an
  * embedded Stripe Checkout session and returns its client secret plus the
@@ -10,30 +10,18 @@ import { SITE } from "@/lib/site";
  * Stripe page.
  *
  * Until STRIPE_SECRET_KEY and STRIPE_PUBLISHABLE_KEY are set in Netlify it
- * returns the plan's payment link, and the page sends the buyer there, so
- * the buy button never dead-ends.
+ * returns the payment link, and the page sends the buyer there, so the buy
+ * button never dead-ends.
+ *
+ * One plan. Beautiphi members get $49/mo with the BEAUTIPHI promotion code.
  */
-type Plan = "standard" | "member";
+const PRICE = process.env.STRIPE_PRICE_DV_STANDARD ?? "price_1Uj0gPH1SsuiB1OwqNgaCEtK"; // $99/mo
+const LINK = "https://buy.stripe.com/fZu3cv3Yw9OC7tMaNz7Zu0Q";
 
-const PLANS: Record<Plan, { price: string; link: string }> = {
-  standard: {
-    price: process.env.STRIPE_PRICE_DV_STANDARD ?? "price_1Uj0gPH1SsuiB1OwqNgaCEtK", // $99/mo
-    link: "https://buy.stripe.com/fZu3cv3Yw9OC7tMaNz7Zu0Q",
-  },
-  member: {
-    price: process.env.STRIPE_PRICE_DV_MEMBER ?? "price_1Uj0gQH1SsuiB1OwoD35AiDz", // $49/mo, Beautiphi members
-    link: "https://buy.stripe.com/6oUeVdamU2ma29sdZL7Zu0R",
-  },
-};
-
-export async function POST(req: NextRequest) {
-  const { plan: planParam } = (await req.json().catch(() => ({}))) as { plan?: string };
-  const plan: Plan = planParam === "member" ? "member" : "standard";
-  const { price, link } = PLANS[plan];
-
+export async function POST() {
   const key = process.env.STRIPE_SECRET_KEY;
   const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
-  if (!key || !publishableKey) return NextResponse.json({ url: link });
+  if (!key || !publishableKey) return NextResponse.json({ url: LINK });
 
   const body = new URLSearchParams({
     mode: "subscription",
@@ -41,7 +29,7 @@ export async function POST(req: NextRequest) {
     ui_mode: "embedded_page",
     redirect_on_completion: "if_required",
     return_url: `${SITE.url}/daily-vitals?paid={CHECKOUT_SESSION_ID}`,
-    "line_items[0][price]": price,
+    "line_items[0][price]": PRICE,
     "line_items[0][quantity]": "1",
     allow_promotion_codes: "true",
     "phone_number_collection[enabled]": "true",
@@ -55,7 +43,6 @@ export async function POST(req: NextRequest) {
     "custom_fields[1][type]": "text",
     "custom_fields[1][optional]": "true",
     "subscription_data[metadata][product]": "daily-vitals",
-    "subscription_data[metadata][plan]": plan,
   });
 
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
@@ -66,7 +53,7 @@ export async function POST(req: NextRequest) {
   const session = (await res.json()) as { client_secret?: string; error?: { message: string } };
   if (!res.ok || !session.client_secret) {
     console.error("Daily Vitals checkout failed:", session.error?.message ?? res.status);
-    return NextResponse.json({ url: link });
+    return NextResponse.json({ url: LINK });
   }
   return NextResponse.json({ clientSecret: session.client_secret, publishableKey });
 }
