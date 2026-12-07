@@ -96,7 +96,9 @@ export default function SpanishHubPage() {
               <span className="rg-pill">Un Solo Equipo</span>
               <h2 className="rg-display rg-svc-h2">Todo lo que su Negocio Necesita en Línea</h2>
               <p style={{ fontSize: 14.5, color: "var(--muted)", lineHeight: 1.7, marginTop: 12 }}>
-                Las páginas de cada servicio están en inglés por ahora. La de diseño de páginas web ya está en español.
+                Las páginas de cada servicio están en inglés por ahora. Ya están en español la de{" "}
+                <Link href={ES_PATHS.diseno} className="rg-text-link">diseño de páginas web</Link> y la de{" "}
+                <Link href={ES_PATHS.medspa} className="rg-text-link">marketing para med spas</Link>.
               </p>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }} className="svc-grid-responsive">

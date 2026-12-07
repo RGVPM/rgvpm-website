@@ -3,6 +3,7 @@ import { PLANS, canonical } from "@/lib/site";
 
 /**
  * Spanish pages (phase 1): the /es hub, /es/precios and /es/diseno-de-paginas-web.
+ * Phase 2 (2026-12-07): /es/marketing-para-med-spas (copy in lib/bilingualMedspa.ts).
  * Each has an English twin; ES_ALTERNATES feeds hreflang on both sides.
  * Prices are never typed here: they come from PLANS in lib/site.ts by exact name.
  */
@@ -11,6 +12,7 @@ export const ES_PATHS = {
   hub: "/es",
   precios: "/es/precios",
   diseno: "/es/diseno-de-paginas-web",
+  medspa: "/es/marketing-para-med-spas",
 } as const;
 
 /** English twin of each Spanish page. */
@@ -18,6 +20,7 @@ const EN_TWIN: Record<string, string> = {
   [ES_PATHS.hub]: "/",
   [ES_PATHS.precios]: "/pricing",
   [ES_PATHS.diseno]: "/services/website-design",
+  [ES_PATHS.medspa]: "/bilingual-med-spa-marketing",
 };
 
 /**
@@ -40,8 +43,9 @@ function price(name: (typeof PLANS)[number]["name"]) {
 
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
+/** Spanish form of ENTITY_LINE in lib/site.ts (med spa positioning, 2026-11-22). */
 export const ES_ENTITY =
-  "RGV Performance Marketing es una agencia de IA y marketing con sede en Harlingen, Texas, que atiende a negocios en todo Estados Unidos.";
+  "RGV Performance Marketing es una agencia de IA y marketing para med spas y clínicas de estética, con sede en Harlingen, Texas, que atiende a clínicas en todo Estados Unidos.";
 
 /** Spanish plan cards, in the same order as /pricing. */
 export const ES_PLANS = [

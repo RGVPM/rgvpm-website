@@ -142,6 +142,7 @@ export function GET() {
   lines.push(`- [ScanRank: AI readiness score for med spas](${u("/scanrank")})`);
   lines.push(`- [Med Spa Ad Checker: will Meta reject your ad?](${u("/med-spa-ad-checker")})`);
   lines.push(`- [Free Tools for Med Spas](${u(FREE_TOOLS_PATH)})`);
+  lines.push(`- [Bilingual Med Spa Marketing](${u("/bilingual-med-spa-marketing")}): Spanish treatment pages, Google posts, ads and follow-up texts for med spas, with a December 2026 re-check of The Texas Med Spa Website Report sample (15 of 676 homepages had a Spanish page). Spanish version: [Marketing para Med Spas](${u("/es/marketing-para-med-spas")})`);
   lines.push(`- [Areas We Serve](${u("/areas-we-serve")})`);
   lines.push(`- [About](${u("/about")})`);
   lines.push(`- [Company Facts](${u("/company-facts")}): short, quotable answers about RGV Performance Marketing, updated ${COMPANY_FACTS_UPDATED}`);
