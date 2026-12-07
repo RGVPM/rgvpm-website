@@ -240,6 +240,11 @@ export default function MedspaMarketingPage() {
                 </Link>
               ))}
             </div>
+            <p style={{ fontSize: 15, color: "var(--navy)", lineHeight: 1.7, marginTop: 24, maxWidth: "70ch" }}>
+              Clients who book in Spanish? See{" "}
+              <Link href="/bilingual-med-spa-marketing" className="rg-text-link">bilingual med spa marketing</Link>, or read it{" "}
+              <Link href="/es/marketing-para-med-spas" hrefLang="es" className="rg-text-link">en español</Link>.
+            </p>
           </div>
         </section>
 

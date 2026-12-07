@@ -25,7 +25,7 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/": "2026-11-22",
   "/about": "2026-11-22",
   "/pricing": "2026-11-22",
-  "/medspa-marketing": "2026-11-30",
+  "/medspa-marketing": "2026-12-07",
   "/growth99-alternatives": "2026-11-22",
   "/med-spa-marketing-agency-pricing": "2026-11-22",
   [GUIDE_PATH]: "2026-11-25",
@@ -37,6 +37,9 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   [FREE_TOOLS_PATH]: "2026-12-01",
   ...Object.fromEntries(FREE_TEMPLATES.map((t) => [templatePath(t.slug), "2026-12-01"])),
   "/areas-we-serve": "2026-11-30",
+  "/bilingual-med-spa-marketing": "2026-12-07",
+  [ES_PATHS.medspa]: "2026-12-07",
+  [ES_PATHS.hub]: "2026-12-07",
   "/built-by-rgvpm": "2026-11-22",
   "/company-facts": "2026-11-22",
   ...Object.fromEntries(TEXAS_CITIES.map((c) => [c.path, c.slug === "mcallen" || c.slug === "brownsville" ? "2026-11-30" : "2026-11-22"])),
@@ -44,7 +47,7 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
 };
 
 /** Pages with an /es twin (both sides of each pair). */
-const HAS_SPANISH_TWIN = new Set<string>([...Object.values(ES_PATHS), "/", "/pricing", "/services/website-design"]);
+const HAS_SPANISH_TWIN = new Set<string>([...Object.values(ES_PATHS), "/", "/pricing", "/services/website-design", "/bilingual-med-spa-marketing"]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
@@ -65,6 +68,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     FREE_TOOLS_PATH,
     ...FREE_TEMPLATES.map((t) => templatePath(t.slug)),
     "/areas-we-serve",
+    // English twin of /es/marketing-para-med-spas (lib/bilingualMedspa.ts).
+    "/bilingual-med-spa-marketing",
     // Texas metro med spa pages (lib/texasMedspa.ts).
     ...TEXAS_CITIES.map((c) => c.path),
     "/digital-marketing-harlingen-tx",
