@@ -16,9 +16,6 @@
   --navy-mid: #1A3157;
   --cream: #FDF8EC;
   --cream-dark: #F6F0E3;
-  /* "Aesthetics edition" accents from the social graphics (DESIGN.md) */
-  --lux-blue: #24487A;
-  --champagne: #E2CBA6;
   --text: #10223F;
   --muted: #4A5B78;
   --border: rgba(16,34,63,0.12);
@@ -3421,97 +3418,244 @@ a.rg-contact-value:hover { color: var(--blue-ink); }
   .ft-copy-head { padding-left: 12px; }
 }
 
-/* ── Homepage hero: "editorial luxe" ─────────────────────────────
-   The social graphics' aesthetics edition carried onto the hero: a
-   deep lux-blue to navy band with film grain, a champagne hairline
-   frame, a slow champagne spotlight behind the phones, and the
-   punchline in Instrument Serif. Bright blue is kept for the one
-   button. Scoped to .rg-hero-lux so other bands keep their look.
+/* ── Homepage hero ────────────────────────────────────────────────
+   Centered message over a large showcase of real client sites. Plain
+   on purpose: cream canvas, navy type, bright blue only on the main
+   button. The headline face (Instrument Sans) comes from next/font in
+   HomeHero; sizes here are tuned to it.
    ─────────────────────────────────────────────────────────────── */
-.rg-hero-lux {
+.rg-pro {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(158deg, var(--lux-blue) 0%, #1B3763 46%, var(--navy) 100%);
+  background: var(--cream);
+  /* The sticky nav is ~80px and overlays the hero, so the top padding has
+     to clear it plus breathing room. */
+  padding: clamp(128px, 15vh, 164px) 0 clamp(56px, 6vw, 88px);
 }
-/* Champagne spotlight behind the phones, cool light top left */
-.rg-hero-lux::before,
-.rg-hero-lux::after {
+.rg-pro-msg {
+  max-width: 1080px;
+  margin: 0 auto;
+  text-align: center;
+}
+.rg-pro-title {
+  margin: 0 0 var(--s6);
+  color: var(--navy);
+  font-size: clamp(40px, 6.2vw, 80px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.rg-pro-lede {
+  max-width: 34em;
+  margin: 0 auto var(--s7);
+  color: var(--muted);
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.6;
+}
+.rg-pro-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-bottom: var(--s6);
+}
+.rg-pro-cta,
+.rg-pro-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: var(--r-hero-sm);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-med) var(--ease);
+}
+.rg-pro-cta {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 12px 28px -12px rgba(11,140,235,0.7);
+}
+.rg-pro-cta:hover { background: var(--blue-deep); transform: translateY(-1px); }
+.rg-pro-ghost {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid rgba(16,34,63,0.16);
+  box-shadow: var(--shadow-1);
+}
+.rg-pro-ghost:hover { border-color: rgba(16,34,63,0.4); transform: translateY(-1px); }
+.rg-pro-proof {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.rg-pro-proof li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.rg-pro-proof svg { color: var(--blue-ink); flex-shrink: 0; }
+/* The showcase straddles a full-bleed navy band that runs from its
+   middle to the bottom of the hero. */
+.rg-pro-visual { position: relative; margin-top: clamp(44px, 5vw, 64px); }
+.rg-pro-visual::before {
   content: "";
   position: absolute;
-  z-index: -2;
-  border-radius: 50%;
-  pointer-events: none;
+  z-index: -1;
+  top: 42%;
+  bottom: calc(-1 * clamp(56px, 6vw, 88px));
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  background: var(--navy);
 }
-.rg-hero-lux::before {
-  width: 760px; height: 760px;
-  right: -60px; top: 50%;
-  margin-top: -380px;
-  background: radial-gradient(circle, rgba(226,203,166,0.3), rgba(226,203,166,0.1) 42%, transparent 68%);
+
+/* Showcase: browser window with a phone in front, cycling four live
+   client sites in sync. Every .rg-show-slide runs the same keyframes,
+   offset by --i x 5s, so browser, phone and address bar always match.
+   The incoming slide wipes up on top (z-index 2) while the outgoing one
+   stays solid underneath, then the old one hides. */
+.rg-show { margin: 0; }
+.rg-show-stage {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-right: 9%;
 }
-.rg-hero-lux::after {
-  width: 720px; height: 720px;
-  left: -260px; top: -320px;
-  background: radial-gradient(circle, rgba(120,170,230,0.2), transparent 65%);
+.rg-browser {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(16,34,63,0.1),
+    0 2px 4px rgba(16,34,63,0.04),
+    0 50px 100px -40px rgba(16,34,63,0.45);
 }
-.rg-lux-grain {
+.rg-browser-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid rgba(16,34,63,0.08);
+}
+.rg-browser-dots { display: flex; gap: 7px; }
+.rg-browser-dots i { width: 11px; height: 11px; border-radius: 50%; background: #E4DFD4; }
+.rg-browser-url {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(360px, 56%);
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 8px;
+  background: #F4F1EA;
+  color: var(--muted);
+  font-size: 13px;
+}
+.rg-browser-url .rg-show-slide {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.09;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  background-size: 180px 180px;
+  border-radius: inherit;
+  background: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
-.rg-lux-frame {
+.rg-browser-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #F4F1EA;
+}
+.rg-browser-screen img,
+.rg-show-phone-screen img {
   position: absolute;
-  inset: 100px 28px 28px;
-  z-index: -1;
-  pointer-events: none;
-  border: 1px solid rgba(226,203,166,0.32);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
-.rg-hero-lux .rg-label { color: var(--champagne); }
-.rg-lux-accent {
-  display: block;
-  color: var(--champagne);
-  font-size: 1.14em;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1;
-  margin-top: 0.06em;
-}
-.rg-hero-lux .rg-hero-cta:hover {
-  background: var(--blue-light) !important;
-  box-shadow: 0 20px 44px -14px rgba(11,140,235,0.85) !important;
-}
-.rg-hero-lux .rg-hero-secondary { text-decoration-color: rgba(226,203,166,0.55); }
-.rg-hero-lux .rg-hero-secondary:hover,
-.rg-hero-lux .rg-hero-secondary:focus-visible { text-decoration-color: var(--champagne); }
-.rg-hero-lux .rg-hero-proof-item + .rg-hero-proof-item::before { background: rgba(226,203,166,0.45); }
-.rg-hero-lux .rg-sparkle { color: var(--champagne); text-shadow: 0 0 14px rgba(226,203,166,0.45); }
-.rg-hero-lux .rg-sparkle--2 { color: var(--cream); }
-.rg-hero-lux .rg-phone-frame {
+.rg-show-phone {
+  position: absolute;
+  right: 0;
+  bottom: -7%;
+  width: 22%;
+  padding: 2.2%;
+  border-radius: 18%/8.5%;
+  background: #0B1220;
   box-shadow:
-    0 50px 90px -30px rgba(3,8,20,0.85),
-    inset 0 0 0 1.2cqw #1E2A3E,
-    0 0 0 1px rgba(226,203,166,0.3);
+    0 0 0 1px rgba(255,255,255,0.14),
+    0 40px 70px -28px rgba(3,8,20,0.8);
 }
-.rg-hero-lux .rg-phone-frame:hover,
-.rg-hero-lux .rg-phone-frame:focus-visible {
-  box-shadow:
-    0 60px 100px -30px rgba(3,8,20,0.9),
-    inset 0 0 0 1.2cqw #1E2A3E,
-    0 0 0 2px var(--champagne);
+.rg-show-phone-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 585 / 1266;
+  border-radius: 14%/6.5%;
+  background: #fff;
 }
-@keyframes rgPulseBlue { 0% { box-shadow: 0 0 0 0 rgba(90,180,255,0.5); } 70%, 100% { box-shadow: 0 0 0 16px rgba(90,180,255,0); } }
+.rg-show-caption {
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  text-align: center;
+  color: rgba(253,248,236,0.66);
+  font-size: 13.5px;
+}
+.rg-show-caption a {
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(253,248,236,0.3);
+}
+.rg-show-caption a:hover { border-color: var(--cream); }
+
+/* Without motion only the first site shows */
+.rg-show-slide { opacity: 0; }
+.rg-show-slide:first-child { opacity: 1; }
+@keyframes rgShowCycle {
+  0%     { opacity: 1; z-index: 2; clip-path: inset(100% 0 0 0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  4.5%   { opacity: 1; z-index: 2; clip-path: inset(0 0 0 0); }
+  25%    { z-index: 2; }
+  25.1%  { z-index: 1; }
+  29.5%  { opacity: 1; }
+  29.6%  { opacity: 0; }
+  100%   { opacity: 0; z-index: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes rgShowRise {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .rg-hero-lux::before { animation: rgDrift 18s ease-in-out infinite reverse; }
-  .rg-hero-lux .rg-hero-actions .rg-hero-cta { animation-name: rgPulseBlue; }
+  .rg-show-slide {
+    animation: rgShowCycle 20s linear infinite both;
+    animation-delay: calc(var(--i) * 5s - 1s);
+  }
+  .rg-show-stage { animation: rgShowRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
 }
-@media (max-width: 1023px) {
-  .rg-hero-lux::before { right: 50%; margin-right: -380px; top: auto; bottom: -200px; margin-top: 0; }
-}
-@media (max-width: 560px) {
-  .rg-lux-frame { inset: 92px 12px 12px; }
+
+@media (max-width: 640px) {
+  .rg-pro-msg { text-align: left; }
+  .rg-pro-title { letter-spacing: -0.03em; }
+  .rg-pro-lede { margin-left: 0; }
+  .rg-pro-actions { flex-direction: column; align-items: stretch; }
+  .rg-pro-proof { flex-direction: column; align-items: flex-start; }
+  .rg-show-stage { padding-right: 14%; }
+  .rg-show-phone { width: 32%; bottom: -10%; }
+  .rg-browser { border-radius: 10px; }
+  .rg-browser-bar { height: 32px; padding: 0 10px; }
+  .rg-browser-dots { gap: 5px; }
+  .rg-browser-dots i { width: 8px; height: 8px; }
+  .rg-browser-url { height: 20px; font-size: 10.5px; width: 62%; }
+  .rg-show-caption { text-align: left; }
 }
