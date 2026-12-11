@@ -1,5 +1,10 @@
+import { Instrument_Serif } from "next/font/google";
 import WorkStack from "@/components/home/WorkStack";
 import { SITE } from "@/lib/site";
+
+// Punchline face from the social graphics. Regular only (no italics), self-
+// hosted by next/font and loaded on the homepage only.
+const serif = Instrument_Serif({ weight: "400", subsets: ["latin"], display: "swap" });
 
 /**
  * Homepage hero.
@@ -10,9 +15,10 @@ import { SITE } from "@/lib/site";
  * touches only transform / opacity, so none of it can shift layout.
  *
  * Two columns: message left, real client sites right, collapsing to a
- * single stack at 1024px. The background is the brand's bright blue with
- * cream type and a navy accent line, matching the social graphics. No grid
- * texture, no glow blooms: the work on the right is the visual.
+ * single stack at 1024px. The look is the social graphics' aesthetics
+ * edition: a lux-blue to navy band with grain and a champagne hairline frame,
+ * the punchline in champagne Instrument Serif, and bright blue kept for the
+ * one button (`.rg-hero-lux` in globals.css).
  */
 
 export default function HomeHero() {
@@ -25,24 +31,23 @@ export default function HomeHero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="rg-glow-band"
+      className="rg-hero-lux"
       style={{
-        background: "linear-gradient(180deg, var(--blue) 0%, #0A82DD 100%)",
-        position: "relative",
-        overflow: "hidden",
         // The sticky nav is ~80px and overlays the hero, so the top padding
         // has to clear it plus breathing room; the bottom needs less.
         paddingTop: "clamp(120px, 14vh, 152px)",
         paddingBottom: "clamp(64px, 8vh, 96px)",
       }}
     >
+      <div className="rg-lux-grain" aria-hidden="true" />
+      <div className="rg-lux-frame" aria-hidden="true" />
       <div className="rg-container" style={{ position: "relative" }}>
         <div className="rg-hero-grid">
           {/* ── Message ─────────────────────────────────────────── */}
           <div className="rg-hero-msg">
             <p
               className="hero-animate rg-label"
-              style={{ color: "var(--cream)", margin: "0 0 var(--s5)", animationDelay: "0s" }}
+              style={{ margin: "0 0 var(--s5)", animationDelay: "0s" }}
             >
               Harlingen, TX &middot; AI &amp; Marketing Agency
             </p>
@@ -64,10 +69,10 @@ export default function HomeHero() {
                 Isn&rsquo;t Better.
               </span>
               <span
-                className="hero-animate"
-                style={{ display: "block", color: "var(--navy)", animationDelay: "0.19s" }}
+                className={`hero-animate rg-lux-accent ${serif.className}`}
+                style={{ animationDelay: "0.19s" }}
               >
-                They Just Show Up First.
+                They just show up first.
               </span>
             </h1>
 
@@ -111,17 +116,17 @@ export default function HomeHero() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 10,
-                  background: "var(--cream)",
-                  color: "var(--navy)",
+                  background: "var(--blue)",
+                  color: "#fff",
                   fontWeight: 700,
-                  // Cream on the blue hero, like the "Swipe" pill in the
-                  // social graphics; navy on cream is 15:1.
+                  // Bright blue is reserved for this one action; white on
+                  // the brand blue at 19px/700 passes as large text.
                   fontSize: 19,
                   lineHeight: 1,
                   padding: "19px 26px",
                   borderRadius: "var(--r-hero-sm)",
                   textDecoration: "none",
-                  boxShadow: "0 14px 34px -14px rgba(16,34,63,0.55)",
+                  boxShadow: "0 16px 38px -14px rgba(11,140,235,0.75)",
                   transition:
                     "transform var(--t-fast) var(--ease), box-shadow var(--t-med) var(--ease)",
                 }}
