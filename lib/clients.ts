@@ -53,4 +53,6 @@ export const CLIENTS: Client[] = [
   // default so the small "Regenerative Aesthetics" line stays legible.
   // Unlinked by request.
   { name: "Face Forward Regenerative Aesthetics", logo: "/clients/face-forward.png", maxHeight: 120 },
+  // Teal + gray transparent PNG from beautiphiyou.com, used as-is.
+  { name: "Beautiphi Aesthetic Boutique", url: "https://beautiphiyou.com", logo: "/clients/beautiphi.png" },
 ];
