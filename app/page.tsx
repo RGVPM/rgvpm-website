@@ -9,6 +9,7 @@ import BlogEditorial from "@/components/home/BlogEditorial";
 import HomeFaq from "@/components/home/HomeFaq";
 import FinalCta from "@/components/home/FinalCta";
 import JsonLd from "@/components/JsonLd";
+import { display } from "@/components/home/fonts";
 import { faqSchema, socialMeta, SITE, PLANS } from "@/lib/site";
 import { homeFaqs } from "@/lib/faqs";
 import { esAlternates } from "@/lib/es";
@@ -18,7 +19,9 @@ export default function Home() {
     <>
       {/* Business + WebSite nodes are emitted site-wide from app/layout.tsx. */}
       <JsonLd data={[faqSchema(homeFaqs)]} />
-      <main>
+      {/* rg-home scopes the homepage's restyle (headings, logo strip) so
+          shared classes keep their look on every other page. */}
+      <main className={`rg-home ${display.variable}`}>
         <HomeHero />
         {/* Client logo marquee — each logo links out to the client's site. */}
         <IndustryStrip />

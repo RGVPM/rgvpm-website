@@ -1,4 +1,3 @@
-import { Label } from "@/components/home/Primitives";
 import { SOCIAL_LINKS } from "@/lib/site";
 
 /**
@@ -6,7 +5,8 @@ import { SOCIAL_LINKS } from "@/lib/site";
  * the cream blog strip. LinkedIn leads, since that's where the longer
  * client breakdowns are posted; Instagram and Facebook follow.
  *
- * Plain navy, no texture or glow: same treatment as the hero. Server
+ * Plain navy, no texture or glow, headings in the homepage display face
+ * (--font-display) like every other section. Server
  * component, no client JS. Handles and URLs come from lib/site.ts, which
  * also feeds the footer and the schema `sameAs` list, so they can't drift.
  *
@@ -63,7 +63,7 @@ export default function SocialFollow() {
     <section
       aria-labelledby="social-heading"
       style={{
-        background: "linear-gradient(180deg, #0C1B33 0%, var(--navy) 100%)",
+        background: "var(--navy)",
         paddingBlock: "var(--section-y)",
       }}
     >
@@ -79,20 +79,15 @@ export default function SocialFollow() {
         >
           {/* ── Copy + LinkedIn CTA ─────────────────────────────── */}
           <div className="rg-reveal">
-            <Label tone="dark">Follow Along</Label>
-            <h2
-              id="social-heading"
-              className="rg-display"
-              style={{ fontSize: "var(--fs-h2)", color: "#fff", margin: "var(--s4) 0 0" }}
-            >
-              Let&rsquo;s Connect On LinkedIn.
+            <p className="rg-pro-eyebrow rg-pro-eyebrow--dark">Follow along</p>
+            <h2 id="social-heading" className="rg-pro-h2 rg-pro-h2--dark">
+              Let&rsquo;s connect on LinkedIn.
             </h2>
             <p
               style={{
-                fontSize: 17,
-                fontWeight: 300,
-                lineHeight: 1.7,
-                color: "rgba(255,255,255,0.7)",
+                fontSize: 18,
+                lineHeight: 1.6,
+                color: "rgba(255,255,255,0.72)",
                 maxWidth: "50ch",
                 margin: "var(--s5) 0 0",
               }}
@@ -105,24 +100,8 @@ export default function SocialFollow() {
               href={linkedin.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="rg-btn rg-hero-cta"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 10,
-                marginTop: "var(--s6)",
-                background: "var(--blue)",
-                color: "#fff",
-                fontWeight: 700,
-                fontSize: 18,
-                lineHeight: 1,
-                padding: "17px 24px",
-                borderRadius: "var(--r-hero-sm)",
-                textDecoration: "none",
-                boxShadow: "var(--shadow-blue)",
-                transition:
-                  "transform var(--t-fast) var(--ease), box-shadow var(--t-med) var(--ease)",
-              }}
+              className="rg-btn rg-pro-cta"
+              style={{ marginTop: "var(--s6)" }}
             >
               <Mark name="LinkedIn" size={18} />
               Follow on LinkedIn
@@ -165,8 +144,8 @@ export default function SocialFollow() {
                   gap: "var(--s4)",
                   padding: "var(--s5) var(--s5)",
                   borderRadius: "var(--r-md)",
-                  border: "1px solid rgba(11,140,235,0.45)",
-                  background: "rgba(11,140,235,0.09)",
+                  border: "1px solid rgba(255,255,255,0.24)",
+                  background: "rgba(255,255,255,0.07)",
                   textDecoration: "none",
                 }}
               >
@@ -191,11 +170,12 @@ export default function SocialFollow() {
                 <span style={{ display: "grid", gap: 5, minWidth: 0 }}>
                   <span
                     style={{
-                      fontFamily: "'Bebas Neue', sans-serif",
-                      fontSize: 26,
-                      letterSpacing: "0.05em",
+                      fontFamily: "var(--font-display), sans-serif",
+                      fontWeight: 600,
+                      fontSize: 21,
+                      letterSpacing: "-0.01em",
                       color: "#fff",
-                      lineHeight: 1,
+                      lineHeight: 1.1,
                     }}
                   >
                     LinkedIn
@@ -254,11 +234,12 @@ export default function SocialFollow() {
                   <span style={{ display: "grid", gap: 4, minWidth: 0 }}>
                     <span
                       style={{
-                        fontFamily: "'Bebas Neue', sans-serif",
-                        fontSize: 21,
-                        letterSpacing: "0.05em",
+                        fontFamily: "var(--font-display), sans-serif",
+                        fontWeight: 600,
+                        fontSize: 18,
+                        letterSpacing: "-0.01em",
                         color: "#fff",
-                        lineHeight: 1,
+                        lineHeight: 1.1,
                       }}
                     >
                       {s.name}

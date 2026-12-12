@@ -1,12 +1,13 @@
 import Link from "next/link";
-import Icon from "@/components/Icon";
-import { Label, Section } from "@/components/home/Primitives";
+import { Section } from "@/components/home/Primitives";
 import { POSTS } from "@/lib/posts";
 
 /**
  * Blog strip, reworked as one lead article plus supporting articles.
  * Every title, excerpt, category and read time is a server-rendered link
  * — nothing is hover-only, so the copy stays crawlable and readable.
+ * No icons, glows or pills: type and hairlines carry it, like the rest of
+ * the homepage.
  */
 export default function BlogEditorial() {
   const posts = POSTS.slice(0, 3);
@@ -29,25 +30,12 @@ export default function BlogEditorial() {
           }}
         >
           <div>
-            <Label>From Our Blog</Label>
-            <h2
-              id="blog-heading"
-              className="rg-display"
-              style={{ fontSize: "var(--fs-h2)", color: "var(--navy)", margin: "var(--s4) 0 0" }}
-            >
-              Local Marketing, Made Practical
+            <p className="rg-pro-eyebrow">From our blog</p>
+            <h2 id="blog-heading" className="rg-pro-h2">
+              Local marketing, made practical.
             </h2>
           </div>
-          <Link
-            href="/blog"
-            style={{
-              fontSize: 14,
-              fontWeight: 700,
-              color: "var(--blue-ink)",
-              textDecoration: "none",
-              whiteSpace: "nowrap",
-            }}
-          >
+          <Link href="/blog" className="rg-pro-link" style={{ marginTop: 0, whiteSpace: "nowrap" }}>
             View all articles <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -80,18 +68,6 @@ export default function BlogEditorial() {
               minHeight: 320,
             }}
           >
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                right: "-18%",
-                top: "-30%",
-                width: "70%",
-                aspectRatio: "1",
-                background: "radial-gradient(circle, rgba(11,140,235,0.22) 0%, transparent 66%)",
-                pointerEvents: "none",
-              }}
-            />
             <div style={{ position: "relative" }}>
               <div
                 style={{
@@ -106,27 +82,19 @@ export default function BlogEditorial() {
                   marginBottom: "var(--s5)",
                 }}
               >
-                <span
-                  style={{
-                    background: "rgba(11,140,235,0.16)",
-                    border: "1px solid rgba(11,140,235,0.35)",
-                    borderRadius: "var(--r-pill)",
-                    padding: "6px 12px",
-                  }}
-                >
-                  Latest
-                </span>
-                <span style={{ color: "rgba(255,255,255,0.45)" }}>
+                <span>Latest</span>
+                <span style={{ color: "rgba(255,255,255,0.6)" }}>
                   {lead.category} · {lead.readMinutes} min read
                 </span>
               </div>
               <h3
-                className="rg-display"
+                className="rg-pro-h3"
                 style={{
-                  fontSize: "clamp(26px, 2.8vw, 40px)",
+                  fontSize: "clamp(26px, 2.6vw, 36px)",
+                  lineHeight: 1.12,
                   color: "#fff",
                   margin: "0 0 var(--s4)",
-                  maxWidth: "20ch",
+                  maxWidth: "22ch",
                 }}
               >
                 {lead.title}
@@ -134,7 +102,7 @@ export default function BlogEditorial() {
               <p
                 style={{
                   fontSize: 15,
-                  color: "rgba(255,255,255,0.62)",
+                  color: "rgba(255,255,255,0.7)",
                   lineHeight: 1.7,
                   margin: 0,
                   maxWidth: "52ch",
@@ -175,21 +143,6 @@ export default function BlogEditorial() {
                   flex: 1,
                 }}
               >
-                <span
-                  style={{
-                    width: 42,
-                    height: 42,
-                    borderRadius: "var(--r-sm)",
-                    background: "var(--cream)",
-                    border: "1px solid var(--border)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}
-                >
-                  <Icon name={p.icon} size={20} color="var(--blue)" />
-                </span>
                 <span style={{ minWidth: 0 }}>
                   <span
                     style={{
@@ -207,10 +160,12 @@ export default function BlogEditorial() {
                   <span
                     style={{
                       display: "block",
-                      fontSize: 16,
-                      fontWeight: 700,
+                      fontFamily: "var(--font-display), sans-serif",
+                      fontSize: 19,
+                      fontWeight: 600,
+                      letterSpacing: "-0.015em",
                       color: "var(--navy)",
-                      lineHeight: 1.35,
+                      lineHeight: 1.25,
                       marginBottom: 8,
                     }}
                   >
