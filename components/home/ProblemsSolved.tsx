@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { Button, Label, Lede, Section, SectionHeading } from "@/components/home/Primitives";
+import { Section } from "@/components/home/Primitives";
 import { SITE } from "@/lib/site";
 
 /**
  * "The busywork, handled": AI sold as the fix for a problem the owner
- * already has, not as a product. Each card names the problem first, then
- * a "We handle it" pill with the orange check, the same card the social
- * graphics use. AI only comes up once, at the end, as the how.
+ * already has, not as a product. Heading and CTA on the left (sticky on
+ * desktop), four numbered rows on the right: the problem, then the fix
+ * with a check. AI only comes up once, under the heading, as the how.
  *
  * Every fix here maps to something in the plans (lead inbox and follow-up,
  * reminders, review requests, the after-hours website assistant). No
@@ -31,63 +31,52 @@ const PROBLEMS = [
   },
 ];
 
-const mono = "var(--font-dm-mono), ui-monospace, monospace";
-
 export default function ProblemsSolved() {
   return (
     <Section id="busywork" background="var(--cream)" labelledBy="busywork-heading">
-      <div className="rg-container">
-        <div className="rg-reveal">
-          <Label>Less busywork</Label>
-          <SectionHeading id="busywork-heading">
-            The Busywork, Handled.
-            <br />
-            <span style={{ color: "var(--blue)" }}>You Stay With Your Clients.</span>
-          </SectionHeading>
-          <Lede>
+      <div className="rg-container rg-pro-split">
+        <div className="rg-pro-split-aside">
+          <p className="rg-pro-eyebrow">Less busywork</p>
+          <h2 id="busywork-heading" className="rg-pro-h2">
+            The busywork, handled. <span className="rg-pro-dim">You stay with your clients.</span>
+          </h2>
+          <p className="rg-pro-sub">
             Most of what slips through the cracks is the same few jobs. We set them up to run on
             their own, then keep an eye on them for you.
-          </Lede>
-        </div>
-
-        <ul className="rg-problems">
-          {PROBLEMS.map((p, i) => (
-            <li key={p.problem} className="rg-problem rg-reveal">
-              <p style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--blue-ink)", margin: 0 }}>
-                Problem {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 style={{ fontSize: 21, fontWeight: 700, lineHeight: 1.3, color: "var(--navy)", margin: "10px 0 0" }}>
-                {p.problem}
-              </h3>
-              <div className="rg-handled">
-                <span className="rg-handled-check" aria-hidden="true">
-                  ✓
-                </span>
-                <div>
-                  <p style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--blue-ink)", margin: 0 }}>
-                    We handle it
-                  </p>
-                  <p style={{ fontSize: 15.5, lineHeight: 1.55, color: "var(--navy)", margin: "4px 0 0" }}>{p.fix}</p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <div className="rg-problems-foot rg-reveal">
-          <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--muted)", margin: 0, maxWidth: "52ch" }}>
+          </p>
+          <p className="rg-pro-note">
             Behind the scenes it&rsquo;s AI and automation we build and run for you. You
             don&rsquo;t have to learn any of it.
           </p>
-          <div style={{ display: "flex", alignItems: "center", gap: "var(--s5)", flexWrap: "wrap" }}>
-            <Button href={SITE.bookingUrl}>
+          <div className="rg-pro-actions rg-pro-actions--start">
+            <a href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer" className="rg-btn rg-pro-cta">
               Book with us! <span aria-hidden="true">→</span>
-            </Button>
-            <Link href="/services/ai-implementation" className="rg-text-link">
-              How we use AI
+            </a>
+            <Link href="/services/ai-implementation" className="rg-pro-link">
+              How we use AI <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
+
+        <ol className="rg-pro-rows">
+          {PROBLEMS.map((p, i) => (
+            <li key={p.problem} className="rg-pro-row rg-reveal">
+              <span className="rg-pro-num">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 className="rg-pro-h3">{p.problem}</h3>
+                <p className="rg-pro-fix">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span>
+                    <span className="sr-only">We handle it: </span>
+                    {p.fix}
+                  </span>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </Section>
   );

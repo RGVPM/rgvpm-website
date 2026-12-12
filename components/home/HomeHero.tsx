@@ -1,11 +1,5 @@
-import { Instrument_Sans } from "next/font/google";
 import HeroShowcase from "@/components/home/HeroShowcase";
 import { SITE } from "@/lib/site";
-
-// Headline face: a tight, heavy grotesk in place of Bebas, so the hero reads
-// like a product company rather than a local shop. Self-hosted by next/font
-// and loaded on the homepage only.
-const display = Instrument_Sans({ weight: "600", subsets: ["latin"], display: "swap" });
 
 /**
  * Homepage hero.
@@ -32,7 +26,7 @@ export default function HomeHero() {
     <section aria-labelledby="hero-heading" className="rg-pro">
       <div className="rg-container">
         <div className="rg-pro-msg">
-          <h1 id="hero-heading" className={`rg-pro-title ${display.className}`}>
+          <h1 id="hero-heading" className="rg-pro-title">
             <span className="hero-animate" style={{ display: "block", animationDelay: "0.05s" }}>
               Your competitor isn&rsquo;t better.
             </span>

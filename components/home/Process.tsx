@@ -1,11 +1,9 @@
 import { Section } from "@/components/home/Primitives";
 
 /**
- * "New website in 8 to 10 days" as a horizontal three-step rail.
- *
- * The rail is a plain rule with three markers, no scroll listener, no JS.
- * Under 900px the steps stack and the rail turns vertical (globals.css,
- * `.rg-steps`).
+ * "New website in 8 to 10 days" as three steps on a hairline rail: each
+ * step sits under its own rule, with a short navy segment marking the
+ * start. Plain CSS, no JS. Under 900px the steps stack (`.rg-pro-steps`).
  */
 const STEPS = [
   {
@@ -28,42 +26,32 @@ const STEPS = [
   },
 ];
 
-const mono = "var(--font-dm-mono), ui-monospace, monospace";
-
 export default function Process() {
   return (
     <Section id="how-it-works" background="#fff" labelledBy="process-heading">
       <div className="rg-container">
-        <div className="rg-process-head rg-reveal">
-          <h2
-            id="process-heading"
-            className="rg-display"
-            style={{ fontSize: "var(--fs-h2)", color: "var(--navy)", margin: 0 }}
-          >
-            A New Website In As Little As
-            <span style={{ color: "var(--blue)" }}> 8 to 10 Days.</span>
-          </h2>
-          <p style={{ fontSize: 17, lineHeight: 1.7, color: "var(--muted)", margin: 0, maxWidth: "40ch" }}>
+        <header className="rg-pro-head rg-reveal">
+          <div>
+            <p className="rg-pro-eyebrow">How it works</p>
+            <h2 id="process-heading" className="rg-pro-h2">
+              A new website in as little as 8 to 10 days.
+            </h2>
+          </div>
+          <p className="rg-pro-sub">
             No six-month onboarding. We design it, build it, and launch it fast, then keep it working
             for you.
           </p>
-        </div>
+        </header>
 
-        <ol className="rg-steps">
+        <ol className="rg-pro-steps">
           {STEPS.map((s) => (
-            <li key={s.num} className="rg-step rg-reveal">
-              <span className="rg-step-marker rg-display" aria-hidden="true">
-                {s.num}
-              </span>
-              <p style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--blue-ink)", margin: 0 }}>
-                {s.days}
+            <li key={s.num} className="rg-pro-step rg-reveal">
+              <p className="rg-pro-step-meta">
+                <span>{s.num}</span>
+                <span>{s.days}</span>
               </p>
-              <h3 className="rg-display" style={{ fontSize: "clamp(28px, 2.6vw, 36px)", color: "var(--navy)", margin: "var(--s2) 0 var(--s3)" }}>
-                {s.title}
-              </h3>
-              <p style={{ fontSize: 15.5, lineHeight: 1.7, color: "var(--muted)", margin: 0, maxWidth: "36ch" }}>
-                {s.text}
-              </p>
+              <h3 className="rg-pro-h3">{s.title}</h3>
+              <p className="rg-pro-cell-text">{s.text}</p>
             </li>
           ))}
         </ol>

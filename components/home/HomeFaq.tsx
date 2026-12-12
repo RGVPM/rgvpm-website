@@ -13,23 +13,21 @@ import { homeFaqs } from "@/lib/faqs";
  * Answers are always present in the DOM (open or closed), so they stay
  * crawlable and continue to match the FAQPage JSON-LD emitted in page.tsx
  * from this same `homeFaqs` source.
+ *
+ * Desktop: heading on the left (sticky), questions on the right. Stacked
+ * under 900px (`.rg-pro-split`).
  */
 export default function HomeFaq() {
   return (
     <Section id="faq" background="#fff" labelledBy="faq-heading">
       <div className="rg-container">
-        <div style={{ maxWidth: 820, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "var(--s7)" }}>
-            <h2
-              id="faq-heading"
-              className="rg-display"
-              style={{ fontSize: "var(--fs-h2)", color: "var(--navy)", margin: 0 }}
-            >
-              Common Questions
+        <div className="rg-pro-split">
+          <div className="rg-pro-split-aside">
+            <p className="rg-pro-eyebrow">FAQ</p>
+            <h2 id="faq-heading" className="rg-pro-h2">
+              Common questions.
             </h2>
-            <p style={{ fontSize: 17, color: "var(--muted)", lineHeight: 1.7, margin: "var(--s4) 0 0" }}>
-              Straight answers. No runaround.
-            </p>
+            <p className="rg-pro-sub">Straight answers. No runaround.</p>
           </div>
 
           <div>
@@ -50,7 +48,7 @@ export default function HomeFaq() {
                     gap: "var(--s5)",
                     padding: "var(--s5) 0",
                     cursor: "pointer",
-                    fontSize: 16.5,
+                    fontSize: 17.5,
                     fontWeight: 600,
                     color: "var(--navy)",
                     lineHeight: 1.45,
