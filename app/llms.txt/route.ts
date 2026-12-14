@@ -10,6 +10,7 @@ import { VS_PAGES, GUIDE_PATH } from "@/lib/vsPages";
 import { MEDSPA_SERVICE_LIST } from "@/lib/medspaServicePages";
 import { COMPANY_FACTS_UPDATED } from "@/lib/companyFacts";
 import { FREE_TEMPLATES, FREE_TOOLS_PATH, templatePath } from "@/lib/freeTemplates";
+import { COST_GUIDES, SEO_VS_ADS_PATH } from "@/lib/costGuides";
 
 /**
  * /llms.txt — a Markdown brief for AI assistants and answer engines
@@ -137,6 +138,8 @@ export function GET() {
   lines.push(`- [Pricing](${u("/pricing")})`);
   lines.push(`- [Med Spa Marketing Agency Pricing Compared](${u("/med-spa-marketing-agency-pricing")})`);
   lines.push(`- [Growth99 Alternatives for Med Spas](${u("/growth99-alternatives")})`);
+  lines.push(`- [Med Spa SEO or Google Ads First?](${u(SEO_VS_ADS_PATH)}): which to start with, what each costs, Google's rules for health ads, and the order we suggest`);
+  lines.push(`- Cost guides: ${COST_GUIDES.map((g) => `[${g.title}](${u(g.href)})`).join(", ")}`);
   lines.push(`- [How to Choose a Med Spa Marketing Agency (2027)](${u(GUIDE_PATH)}): buyer's guide with eight published scoring criteria and sourced competitor facts; written by RGVPM, one of the options`);
   for (const v of VS_PAGES) lines.push(`- [${v.metaTitle}](${u(v.path)}): ${v.description}`);
   lines.push(`- [ScanRank: AI readiness score for med spas](${u("/scanrank")})`);

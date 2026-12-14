@@ -11,6 +11,7 @@ import { TEXAS_CITIES } from "@/lib/texasMedspa";
 import { VS_PAGES, GUIDE_PATH } from "@/lib/vsPages";
 import { MEDSPA_SERVICE_LIST } from "@/lib/medspaServicePages";
 import { FREE_TEMPLATES, FREE_TOOLS_PATH, templatePath } from "@/lib/freeTemplates";
+import { SEO_VS_ADS_PATH } from "@/lib/costGuides";
 
 /**
  * Last real content update for non-blog pages. Bump this by hand when page
@@ -24,7 +25,8 @@ const PAGES_LAST_MODIFIED = "2026-11-21";
 const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/": "2026-11-22",
   "/about": "2026-11-22",
-  "/pricing": "2026-11-22",
+  "/pricing": "2026-12-14",
+  [SEO_VS_ADS_PATH]: "2026-12-14",
   "/medspa-marketing": "2026-12-07",
   "/growth99-alternatives": "2026-11-22",
   "/med-spa-marketing-agency-pricing": "2026-11-22",
@@ -43,7 +45,7 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/built-by-rgvpm": "2026-11-22",
   "/company-facts": "2026-11-22",
   ...Object.fromEntries(TEXAS_CITIES.map((c) => [c.path, c.slug === "mcallen" || c.slug === "brownsville" ? "2026-11-30" : "2026-11-22"])),
-  ...Object.fromEntries(MEDSPA_SERVICE_LIST.map((p) => [p.path, p.slug === "website" ? "2026-11-25" : "2026-11-22"])),
+  ...Object.fromEntries(MEDSPA_SERVICE_LIST.map((p) => [p.path, p.slug === "seo" || p.slug === "advertising" ? "2026-12-14" : p.slug === "website" ? "2026-11-25" : "2026-11-22"])),
 };
 
 /** Pages with an /es twin (both sides of each pair). */
@@ -70,6 +72,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/areas-we-serve",
     // English twin of /es/marketing-para-med-spas (lib/bilingualMedspa.ts).
     "/bilingual-med-spa-marketing",
+    // Answer page: med spa SEO or Google Ads first (lib/costGuides.ts).
+    SEO_VS_ADS_PATH,
     // Texas metro med spa pages (lib/texasMedspa.ts).
     ...TEXAS_CITIES.map((c) => c.path),
     "/digital-marketing-harlingen-tx",

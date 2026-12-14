@@ -7,6 +7,7 @@ import InnerCTA from "@/components/InnerCTA";
 import JsonLd from "@/components/JsonLd";
 import { canonical, breadcrumbSchema, faqSchema, pricingSchema, SITE, socialMeta, PLANS, BUILD_FEE, PRICING_TERMS, planPrice, usd } from "@/lib/site";
 import { esAlternates } from "@/lib/es";
+import { COST_GUIDES } from "@/lib/costGuides";
 
 const url = canonical("/pricing");
 
@@ -148,9 +149,7 @@ export default function PricingPage() {
               </table>
             </div>
             <p className="rg-svc-body" style={{ textAlign: "center", marginTop: "var(--s6)" }}>
-              Comparing agencies?{" "}
-              <Link href="/med-spa-marketing-agency-pricing" className="rg-text-link">See med spa marketing agency pricing compared</Link>, or read{" "}
-              <Link href="/how-to-choose-a-med-spa-marketing-agency" className="rg-text-link">how to choose a med spa marketing agency</Link>.
+              Comparing agencies or budgets? <a href="#cost-guides" className="rg-text-link">See our cost guides</a>.
             </p>
             <ul className="rg-values" style={{ maxWidth: 820, margin: "var(--s7) auto 0" }}>
               {PRICING_TERMS.map((t) => (
@@ -165,7 +164,32 @@ export default function PricingPage() {
           </div>
         </section>
 
-        <section style={{ padding: "88px 0", background: "#fff" }}>
+        {/* Cost guides hub (W11): every guide about what marketing costs, from lib/costGuides.ts. */}
+        <section id="cost-guides" aria-labelledby="cost-guides-heading" className="rg-svc-band" style={{ background: "#fff" }}>
+          <div className="rg-container" style={{ maxWidth: 960 }}>
+            <div style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 32px" }}>
+              <span className="rg-pill">Cost guides</span>
+              <h2 id="cost-guides-heading" className="rg-display rg-svc-h2">What Med Spa Marketing Costs</h2>
+              <p className="rg-svc-body">
+                Guides to what marketing costs, how agencies and ad platforms bill, and where to start. Prices in each one match
+                the list above.
+              </p>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }} className="svc-grid-responsive">
+              {COST_GUIDES.map((g) => (
+                <Link key={g.href} href={g.href} style={{ display: "block", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "var(--r-xl)", padding: 24, textDecoration: "none" }}>
+                  <span style={{ display: "block", fontSize: 17, fontWeight: 700, color: "var(--navy)" }}>{g.title}</span>
+                  <span style={{ display: "block", marginTop: 8, fontSize: 15, lineHeight: 1.55, color: "var(--muted)" }}>{g.text}</span>
+                  <span style={{ display: "inline-block", marginTop: 10, fontSize: 14, fontWeight: 700, color: "var(--blue-ink)" }}>
+                    Read the guide <span aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section style={{ padding: "88px 0", background: "var(--cream)" }}>
           <div style={{ maxWidth: 1140, margin: "0 auto", padding: "0 24px" }}>
             <div style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 48px" }}>
               <span className="rg-pill">Pricing FAQ</span>
