@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SEO_VS_ADS_PATH } from "@/lib/costGuides";
 import Icon from "@/components/Icon";
 import InnerCTA from "@/components/InnerCTA";
 import JsonLd from "@/components/JsonLd";
@@ -247,6 +248,12 @@ export default function MedspaServicePage({ slug }: { slug: MedspaServiceSlug })
               Want to know if Google and AI tools can find your practice today? Run{" "}
               <Link href="/scanrank" className="rg-text-link">ScanRank, our free AI readiness score for med spas</Link>. Prices for every plan are on{" "}
               <Link href="/pricing" className="rg-text-link">the pricing page</Link>.
+              {(slug === "seo" || slug === "advertising") && (
+                <>
+                  {" "}Not sure whether to start with SEO or ads? Read{" "}
+                  <Link href={SEO_VS_ADS_PATH} className="rg-text-link">med spa SEO or Google Ads first</Link>.
+                </>
+              )}
             </p>
           </div>
         </section>
