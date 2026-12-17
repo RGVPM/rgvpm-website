@@ -113,8 +113,8 @@ export const OPENING_HOURS = {
 export const STRIPE_LINKS = {
   /** Website only ($397/mo). /api/checkout?plan=site uses its own payment link. */
   websiteOnly: "https://buy.stripe.com/28E00jcv2gd03dw1cZ7Zu0h",
-  // TODO(owner): add `foundation: "<$899/mo payment link>"` once Derrick sends it.
-  // Until then every plan's CTA books a free call (SITE.bookingUrl).
+  /** The Foundation ($899/mo). The old Build the Machine payment link, which charges $899 (Derrick, 2026-12-17). */
+  foundation: "https://api.rgvperformancemarketing.com/payment-link/6a25cba371a0aa761e46375b",
 } as const;
 
 /**

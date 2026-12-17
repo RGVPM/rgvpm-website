@@ -1,7 +1,7 @@
 import Link from "next/link";
 import MobileMore from "@/components/MobileMore";
 import PlanRow from "@/components/PlanRow";
-import { BUILD_FEE, PLANS, PLANS_WITH_AD_SPEND, PLAN_DIFFERENCE, SITE, UPGRADE_LINE, WEBSITE_ONLY, plan, usd, type PlanId } from "@/lib/site";
+import { BUILD_FEE, STRIPE_LINKS, PLANS, PLANS_WITH_AD_SPEND, PLAN_DIFFERENCE, SITE, UPGRADE_LINE, WEBSITE_ONLY, plan, usd, type PlanId } from "@/lib/site";
 
 const BOOKING = SITE.bookingUrl;
 
@@ -208,9 +208,9 @@ export default function PricingPlans() {
                   features={p.features}
                   youDo={p.youDo}
                   best={"bestValue" in p && p.bestValue}
-                  ctaLabel="Book a free call"
-                  // TODO(owner): The Foundation goes to STRIPE_LINKS.foundation once the $899 link exists.
-                  ctaHref={BOOKING}
+                  // The Foundation checks out on its own; the ad plans start on a call.
+                  ctaLabel={p.id === "foundation" ? "Get started" : "Book a free call"}
+                  ctaHref={p.id === "foundation" ? STRIPE_LINKS.foundation : BOOKING}
                 />
               ))}
             </PlanRow>
