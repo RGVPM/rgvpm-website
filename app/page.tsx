@@ -4,7 +4,6 @@ import { IndustryStrip } from "@/components/Sections";
 import Capabilities from "@/components/home/Capabilities";
 import ProblemsSolved from "@/components/home/ProblemsSolved";
 import Process from "@/components/home/Process";
-import HomePlans from "@/components/home/HomePlans";
 import SocialFollow from "@/components/home/SocialFollow";
 import BlogEditorial from "@/components/home/BlogEditorial";
 import HomeFaq from "@/components/home/HomeFaq";
@@ -26,7 +25,6 @@ export default function Home() {
         <Capabilities />
         <ProblemsSolved />
         <Process />
-        <HomePlans />
         <SocialFollow />
         <BlogEditorial />
         <HomeFaq />

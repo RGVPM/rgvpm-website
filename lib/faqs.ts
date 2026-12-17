@@ -3,15 +3,15 @@
 export const homeFaqs = [
   {
     q: "Do I have to sign a long-term contract?",
-    a: "No. All plans are month-to-month. We believe in earning your business every month — not locking you in. There are no setup fees on our three plans. The only upfront cost is a one-time $399 build fee if you get just a website.",
+    a: "No. All plans are month-to-month. We believe in earning your business every month — not locking you in. There are no setup fees on our three plans. The only upfront cost is a one-time build fee if you get just a website.",
   },
   {
     q: "Is website design included in the plans?",
-    a: "Yes. Every plan comes with a custom website we build, host, and keep running. Just need a website? Website only is $397/mo plus a one-time $399 build fee.",
+    a: "Yes. Every plan comes with a custom website we build, host, and keep running. Just need a website? We offer that too. Every price is on our pricing page.",
   },
   {
     q: "What's the difference between the three plans?",
-    a: "Each plan has one job. The Foundation ($899/mo) builds your base: your website, your Google profile and local SEO, CRM and EMR support, and 1 reel a week. The Waitlist ($2,297/mo plus ad spend) brings you new patients with Facebook and Instagram or Google ads, new ads every month, and follow-up with every lead until they book. The Marketing Department ($2,997/mo plus ad spend) runs all of your marketing: ads on Facebook, Instagram and Google, social media management, and a strategy call every 2 weeks.",
+    a: "Each plan has one job. The Foundation builds your base: your website, your Google profile and local SEO, CRM and EMR support, and 1 reel a week. The Waitlist brings you new patients with Facebook and Instagram or Google ads, new ads every month, and follow-up with every lead until they book. The Marketing Department runs all of your marketing: ads on Facebook, Instagram and Google, social media management, and a strategy call every 2 weeks.",
   },
   {
     q: "Who films the reels?",
