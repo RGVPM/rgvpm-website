@@ -1,7 +1,10 @@
 import { Section } from "@/components/home/Primitives";
 
 /**
- * "New website in 8 to 10 days" as a horizontal three-step rail.
+ * The system pitch: one team instead of a pile of vendors, told as three
+ * short promises (get found, get booked, get your time back). The steps
+ * follow the plans' jobs without naming plans or prices; pricing lives on
+ * /pricing only. Copy is kept to short, plain words on purpose.
  *
  * The rail is a plain rule with three markers, no scroll listener, no JS.
  * Under 900px the steps stack and the rail turns vertical (globals.css,
@@ -10,25 +13,20 @@ import { Section } from "@/components/home/Primitives";
 const STEPS = [
   {
     num: "01",
-    days: "Days 1 to 2",
-    title: "Kickoff",
-    text: "A short call to learn your business. Then we gather your photos, services, and anything else the site needs.",
+    title: "Get Found",
+    text: "A website that books, a strong Google page, and a reel every week. People nearby find you first.",
   },
   {
     num: "02",
-    days: "Days 3 to 7",
-    title: "Design & Build",
-    text: "We design the pages, write the copy, and build the whole site mobile-first. You see it before it goes anywhere.",
+    title: "Get Booked",
+    text: "Ads that bring in new patients. We text every lead until they book.",
   },
   {
     num: "03",
-    days: "Days 8 to 10",
-    title: "Launch",
-    text: "One round of revisions, final polish, and your site goes live. After that we keep it updated and growing.",
+    title: "Get Your Time Back",
+    text: "We post for you, answer your DMs, and check in every 2 weeks. You just do the treatments.",
   },
 ];
-
-const mono = "var(--font-dm-mono), ui-monospace, monospace";
 
 export default function Process() {
   return (
@@ -40,12 +38,12 @@ export default function Process() {
             className="rg-display"
             style={{ fontSize: "var(--fs-h2)", color: "var(--navy)", margin: 0 }}
           >
-            A New Website In As Little As
-            <span style={{ color: "var(--blue)" }}> 8 to 10 Days.</span>
+            Get Found. Get Booked.
+            <span style={{ color: "var(--blue)" }}> Get Your Time Back.</span>
           </h2>
           <p style={{ fontSize: 17, lineHeight: 1.7, color: "var(--muted)", margin: 0, maxWidth: "40ch" }}>
-            No six-month onboarding. We design it, build it, and launch it fast, then keep it working
-            for you.
+            Most med spas hire a web person, an ads person and a social person. They never talk, so
+            leads slip away. We do it all as one team.
           </p>
         </div>
 
@@ -55,13 +53,10 @@ export default function Process() {
               <span className="rg-step-marker rg-display" aria-hidden="true">
                 {s.num}
               </span>
-              <p style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--blue-ink)", margin: 0 }}>
-                {s.days}
-              </p>
-              <h3 className="rg-display" style={{ fontSize: "clamp(28px, 2.6vw, 36px)", color: "var(--navy)", margin: "var(--s2) 0 var(--s3)" }}>
+              <h3 className="rg-display" style={{ fontSize: "clamp(34px, 3.4vw, 48px)", lineHeight: 1, color: "var(--navy)", margin: "0 0 var(--s3)" }}>
                 {s.title}
               </h3>
-              <p style={{ fontSize: 15.5, lineHeight: 1.7, color: "var(--muted)", margin: 0, maxWidth: "36ch" }}>
+              <p style={{ fontSize: 17, lineHeight: 1.6, color: "var(--muted)", margin: 0, maxWidth: "32ch" }}>
                 {s.text}
               </p>
             </li>
