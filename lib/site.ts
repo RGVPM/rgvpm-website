@@ -131,11 +131,11 @@ export const PLANS = [
     job: "Build your base",
     tagline: "The marketing system that grows with you.",
     description:
-      "A website that turns visitors into bookings, your Google page and local SEO, one inbox with text and email follow-up, and 1 reel a week from your videos. Month-to-month, no setup fee.",
+      "A website that turns visitors into bookings, your Google page and local SEO, CRM & EMR support, and 1 reel a week from your videos. Month-to-month, no setup fee.",
     features: [
       "A website that turns visitors into bookings (we build it, host it, keep it running)",
       "Your Google page set up so people nearby find you (Google Business Profile + local SEO)",
-      "Every lead in one inbox, with texts and emails that follow up for you",
+      "CRM & EMR support: we set up and connect the systems you already use",
       "Your phone videos turned into reels people stop scrolling for (1 reel a week; you film, we edit)",
     ],
     youDo: "Run your spa and film a few videos.",

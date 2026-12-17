@@ -89,6 +89,7 @@ function PlanCompare() {
     { label: "The job", cells: [foundation.job, waitlist.job, department.job] },
     { label: "Website", cells: ["✓", "✓", "✓"] },
     { label: "Google page", cells: ["✓", "✓", "✓"] },
+    { label: "CRM & EMR support", cells: ["✓", "✓", "✓"] },
     { label: "Lead follow-up", cells: ["✓", { t: "Until they book", hl: true }, { t: "Until they book", hl: true }] },
     { label: "Reels from your videos", cells: ["1 a week", "1 a week", "1 a week"] },
     { label: "Ads", cells: ["—", "Facebook & Instagram, or Google", "Facebook, Instagram & Google"] },

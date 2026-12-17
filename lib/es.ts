@@ -52,7 +52,7 @@ const ES_PLAN_COPY: Record<PlanId, { job: string; tagline: string; bullets: stri
     bullets: [
       "Un sitio web que convierte visitas en citas (lo hacemos, lo alojamos y lo mantenemos funcionando)",
       "Su página de Google lista para que la gente cerca lo encuentre (Perfil de Negocio de Google + SEO local)",
-      "Todos sus prospectos en una sola bandeja, con textos y correos que les dan seguimiento por usted",
+      "Soporte de CRM y EMR: configuramos y conectamos los sistemas que ya usa",
       "Los videos de su celular convertidos en reels que la gente se detiene a ver (1 reel por semana; usted graba, nosotros editamos)",
     ],
     youDo: "Atender su spa y grabar unos cuantos videos.",
