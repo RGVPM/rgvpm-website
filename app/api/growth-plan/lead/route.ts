@@ -167,7 +167,7 @@ export async function POST(req: NextRequest) {
     `Practice: ${b.practice || "-"}`,
     `Website / Instagram: ${b.website || "-"}`,
     `Role: ${role} (qualified: ${qualified ? "yes" : "no"})`,
-    `Plan that sounds right: ${planId ? PLAN_LABELS[planId] : "-"}`,
+    `Plan card they tapped: ${planId ? PLAN_LABELS[planId] : "none"}`,
     `Monthly ad budget: ${budget ? BUDGET_LABELS[budget] : "-"}`,
     `Biggest challenge: ${challenge ? CHALLENGE_LABELS[challenge] : "-"}`,
     `Anything we should know: ${b.notes || "-"}`,

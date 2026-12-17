@@ -24,7 +24,8 @@ import { PICK_PLAN_EVENT } from "./PlanPickButton";
  * eventID that also rides along to both destinations for later dedup.
  * Schedule fires from the GHL calendar itself, so it isn't fired here.
  *
- * Plan cards on the page pre-select a plan through PICK_PLAN_EVENT.
+ * The form doesn't ask for a plan. A plan card's button records which plan
+ * they tapped (PICK_PLAN_EVENT) and it is sent along with the answers.
  */
 
 const FORM_NAME = "growth-plan";
@@ -88,7 +89,7 @@ const EMPTY: Values = {
 };
 
 /** Field order, so submit can focus the first problem. */
-const ORDER: Key[] = ["first", "last", "email", "phone", "practice", "website", "role", "plan", "budget", "challenge", "notes"];
+const ORDER: Key[] = ["first", "last", "email", "phone", "practice", "website", "role", "budget", "challenge", "notes"];
 
 function check(k: Key, v: Values): string {
   const s = v[k].trim();
@@ -105,8 +106,6 @@ function check(k: Key, v: Values): string {
       return s ? "" : "Add your practice name.";
     case "role":
       return s ? "" : "Pick your role.";
-    case "plan":
-      return s ? "" : "Pick a plan, or \"Not sure yet\".";
     case "budget":
       return s ? "" : "Pick your monthly ad budget.";
     case "challenge":
@@ -366,9 +365,6 @@ export default function GrowthPlanFlow() {
               )}
             </fieldset>
 
-            <Field label="Which plan sounds right?" k="plan" error={errors.plan} span>
-              <Select id="gp-plan" value={v.plan} options={PLAN_OPTIONS} onChange={(x) => set("plan", x)} onBlur={() => blur("plan")} a11y={err("plan")} />
-            </Field>
             <Field label="Monthly ad budget" k="budget" error={errors.budget}>
               <Select id="gp-budget" value={v.budget} options={BUDGETS} onChange={(x) => set("budget", x)} onBlur={() => blur("budget")} a11y={err("budget")} />
             </Field>
