@@ -16,6 +16,7 @@ export default function PageHero({
   accent = "var(--blue)",
   tone = "navy",
   crumbs,
+  className,
   children,
 }: {
   eyebrow: string;
@@ -24,12 +25,14 @@ export default function PageHero({
   accent?: string;
   tone?: "navy" | "blue";
   crumbs?: Crumb[];
+  /** Extra class on the section, for one page's tweaks (e.g. /pricing's tighter phone hero). */
+  className?: string;
   children?: ReactNode;
 }) {
   if (tone === "blue") {
     return (
       <section
-        className="rg-glow-band"
+        className={`rg-glow-band${className ? ` ${className}` : ""}`}
         style={{
           background: "linear-gradient(180deg, var(--blue) 0%, #0A82DD 100%)",
           paddingTop: "clamp(112px, 13vh, 140px)",

@@ -14,6 +14,7 @@ import {
   ES_HUB_STEPS,
   ES_HUB_FAQS,
   ES_PLANS,
+  ES_WEBSITE_ONLY,
   esAlternates,
   money,
 } from "@/lib/es";
@@ -123,15 +124,19 @@ export default function SpanishHubPage() {
             <span className="rg-pill">Precios</span>
             <h2 className="rg-display rg-svc-h2">Planes Mes a Mes, Sin Contratos Largos</h2>
             <p style={{ fontSize: 16.5, color: "var(--muted)", lineHeight: 1.75, marginTop: 16 }}>
-              Todo empieza con un sitio web por {money(ES_PLANS[0].price)} al mes. Después agrega solo lo que quiere delegar:
+              Tres planes, y cada uno hace un solo trabajo. Sin contratos y sin cargos de instalación:
             </p>
             <ul style={{ marginTop: 16, paddingLeft: 20, color: "var(--navy)", lineHeight: 1.9, fontSize: 16 }}>
-              {ES_PLANS.slice(1).map((p) => (
-                <li key={p.name}>
-                  <strong>{p.name}</strong>: {money(p.price)} al mes
+              {ES_PLANS.map((p) => (
+                <li key={p.id}>
+                  <strong>{p.name}</strong>: {money(p.price)} al mes{p.adSpend ? " + inversión en anuncios" : ""}. {p.job}.
                 </li>
               ))}
             </ul>
+            <p style={{ fontSize: 15, color: "var(--muted)", lineHeight: 1.7, marginTop: 14 }}>
+              ¿Solo necesita un sitio web? {ES_WEBSITE_ONLY.name}: {money(ES_WEBSITE_ONLY.price)} al mes, más un cargo único de
+              construcción de {money(ES_WEBSITE_ONLY.buildFee)}.
+            </p>
             <p style={{ marginTop: 20 }}>
               <Link href={ES_PATHS.precios} style={{ fontWeight: 700, color: "var(--blue-ink)" }}>
                 Ver todos los precios <span aria-hidden="true">→</span>

@@ -1,4 +1,4 @@
-import { SITE, PLANS, SERVICE_AREA_CITIES, SOCIAL_PROFILES, OPENING_HOURS, DISAMBIGUATING_DESCRIPTION, PRICING_TERMS, FOUNDER_BACKGROUND, AR_INDEPENDENCE_LINE, AR_TRADEMARKS, usd } from "@/lib/site";
+import { SITE, PLANS, WEBSITE_ONLY, SERVICE_AREA_CITIES, SOCIAL_PROFILES, OPENING_HOURS, DISAMBIGUATING_DESCRIPTION, PRICING_TERMS, FOUNDER_BACKGROUND, AR_INDEPENDENCE_LINE, AR_TRADEMARKS, usd } from "@/lib/site";
 import { services } from "@/lib/services";
 import { citySlugs, webDesignCityPath, aiCityPath } from "@/lib/cities";
 import { localSeoCityPath } from "@/lib/localSeo";
@@ -50,8 +50,9 @@ export function GET() {
   L.push("");
 
   L.push("## Pricing (detailed)");
-  L.push("Month-to-month, no long-term contracts: a website base with add-ons on top. Paid ad spend is billed by Google/Meta directly, on top of management.");
+  L.push("Month-to-month, no long-term contracts: three plans, plus a website-only option. Ad spend is not included; Google and Meta bill it directly.");
   for (const p of PLANS) L.push(`- **${p.name} — ${usd(p.price)}/mo:** ${p.description}`);
+  L.push(`- **${WEBSITE_ONLY.name} — ${usd(WEBSITE_ONLY.price)}/mo:** ${WEBSITE_ONLY.description}`);
   for (const t of PRICING_TERMS) L.push(`- ${t}`);
   L.push(`Full breakdown: ${u("/pricing")}`);
   L.push("");

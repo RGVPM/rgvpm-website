@@ -7,20 +7,24 @@ import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import { BILINGUAL_PATHS, type BilingualCopy } from "@/lib/bilingualMedspa";
-import { ES_PLANS, ES_ENTITY, esAlternates, money } from "@/lib/es";
-import { canonical, breadcrumbSchema, faqSchema, SITE, LOCAL_BUSINESS_ID, ENTITY_LINE, socialMeta, planPrice, usd, BUILD_FEE } from "@/lib/site";
+import { ES_ENTITY, esAlternates, money } from "@/lib/es";
+import {
+  canonical,
+  breadcrumbSchema,
+  faqSchema,
+  SITE,
+  LOCAL_BUSINESS_ID,
+  ENTITY_LINE,
+  socialMeta,
+  planPrice,
+  usd,
+  BUILD_FEE,
+  PLANS,
+  PLANS_WITH_AD_SPEND,
+  WEBSITE_ONLY,
+} from "@/lib/site";
 
-/** Prices pulled from PLANS by exact name (planPrice throws at build time if a name drifts). */
-const EN_ADDONS = [
-  { label: "Local SEO & Google Profile", price: planPrice("Local SEO & Google Profile add-on") },
-  { label: "Content Crew (you shoot, we edit)", price: planPrice("Content Crew add-on") },
-  { label: "Ads Management", price: planPrice("Ads Management add-on") },
-  { label: "Full Service Social", price: planPrice("Full Service Social add-on") },
-];
-/** Spanish names and prices from ES_PLANS, which reads the same PLANS. */
-const ES_ADDONS = ES_PLANS.slice(1).map((p) => ({ label: p.name, price: p.price }));
-const BASE_PRICE = planPrice("Plant the Flag (website)");
-const ADS_PRICE = planPrice("Ads Management add-on");
+/** Plan names stay in English on both pages (brand names); prices come from PLANS / WEBSITE_ONLY. */
 
 export function bilingualMetadata(c: BilingualCopy): Metadata {
   const url = canonical(c.path);
@@ -42,8 +46,12 @@ export default function BilingualMedspaPage({ copy: c }: { copy: BilingualCopy }
   const url = canonical(c.path);
   const es = c.lang === "es";
   const fmt = es ? money : usd;
-  const addOns = es ? ES_ADDONS : EN_ADDONS;
-  const faqs = c.faqs({ base: fmt(BASE_PRICE), ads: fmt(ADS_PRICE) });
+  const faqs = c.faqs({
+    foundation: fmt(planPrice("foundation")),
+    waitlist: fmt(planPrice("waitlist")),
+    department: fmt(planPrice("department")),
+    site: fmt(WEBSITE_ONLY.price),
+  });
   const twin = es ? BILINGUAL_PATHS.en : BILINGUAL_PATHS.es;
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -185,23 +193,30 @@ export default function BilingualMedspaPage({ copy: c }: { copy: BilingualCopy }
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }} className="why-grid-responsive">
               <div style={{ background: "var(--navy)", borderRadius: "var(--r-xl)", padding: 32 }}>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--cream)" }}>{c.websiteLabel}</h3>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--cream)" }}>{c.plansLabel}</h3>
                 <p className="rg-display" style={{ fontSize: 56, lineHeight: 1, color: "var(--cream)", margin: "12px 0" }}>
-                  {fmt(BASE_PRICE)}<span style={{ fontSize: 22 }}>{c.perMonth}</span>
+                  {fmt(planPrice("foundation"))}<span style={{ fontSize: 22 }}>{c.perMonth}</span>
                 </p>
-                <p style={{ fontSize: 15, color: "rgba(253,248,236,0.86)", lineHeight: 1.65 }}>{c.websiteText}</p>
-                <p style={{ fontSize: 14, color: "rgba(253,248,236,0.86)", lineHeight: 1.6, marginTop: 12 }}>{c.buildFeeLine(fmt(BUILD_FEE))}</p>
+                <p style={{ fontSize: 15, color: "rgba(253,248,236,0.86)", lineHeight: 1.65 }}>{c.plansText}</p>
               </div>
               <div style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: "var(--r-xl)", padding: "20px 28px" }}>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--navy)", padding: "8px 0" }}>{c.addOnsHeading}</h3>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--navy)", padding: "8px 0" }}>{c.planListHeading}</h3>
                 <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-                  {addOns.map((a) => (
-                    <li key={a.label} style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "12px 0", borderTop: "1px solid var(--border)", fontSize: 15, color: "var(--navy)" }}>
-                      <span>{a.label}</span>
-                      <strong style={{ whiteSpace: "nowrap" }}>+{fmt(a.price)}{c.perMonth}</strong>
+                  {PLANS.map((p) => (
+                    <li key={p.id} style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "12px 0", borderTop: "1px solid var(--border)", fontSize: 15, color: "var(--navy)" }}>
+                      <span>{p.name}</span>
+                      <strong style={{ whiteSpace: "nowrap" }}>
+                        {fmt(p.price)}{c.perMonth}
+                        {PLANS_WITH_AD_SPEND.includes(p.id) && <span style={{ display: "block", fontSize: 13, fontWeight: 500, color: "var(--muted)", textAlign: "right" }}>{c.adSpendLabel}</span>}
+                      </strong>
                     </li>
                   ))}
+                  <li style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "12px 0", borderTop: "1px solid var(--border)", fontSize: 14, color: "var(--muted)" }}>
+                    <span>{c.websiteOnlyLabel}</span>
+                    <strong style={{ whiteSpace: "nowrap" }}>{fmt(WEBSITE_ONLY.price)}{c.perMonth}</strong>
+                  </li>
                 </ul>
+                <p style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.6, marginTop: 4 }}>{c.buildFeeLine(fmt(BUILD_FEE))}</p>
               </div>
             </div>
             <p style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.65, marginTop: 20, maxWidth: "70ch" }}>{c.pricingNote}</p>

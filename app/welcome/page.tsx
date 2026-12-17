@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const STEPS = [
   { title: "Check your inbox", text: "Your receipt is on its way, along with a short onboarding form: your logo, photos, services and the logins we'll need." },
   { title: "We reach out within one business day", text: "Someone from our team will call or email to confirm the details and answer any questions." },
-  { title: "Your new site goes live in 8 to 10 days", text: "We build, you review, we launch. Your add-ons switch on as soon as the site is up." },
+  { title: "Your new site goes live in 8 to 10 days", text: "We build, you review, we launch. Your lead inbox is ready the day the site goes up." },
 ];
 
 export default function WelcomePage() {

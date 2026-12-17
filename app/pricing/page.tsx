@@ -5,69 +5,63 @@ import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import InnerCTA from "@/components/InnerCTA";
 import JsonLd from "@/components/JsonLd";
-import { canonical, breadcrumbSchema, faqSchema, pricingSchema, SITE, socialMeta, PLANS, BUILD_FEE, PRICING_TERMS, planPrice, usd } from "@/lib/site";
+import { canonical, breadcrumbSchema, faqSchema, pricingSchema, SITE, socialMeta, PLANS, WEBSITE_ONLY, BUILD_FEE, PRICING_TERMS, PLAN_DIFFERENCE, UPGRADE_LINE, PLANS_WITH_AD_SPEND, plan, usd } from "@/lib/site";
 import { esAlternates } from "@/lib/es";
 import { COST_GUIDES } from "@/lib/costGuides";
 
 const url = canonical("/pricing");
 
+/** Lowest monthly price on the site (Website only today). */
+const fromPrice = Math.min(WEBSITE_ONLY.price, ...PLANS.map((p) => p.price));
+
 export const metadata: Metadata = {
   title: "Med Spa Marketing Pricing & Plans",
   description:
-    `Published med spa marketing pricing from an AI & marketing agency in Harlingen, TX. Month-to-month plans from ${usd(PLANS[0].price)}/mo with a website and lead follow-up.`,
+    `Published med spa marketing pricing from an AI & marketing agency in Harlingen, TX. Three month-to-month plans, or a website only from ${usd(fromPrice)}/mo.`,
   alternates: { canonical: url, languages: esAlternates("/pricing") },
   ...socialMeta({
     url,
     title: `Pricing & Plans | ${SITE.name}`,
     description:
-      `Month-to-month plans from ${usd(PLANS[0].price)}/mo. Published pricing, no contracts, no setup fees.`,
+      `Three plans and a website only option from ${usd(fromPrice)}/mo. Published pricing, no contracts.`,
   }),
 };
 
-const base = PLANS[0];
-const seo = planPrice("Local SEO & Google Profile add-on");
-const crew = planPrice("Content Crew add-on");
-const social = planPrice("Full Service Social add-on");
-const ads = planPrice("Ads Management add-on");
-const addons = PLANS.slice(1);
+const [foundation, waitlist, department] = [plan("foundation"), plan("waitlist"), plan("department")];
 
-// Every number below comes from PLANS / BUILD_FEE in lib/site.ts.
+// Every number below comes from PLANS / WEBSITE_ONLY / BUILD_FEE in lib/site.ts.
 const pricingFaqs = [
   {
     q: "How much does RGV Performance Marketing cost?",
-    a: `Every plan starts with the ${base.name}, ${usd(base.price)}/mo, which includes your custom website, hosting, one lead inbox and automatic text and email follow-up. Add-ons go on top: Local SEO & Google Profile (+${usd(seo)}/mo), Content Crew (+${usd(crew)}/mo), Full Service Social (+${usd(social)}/mo) and Ads Management (+${usd(ads)}/mo). Everything is month-to-month.`,
+    a: `We have three plans. ${foundation.name} is ${usd(foundation.price)}/mo. ${waitlist.name} is ${usd(waitlist.price)}/mo plus ad spend. ${department.name} is ${usd(department.price)}/mo plus ad spend. If you just need a website, it's ${usd(WEBSITE_ONLY.price)}/mo. Every plan is month-to-month.`,
   },
   {
-    q: "How does your pricing work?",
-    a: `You start with a website: Plant the Flag, ${usd(base.price)}/mo. It includes your lead inbox and automatic follow-up by text and email. From there you add only the jobs you want handed off: Local SEO & Google Profile (${usd(seo)}/mo), Content Crew (${usd(crew)}/mo) or Full Service Social (${usd(social)}/mo), and Ads Management (${usd(ads)}/mo).`,
-  },
-  {
-    q: "Is text and email follow-up included?",
-    a: "Yes, with every website. Leads from calls, forms and chats land in one inbox, and follow-up runs on its own: missed-call text back, email and text campaigns, and appointment reminders. No add-on needed.",
-  },
-  {
-    q: "Are there contracts?",
-    a: `No. All plans and add-ons are month-to-month. We believe in earning your business every month, not locking you in. The only upfront cost is a one-time ${usd(BUILD_FEE)} build fee if you get the website on its own, and it's waived as soon as you add anything else.`,
-  },
-  {
-    q: "Is there a build fee?",
-    a: `Only if you get the website on its own: a one-time ${usd(BUILD_FEE)} build fee that covers designing and building your site. Add any add-on and the build fee is waived. There are no setup or activation fees on anything.`,
+    q: "What's the difference between the plans?",
+    a: `${PLAN_DIFFERENCE} ${UPGRADE_LINE}`,
   },
   {
     q: "Is ad spend included?",
-    a: "No. The Ads Management add-on covers building and running your campaigns, but you fund the ad spend: Google and Meta bill you directly, and we manage every dollar of it.",
+    a: `No. ${waitlist.name} and ${department.name} cover making and running your ads. The ad spend itself is billed to you by Google and Meta directly.`,
   },
   {
-    q: "I'm on Build the Machine or Own the Market. Does anything change?",
-    a: "No. We no longer offer those bundles to new clients, but your plan and your price stay the same.",
+    q: "Are there contracts?",
+    a: "No. Every plan is month-to-month. We earn your business every month.",
   },
   {
-    q: "Can I add or drop add-ons later?",
-    a: "Yes. Because everything is month-to-month, you can add or drop an add-on as your needs change. Many clients start with the website to get a lead system in place, then add SEO or content when they're ready to grow.",
+    q: "Is there a setup fee or build fee?",
+    a: `No setup fee on any of the three plans. The only fee is a one-time ${usd(BUILD_FEE)} build fee on ${WEBSITE_ONLY.name}.`,
   },
   {
-    q: "Can I get social media without a website from you?",
-    a: "Yes. Content Crew and Full Service Social also work on their own, so you can keep your current website and just hand off your social media.",
+    q: "Can I switch plans anytime?",
+    a: "Yes. You can move up or down a plan any month. There is no contract to break.",
+  },
+  {
+    q: "I'm already a client. Does anything change?",
+    a: "No. Nothing changes. Your plan and price stay the same.",
+  },
+  {
+    q: "Can I get just a website?",
+    a: `Yes. ${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo plus a one-time ${usd(BUILD_FEE)} build fee. We build it, host it and keep it running, and you get one inbox for every lead.`,
   },
 ];
 
@@ -87,6 +81,7 @@ export default function PricingPage() {
       <main>
         <PageHero
           tone="blue"
+          className="rg-pricing-hero"
           eyebrow="Digital marketing pricing & plans"
           title={
             <>
@@ -95,13 +90,13 @@ export default function PricingPage() {
               <span style={{ color: "var(--navy)" }}>For Less Than One Hire.</span>
             </>
           }
-          subtitle="Start with a website and add only the jobs you want handed off. Month-to-month, no long-term contracts and no hidden fees."
+          subtitle="Three plans. Pick the job you want done. Month-to-month, no contracts."
           crumbs={[{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]}
         >
           <ul className="rg-about-proof">
-            <li>From {usd(PLANS[0].price)}/mo</li>
+            <li>From {usd(WEBSITE_ONLY.price)}/mo website only</li>
             <li>No contracts</li>
-            <li>$0 build fee with any add-on</li>
+            <li>No setup fees on plans</li>
             <li>Ad spend billed by Google &amp; Meta</li>
           </ul>
         </PageHero>
@@ -114,7 +109,7 @@ export default function PricingPage() {
               <span className="rg-pill">Price list</span>
               <h2 id="price-list-heading" className="rg-display rg-svc-h2">Every Price, In One Place</h2>
               <p className="rg-svc-body">
-                {SITE.name} pricing as of today, in U.S. dollars. One website base, plus any add-ons you want.
+                {SITE.name} pricing as of today, in U.S. dollars. Three plans, plus a website only option.
               </p>
             </div>
             <div className="rg-compare">
@@ -122,28 +117,30 @@ export default function PricingPage() {
                 <caption className="sr-only">{SITE.name} monthly pricing</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Plan or add-on</th>
+                    <th scope="col">Plan</th>
                     <th scope="col">Price</th>
                     <th scope="col">What it includes</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <th scope="row">{PLANS[0].name}</th>
-                    <td>{usd(PLANS[0].price)}/mo</td>
-                    <td style={{ textAlign: "left" }}>{PLANS[0].description}</td>
-                  </tr>
-                  {addons.map((p) => (
-                    <tr key={p.name}>
+                  {PLANS.map((p) => (
+                    <tr key={p.id}>
                       <th scope="row">{p.name}</th>
-                      <td>+{usd(p.price)}/mo</td>
+                      <td>
+                        {usd(p.price)}/mo{PLANS_WITH_AD_SPEND.includes(p.id) ? " + ad spend" : ""}
+                      </td>
                       <td style={{ textAlign: "left" }}>{p.description}</td>
                     </tr>
                   ))}
                   <tr>
-                    <th scope="row">Build fee (website alone)</th>
+                    <th scope="row">{WEBSITE_ONLY.name}</th>
+                    <td>{usd(WEBSITE_ONLY.price)}/mo</td>
+                    <td style={{ textAlign: "left" }}>{WEBSITE_ONLY.description}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Build fee ({WEBSITE_ONLY.name.toLowerCase()})</th>
                     <td>{usd(BUILD_FEE)} one time</td>
-                    <td style={{ textAlign: "left" }}>Waived when you add any add-on.</td>
+                    <td style={{ textAlign: "left" }}>Only on {WEBSITE_ONLY.name}. No setup or build fee on the three plans.</td>
                   </tr>
                 </tbody>
               </table>

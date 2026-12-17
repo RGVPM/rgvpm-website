@@ -169,7 +169,7 @@ export const TEXAS_CITIES: TexasCity[] = [
     rulesNote:
       "For Houston, that also applies to your Spanish pages and ads. We translate the credential and supervision details too, not just the headline.",
     shootNote:
-      "The monthly on-site shoot in Full Service Social is for practices near us in South Texas. In Houston, your team films short clips on a phone and we edit, caption and post them.",
+      "In Houston, your team films short clips on a phone and we edit them into reels. With The Marketing Department, we also post them and answer your messages.",
     faqs: [
       { q: "Do you have an office in Houston?", a: "No. We're based in Harlingen, Texas, and we run Houston accounts remotely over video calls, email and text. Your site, Google profile and ads don't need us in the room." },
       { q: "Can you help us rank in a specific Houston suburb?", a: "Yes. We build out your Google Business Profile at your real address and add pages for the suburbs your clients come from, like Katy, Sugar Land or The Woodlands. We can't promise a ranking, and nobody honest can." },
@@ -231,7 +231,7 @@ export const TEXAS_CITIES: TexasCity[] = [
     rulesNote:
       "In DFW, where newcomers compare a lot of practices, a clear provider page with real credentials does double duty: it follows the rules and it earns trust.",
     shootNote:
-      "Full Service Social's monthly on-site shoot covers practices near us in South Texas. For DFW, your team films on a phone and we turn the clips into edited, captioned posts.",
+      "For DFW, your team films on a phone and we turn the clips into edited reels. With The Marketing Department, we also post them and answer your messages.",
     faqs: [
       { q: "Do you have an office in Dallas?", a: "No. We're a Harlingen, Texas agency that works with practices across the country. DFW clients work with us over video calls, email and text." },
       { q: "Should a Fort Worth practice market to all of DFW?", a: "Usually not. Clients choose an injector close to home or work, so we build your Google presence around the cities near your address first and widen it once those pages rank." },
@@ -293,7 +293,7 @@ export const TEXAS_CITIES: TexasCity[] = [
     rulesNote:
       "Our Spanish copy follows the same rules as the English: who performs the treatment, by credential, with no promised results in either language.",
     shootNote:
-      "Full Service Social includes a monthly on-site shoot for practices near us in South Texas. Ask on your call whether a shoot day works for your location. If not, your team films and we edit, caption and post.",
+      "In San Antonio, your team films short clips on a phone and we edit them into reels. With The Marketing Department, we also post them and answer your messages.",
     faqs: [
       { q: "Do you have an office in San Antonio?", a: "No. We work from Harlingen, Texas, and run San Antonio accounts remotely by video call, email and text." },
       { q: "Do you write Spanish marketing for San Antonio med spas?", a: "Yes. Both founders work in a bilingual market every day. We write Spanish treatment pages, Google posts and ads, and set up follow-up texts in Spanish for clients who write in Spanish." },
@@ -355,7 +355,7 @@ export const TEXAS_CITIES: TexasCity[] = [
     rulesNote:
       "Austin clients read the fine print. Pages that name the provider's credential and explain who supervises answer the questions a careful researcher asks first.",
     shootNote:
-      "The monthly on-site shoot in Full Service Social is for practices near us in South Texas. In Austin, your team films on a phone and we edit, caption and post.",
+      "In Austin, your team films on a phone and we edit the clips into reels. With The Marketing Department, we also post them and answer your messages.",
     faqs: [
       { q: "Do you have an office in Austin?", a: "No. We're based in Harlingen, Texas, and work with Austin practices remotely by video call, email and text." },
       { q: "Can you get our med spa recommended by ChatGPT or Google AI?", a: "Nobody can guarantee it. We can make it easier for AI assistants to understand and cite you: clear treatment pages, provider bios, FAQ schema and a consistent business profile across the web." },
@@ -419,7 +419,7 @@ export const TEXAS_CITIES: TexasCity[] = [
     rulesNote:
       "In the Valley that applies to your Spanish pages and ads too. We translate the credential and supervision details, not just the headline.",
     shootNote:
-      "Full Service Social includes a monthly on-site shoot for practices near us in South Texas, and Hidalgo County is close to home. Content Crew is the lighter option: your team films on a phone and we edit.",
+      "Hidalgo County is close to home. With The Foundation, your team films on a phone and we edit 1 reel a week. With The Marketing Department, we also plan, post and answer your messages.",
     workPill: "Close to Home",
     sourcesNote: VALLEY_SOURCES_NOTE,
     faqs: [
@@ -484,7 +484,7 @@ export const TEXAS_CITIES: TexasCity[] = [
     rulesNote:
       "In the Valley that applies to your Spanish pages and ads too. We translate the credential and supervision details, not just the headline.",
     shootNote:
-      "Cameron County is home, so the monthly on-site shoot in Full Service Social fits Brownsville and Harlingen practices. Content Crew is the lighter option: your team films on a phone and we edit.",
+      "Cameron County is home. With The Foundation, your team films on a phone and we edit 1 reel a week. With The Marketing Department, we also plan, post and answer your messages.",
     workPill: "Close to Home",
     sourcesNote: VALLEY_SOURCES_NOTE,
     faqs: [

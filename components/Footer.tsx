@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SOCIAL_PROFILES, ENTITY_SHORT } from "@/lib/site";
+import { SOCIAL_PROFILES, ENTITY_SHORT, PLANS, PLANS_WITH_AD_SPEND, WEBSITE_ONLY, usd } from "@/lib/site";
 import BrandMark from "@/components/BrandMark";
 
 function socialLabel(url: string): string {
@@ -62,8 +62,11 @@ export default function Footer() {
             {
               title: "Plans",
               links: [
-                { label: "Website — $397/mo", href: "/pricing" },
-                { label: "Add-ons — from $297/mo", href: "/pricing" },
+                ...PLANS.map((p) => ({
+                  label: `${p.name} — ${usd(p.price)}/mo${PLANS_WITH_AD_SPEND.includes(p.id) ? " + ad spend" : ""}`,
+                  href: "/pricing",
+                })),
+                { label: `${WEBSITE_ONLY.name} — ${usd(WEBSITE_ONLY.price)}/mo`, href: "/pricing" },
               ],
             },
             {
