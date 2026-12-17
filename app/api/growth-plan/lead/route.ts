@@ -1,0 +1,154 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+/**
+ * POST /api/growth-plan/lead
+ *
+ * Survey from /growth-plan (the Meta ads landing page). Upserts the person
+ * into GoHighLevel by email + phone, tags them, and writes the survey answers
+ * as a contact note (no custom-field IDs exist yet, so a note is the safe
+ * place for them). The page also posts the same answers to Netlify Forms
+ * ("growth-plan"), so nothing is lost if GHL is down or not configured.
+ *
+ * Tags: growth-plan, qualified-yes | qualified-no, role-<role>, ref-<ref>.
+ *
+ * Needs GHL_API_TOKEN in Netlify: a Private Integration token from the RGVPM
+ * sub-account with contacts.write. Without it this returns 503 and the lead
+ * lands only in Netlify Forms. GHL_API_BASE exists only so local testing can
+ * point at a mock server instead of the real API.
+ */
+const LOCATION_ID = process.env.GHL_LOCATION_ID ?? "yfZzKZcduiIr57ods1Nr"; // RGVPM sub-account
+const GHL_BASE = process.env.GHL_API_BASE ?? "https://services.leadconnectorhq.com";
+
+const ROLES = ["owner", "partner", "manager", "staff", "patient"] as const;
+type Role = (typeof ROLES)[number];
+const QUALIFIED: Role[] = ["owner", "partner", "manager"];
+
+const FIELDS = [
+  "role",
+  "website",
+  "providers",
+  "treatments",
+  "city",
+  "first_name",
+  "last_name",
+  "email",
+  "phone",
+  "sms_consent",
+  "ref",
+  "event_id",
+  "landing_page",
+  "referrer",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "company",
+] as const;
+type Body = Partial<Record<(typeof FIELDS)[number], string>>;
+
+/** Trim and cap every field so nothing oversized reaches GHL. */
+function clean(raw: unknown): Body {
+  const src = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const out: Body = {};
+  for (const k of FIELDS) {
+    const v = src[k];
+    if (typeof v === "string") out[k] = v.trim().slice(0, k === "landing_page" || k === "referrer" ? 500 : 200);
+  }
+  return out;
+}
+
+/** Tag-safe slug: lowercase letters, digits and dashes only. */
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+
+export async function POST(req: NextRequest) {
+  const b = clean(await req.json().catch(() => ({})));
+
+  // Honeypot: pretend success so bots learn nothing.
+  if (b.company) return NextResponse.json({ ok: true });
+
+  const email = (b.email ?? "").toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ ok: false, error: "email" }, { status: 400 });
+  }
+  const role = (ROLES as readonly string[]).includes(b.role ?? "") ? (b.role as Role) : null;
+  if (!role) return NextResponse.json({ ok: false, error: "role" }, { status: 400 });
+  const qualified = QUALIFIED.includes(role);
+
+  const token = process.env.GHL_API_TOKEN;
+  if (!token) return NextResponse.json({ ok: false, error: "not-configured" }, { status: 503 });
+
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Version: "2021-07-28",
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  };
+
+  const ref = slug(b.ref ?? "");
+  const origin = ref
+    ? `ref ${ref}`
+    : [b.utm_source, b.utm_campaign].filter(Boolean).join(" / ") || "direct";
+  // US numbers to E.164 (+1XXXXXXXXXX); anything else passes through as digits.
+  const digits = (b.phone ?? "").replace(/\D/g, "");
+  const phone =
+    digits.length === 10 ? `+1${digits}` : digits.length === 11 && digits.startsWith("1") ? `+${digits}` : digits;
+
+  const up = await fetch(`${GHL_BASE}/contacts/upsert`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      locationId: LOCATION_ID,
+      email,
+      phone: phone.length >= 7 ? phone : undefined,
+      firstName: b.first_name || undefined,
+      lastName: b.last_name || undefined,
+      website: b.website || undefined,
+      city: b.city || undefined,
+      source: `Growth Plan page: ${origin}`.slice(0, 120),
+    }),
+  });
+  const data = (await up.json().catch(() => ({}))) as { contact?: { id?: string } };
+  const id = data.contact?.id;
+  if (!up.ok || !id) {
+    console.error("GHL growth-plan upsert failed:", up.status, JSON.stringify(data).slice(0, 300));
+    return NextResponse.json({ ok: false, error: "ghl" }, { status: 502 });
+  }
+
+  const tags = ["growth-plan", qualified ? "qualified-yes" : "qualified-no", `role-${role}`];
+  if (ref) tags.push(`ref-${ref}`);
+  if (b.sms_consent === "yes") tags.push("sms-ok");
+
+  const note = [
+    "Growth Plan survey (/growth-plan)",
+    `Role: ${role} (qualified: ${qualified ? "yes" : "no"})`,
+    `Website / Instagram: ${b.website || "-"}`,
+    `Providers: ${b.providers || "-"}`,
+    `Top treatments: ${b.treatments || "-"}`,
+    `City: ${b.city || "-"}`,
+    `OK to text about the call: ${b.sms_consent === "yes" ? "yes" : "no"}`,
+    `Source: ${origin}`,
+    b.utm_medium || b.utm_content || b.utm_term
+      ? `UTM: medium=${b.utm_medium || "-"} content=${b.utm_content || "-"} term=${b.utm_term || "-"}`
+      : "",
+    b.event_id ? `Meta event ID: ${b.event_id}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  // Tags and the note are independent; send both and report either failure.
+  const [tag, noteRes] = await Promise.all([
+    fetch(`${GHL_BASE}/contacts/${id}/tags`, { method: "POST", headers, body: JSON.stringify({ tags }) }),
+    fetch(`${GHL_BASE}/contacts/${id}/notes`, { method: "POST", headers, body: JSON.stringify({ body: note }) }),
+  ]);
+  if (!tag.ok || !noteRes.ok) {
+    console.error("GHL growth-plan tag/note failed:", tag.status, noteRes.status);
+    return NextResponse.json({ ok: false, error: "ghl-tag" }, { status: 502 });
+  }
+  return NextResponse.json({ ok: true });
+}
