@@ -4,6 +4,7 @@ import PricingPlans from "@/components/PricingPlans";
 import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import InnerCTA from "@/components/InnerCTA";
+import MobileMore from "@/components/MobileMore";
 import JsonLd from "@/components/JsonLd";
 import { canonical, breadcrumbSchema, faqSchema, pricingSchema, SITE, socialMeta, PLANS, WEBSITE_ONLY, BUILD_FEE, PRICING_TERMS, PLAN_DIFFERENCE, UPGRADE_LINE, PLANS_WITH_AD_SPEND, plan, usd } from "@/lib/site";
 import { esAlternates } from "@/lib/es";
@@ -112,6 +113,8 @@ export default function PricingPage() {
                 {SITE.name} pricing as of today, in U.S. dollars. Three plans, plus a website only option.
               </p>
             </div>
+            {/* Open on desktop; folded on phones so the page stays short. */}
+            <MobileMore id="price-list" label="See every price" className="rg-compare-more rg-pricelist-more">
             <div className="rg-compare">
               <table>
                 <caption className="sr-only">{SITE.name} monthly pricing</caption>
@@ -158,6 +161,7 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
+            </MobileMore>
           </div>
         </section>
 

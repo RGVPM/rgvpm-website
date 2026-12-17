@@ -52,8 +52,8 @@ function Card({ id, tier, name, description, price, priceNote, features, youDo, 
       <p className="rg-plan-daily">{perDay(price)}</p>
       <p className="rg-plan-note">{priceNote}</p>
 
-      {/* Always open on desktop; on phones it sits under the CTA behind "See what's included". */}
-      <MobileMore id={`${id}-features`} label="See what’s included" openLabel="Hide details" className="rg-plan-more">
+      <div className="rg-plan-more">
+        <div className="rg-more-body">
         <ul className="rg-plan-list">
           {features.map((f) => (
             <li key={f}>
@@ -62,7 +62,8 @@ function Card({ id, tier, name, description, price, priceNote, features, youDo, 
             </li>
           ))}
         </ul>
-      </MobileMore>
+        </div>
+      </div>
 
       <p className="rg-plan-youdo">
         <strong>What you do:</strong> {youDo}
