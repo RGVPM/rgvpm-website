@@ -1,7 +1,11 @@
 import {
   SITE,
   PLANS,
+  WEBSITE_ONLY,
   BUILD_FEE,
+  PLAN_DIFFERENCE,
+  UPGRADE_LINE,
+  plan,
   usd,
   canonical,
   ENTITY_LINE,
@@ -26,21 +30,13 @@ import { REPORT } from "@/lib/medspaWebsiteReport";
 export const COMPANY_FACTS_PATH = "/company-facts";
 
 /** ISO date for schema dateModified, and the visible "Last updated" line. Keep the two in sync. */
-export const COMPANY_FACTS_UPDATED = "2026-11-22";
-export const COMPANY_FACTS_UPDATED_LABEL = "November 22, 2026";
+export const COMPANY_FACTS_UPDATED = "2026-12-17";
+export const COMPANY_FACTS_UPDATED_LABEL = "December 17, 2026";
 
-/** A plan by its exact PLANS name. Throws at build time if the name drifts. */
-function plan(name: (typeof PLANS)[number]["name"]) {
-  const p = PLANS.find((x) => x.name === name);
-  if (!p) throw new Error(`Unknown plan: ${name}`);
-  return p;
-}
-
-const base = PLANS[0];
-const seo = plan("Local SEO & Google Profile add-on");
-const crew = plan("Content Crew add-on");
-const social = plan("Full Service Social add-on");
-const ads = plan("Ads Management add-on");
+// The three plans (owner-approved 2026-12-17), by id from lib/site.ts.
+const foundation = plan("foundation");
+const waitlist = plan("waitlist");
+const department = plan("department");
 
 const emr = MEDSPA_PRICING.addons.find((a) => a.name === "EMR Consultant");
 if (!emr) throw new Error("EMR Consultant missing from MEDSPA_PRICING");
@@ -49,9 +45,7 @@ const emrPrice = emr.price.replace("+", "");
 const derrick = FOUNDER_BACKGROUND[0];
 const kelsey = FOUNDER_BACKGROUND[1];
 
-const addonList = PLANS.slice(1)
-  .map((p) => `${p.name.replace(" add-on", "")} (+${usd(p.price)}/mo)`)
-  .join(", ");
+const planList = PLANS.map((p) => `${p.name} (${usd(p.price)}/mo)`).join(", ");
 
 export type FactGroup = { id: string; heading: string; faqs: { q: string; a: string }[] };
 
@@ -72,7 +66,7 @@ export const COMPANY_FACT_GROUPS: FactGroup[] = [
       },
       {
         q: "Do you work with practices outside Texas?",
-        a: "Yes. We work with practices across the United States. Everything runs remotely. The monthly on-site shoot in Full Service Social is for South Texas. Everywhere else, your team films and we handle the rest.",
+        a: "Yes. We work with practices across the United States. Everything runs remotely. Your team films on a phone and we handle the rest.",
       },
     ],
   },
@@ -119,11 +113,11 @@ export const COMPANY_FACT_GROUPS: FactGroup[] = [
         q: "What services does RGV Performance Marketing offer?",
         a: "We build and host websites, run Google Business Profiles and local SEO, edit and post social content, and manage Google and Meta ads. We also set up lead follow-up and AI tools, and help practices get more out of their EMR.",
       },
-      { q: "What is included in the website plan?", a: `${base.name}: ${base.description}` },
-      { q: "What is included in Local SEO & Google Profile?", a: seo.description },
-      { q: "What is included in Content Crew?", a: crew.description },
-      { q: "What is included in Full Service Social?", a: social.description },
-      { q: "What is included in Ads Management?", a: ads.description },
+      { q: `What is included in ${foundation.name}?`, a: foundation.description },
+      { q: `What is included in ${waitlist.name}?`, a: waitlist.description },
+      { q: `What is included in ${department.name}?`, a: department.description },
+      { q: "What is the difference between the plans?", a: `${PLAN_DIFFERENCE} ${UPGRADE_LINE}` },
+      { q: "Can I get just a website?", a: `Yes. ${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo. ${WEBSITE_ONLY.description}` },
       {
         q: "Do you help with our EMR?",
         a: `Yes. Our EMR consultant add-on gives you a monthly call to go over your account, plus direct support when you want to make a change. It's ${emrPrice} a month, added to any plan.`,
@@ -140,15 +134,15 @@ export const COMPANY_FACT_GROUPS: FactGroup[] = [
     faqs: [
       {
         q: "How much does RGV Performance Marketing cost?",
-        a: `Every plan starts with the website at ${usd(base.price)}/mo. Add-ons go on top: ${addonList}. Ad spend is billed by Google or Meta directly.`,
+        a: `We have three plans: ${planList}. Just need a website? ${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo. Ad spend is not included. Google or Meta bill it to you directly.`,
       },
       {
         q: "Is there a build fee or setup fee?",
-        a: `The website on its own has a one-time ${usd(BUILD_FEE)} build fee. Add any add-on and the build fee is waived. There are no setup or activation fees on anything.`,
+        a: `There are no setup fees on any of the three plans. ${WEBSITE_ONLY.name} has a one-time ${usd(BUILD_FEE)} build fee. It is the only thing with a build fee.`,
       },
       {
         q: "Does RGV Performance Marketing require a contract?",
-        a: "No. Every plan and add-on is month-to-month. There are no long-term contracts. Your plan renews each month until you cancel.",
+        a: "No. Every plan is month-to-month. There are no long-term contracts. Your plan renews each month until you cancel.",
       },
       {
         q: "How do I cancel?",

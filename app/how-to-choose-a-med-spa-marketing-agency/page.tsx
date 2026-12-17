@@ -6,7 +6,7 @@ import InnerCTA from "@/components/InnerCTA";
 import JsonLd from "@/components/JsonLd";
 import { ProviderTable, QuestionsToAsk, TrademarkNote } from "@/components/ProviderComparison";
 import { VS_PAGES, VS_AS_LISTED, VS_CHECKED, VS_CHECKED_ISO, VS_SOURCES, VS_COMPETITOR_NAMES, GUIDE_PATH, US } from "@/lib/vsPages";
-import { canonical, breadcrumbSchema, faqSchema, SITE, socialMeta, founderRef, ORGANIZATION_ID, WEBSITE_ID, PLANS, BUILD_FEE, usd } from "@/lib/site";
+import { canonical, breadcrumbSchema, faqSchema, SITE, socialMeta, founderRef, ORGANIZATION_ID, WEBSITE_ID, PLANS, WEBSITE_ONLY, BUILD_FEE, usd } from "@/lib/site";
 
 /**
  * Buyer's guide. Legal rules for anything said about competitors are in
@@ -32,7 +32,8 @@ const crumbs = [
   { name: "How to Choose an Agency", path },
 ];
 
-const base = PLANS[0];
+const first = PLANS[0];
+const last = PLANS[PLANS.length - 1];
 
 /** Published scoring criteria. Points add up to 100. */
 const CRITERIA = [
@@ -62,7 +63,7 @@ const faqs = [
   },
   {
     q: "How much does a med spa marketing agency cost?",
-    a: `Of the agencies on this page that publish prices, monthly plans run from ${usd(base.price)}/mo (RGV Performance Marketing's website base) to $12,000+/mo (Aesthetix Media Enterprise). DoctorLogic lists $11,000 a year to start, PatientGain $800 to $4,000 a month, and Med Spa Magic Marketing $3,495 to $6,995 a month. Studio III Marketing does not publish prices (${VS_AS_LISTED}). Ad spend is usually extra.`,
+    a: `Of the agencies on this page that publish prices, monthly prices run from ${usd(WEBSITE_ONLY.price)}/mo (RGV Performance Marketing's website-only option) to $12,000+/mo (Aesthetix Media Enterprise). DoctorLogic lists $11,000 a year to start, PatientGain $800 to $4,000 a month, and Med Spa Magic Marketing $3,495 to $6,995 a month. Studio III Marketing does not publish prices (${VS_AS_LISTED}). Ad spend is usually extra.`,
   },
   {
     q: "Should I sign a long contract with a marketing agency?",
@@ -74,7 +75,7 @@ const faqs = [
   },
   {
     q: "Who wrote this guide?",
-    a: `Derrick Tamez, founder of RGV Performance Marketing, a med spa marketing agency in Harlingen, Texas. We publish our prices: the ${base.name} is ${usd(base.price)}/mo, the ${usd(BUILD_FEE)} build fee is waived with any add-on, and every plan is month-to-month.`,
+    a: `Derrick Tamez, founder of RGV Performance Marketing, a med spa marketing agency in Harlingen, Texas. We publish our prices: three plans from ${usd(first.price)}/mo to ${usd(last.price)}/mo with no setup fee, or ${usd(WEBSITE_ONLY.price)}/mo plus a one-time ${usd(BUILD_FEE)} build fee for a website alone. Every plan is month-to-month.`,
   },
 ];
 

@@ -2706,6 +2706,17 @@ a:hover > .rg-brandmark img,
 .rg-plan-grid--build { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
 @media (min-width: 1024px) { .rg-plan-grid--build { margin-bottom: var(--s5); } }
 
+/* Three plans side by side; Best value card is .rg-plan--hl + .rg-plan--best */
+.rg-plan-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1140px; }
+@media (max-width: 1024px) { .rg-plan-grid--three { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
+.rg-plan--best .rg-plan-ribbon { color: #fff; background: var(--blue); border-color: var(--blue); }
+.rg-plan-youdo { margin: 0 0 var(--s5); font-size: 14.5px; line-height: 1.55; color: var(--navy); }
+.rg-plan-youdo strong { color: var(--blue-ink); }
+.rg-plan--hl .rg-plan-youdo { color: var(--cream); }
+.rg-plan--hl .rg-plan-youdo strong { color: var(--blue-on-dark); }
+.rg-plan-solo { max-width: 760px; margin: var(--s6) auto 0; text-align: center; font-size: 16px; line-height: 1.6; color: var(--navy); }
+.rg-plan-solo small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+
 /* Add-on builder: tick the hats, watch the monthly total */
 .rg-build {
   display: flex; flex-direction: column; height: 100%;

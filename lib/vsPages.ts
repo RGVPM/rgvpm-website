@@ -1,6 +1,6 @@
 import type { Provider } from "@/lib/comparisons";
 import { PROVIDERS } from "@/lib/comparisons";
-import { PLANS, BUILD_FEE, usd, planPrice } from "@/lib/site";
+import { PLANS, WEBSITE_ONLY, BUILD_FEE, PLAN_DIFFERENCE, usd, plan } from "@/lib/site";
 
 /**
  * RGVPM vs <competitor> pages (/rgvpm-vs-*) and the buyer's guide
@@ -15,7 +15,7 @@ import { PLANS, BUILD_FEE, usd, planPrice } from "@/lib/site";
  * - No competitor logos. Names in text only, plus TrademarkNote.
  * - No "best", "#1" or guarantee claims for RGVPM. No invented results or
  *   review counts. No third-party ratings unless verified and dated.
- * - RGVPM prices come from PLANS / BUILD_FEE only.
+ * - RGVPM prices come from PLANS / WEBSITE_ONLY / BUILD_FEE only.
  */
 export const VS_CHECKED_ISO = "2026-11-22";
 export const VS_CHECKED = "November 22, 2026";
@@ -48,18 +48,17 @@ export type VsPage = {
   faqs: { q: string; a: string }[];
 };
 
-const base = PLANS[0];
-const ads = planPrice("Ads Management add-on");
-const lowestAddOn = Math.min(...PLANS.slice(1).map((p) => p.price));
+const foundation = plan("foundation");
+const waitlist = plan("waitlist");
+const department = plan("department");
 export const US: Provider = PROVIDERS.find((p) => p.isUs)!;
 
-const addOnList = PLANS.slice(1)
-  .map((p) => `${p.name.replace(" add-on", "")} +${usd(p.price)}/mo`)
-  .join(", ");
+const planList = PLANS.map((p) => `${p.name} ${usd(p.price)}/mo`).join(", ");
+const websiteOnlyLine = `Just need a website? ${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo plus a one-time ${usd(BUILD_FEE)} build fee.`;
 
-const usPriceAnswer = `Every plan starts with the ${base.name} at ${usd(base.price)}/mo: the website, hosting, one lead inbox and automatic text and email follow-up. Add-ons: ${addOnList}. The one-time ${usd(BUILD_FEE)} build fee is waived with any add-on. Everything is month-to-month.`;
+const usPriceAnswer = `We have three plans: ${planList}. ${PLAN_DIFFERENCE} Every plan is month-to-month, with no setup fees. Ad spend is not included. ${websiteOnlyLine}`;
 
-const usAdsLine = `Ads Management is a flat +${usd(ads)}/mo, and Google and Meta bill ad spend to you directly.`;
+const usAdsLine = `Ads come with ${waitlist.name} (${usd(waitlist.price)}/mo) and ${department.name} (${usd(department.price)}/mo) at a flat monthly price, and Google and Meta bill ad spend to you directly.`;
 
 // ---------- Sources (all read 2026-11-22) ----------
 const SRC = {
@@ -115,9 +114,9 @@ export const VS_PAGES: VsPage[] = [
       { title: "You want content written for you every quarter", text: "Its content package lists 13 pieces of content per quarter." },
     ],
     weFit: [
-      { title: "You want month-to-month terms", text: "Every RGVPM plan and add-on is month-to-month." },
-      { title: "You want social media content done for you", text: "Our Content Crew and Full Service Social add-ons turn your footage, or our monthly shoot, into reels and posts." },
-      { title: "You want a lower starting price", text: `Our ${base.name} is ${usd(base.price)}/mo (${usd(base.price * 12)} a year) before add-ons. DoctorLogic lists $11,000 a year to start.` },
+      { title: "You want month-to-month terms", text: "Every RGVPM plan is month-to-month." },
+      { title: "You want social media content done for you", text: `${foundation.name} turns your phone videos into 1 reel a week. ${department.name} adds social media we plan, post and answer messages for.` },
+      { title: "You want a lower starting price", text: `${foundation.name} is ${usd(foundation.price)}/mo (${usd(foundation.price * 12)} a year). DoctorLogic lists $11,000 a year to start.` },
     ],
     faqs: [
       { q: "How much does DoctorLogic cost?", a: `DoctorLogic's company facts page says it starts at $11,000 a year for a single-provider, single-location practice. Its content package is $699 a month (${VS_AS_LISTED}).` },
@@ -138,7 +137,7 @@ export const VS_PAGES: VsPage[] = [
     heroSub:
       "PatientGain sells marketing apps and done-for-you service to healthcare practices. We are a small med spa marketing agency. Both publish prices. Here is how they compare.",
     shortAnswer:
-      "PatientGain publishes plans from $800 to $4,000 a month that bundle a website with marketing apps, for healthcare practices broadly. RGVPM is a small agency for med spas, with a website base and add-ons on month-to-month plans. Pick PatientGain for a bundle of apps across healthcare. Pick us for a med spa focus and flat add-on prices.",
+      "PatientGain publishes plans from $800 to $4,000 a month that bundle a website with marketing apps, for healthcare practices broadly. RGVPM is a small agency for med spas, with three month-to-month plans. Pick PatientGain for a bundle of apps across healthcare. Pick us for a med spa focus and flat monthly prices.",
     provider: {
       name: "PatientGain",
       model: "Healthcare marketing apps plus done-for-you service",
@@ -164,9 +163,9 @@ export const VS_PAGES: VsPage[] = [
       { title: "You want digital PR in the package", text: "Its Competitive plan lists digital PR as included." },
     ],
     weFit: [
-      { title: "You want month-to-month terms", text: "Every RGVPM plan and add-on is month-to-month." },
-      { title: "You want a flat ad management fee", text: `${usAdsLine} The fee doesn't change with your budget.` },
-      { title: "You want a lower starting price", text: `Our ${base.name} starts at ${usd(base.price)}/mo, with add-ons from ${usd(lowestAddOn)}/mo.` },
+      { title: "You want month-to-month terms", text: "Every RGVPM plan is month-to-month." },
+      { title: "You want a flat price with ads", text: `${usAdsLine} The price doesn't change with your ad budget.` },
+      { title: "You only need a website to start", text: `${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo plus a one-time ${usd(BUILD_FEE)} build fee. Our full plans start at ${usd(foundation.price)}/mo.` },
       { title: "You use an aesthetics EMR", text: "Both RGVPM founders spent five years at Aesthetic Record, software built for aesthetic practices. We are independent and not affiliated with Aesthetic Record." },
     ],
     faqs: [
@@ -187,7 +186,7 @@ export const VS_PAGES: VsPage[] = [
     heroSub:
       "Med Spa Magic Marketing runs growth programs for established med spas. We are a small med spa marketing agency. Both publish prices. Here is how they compare.",
     shortAnswer:
-      "Med Spa Magic Marketing publishes growth programs from $3,495 to $6,995 a month for established med spas, with onboarding fees, a three-month minimum and a 90-day targets promise. RGVPM is a small agency with a website base from a lower price and month-to-month add-ons. Pick Med Spa Magic for a performance program built for $1M+ practices. Pick us for a smaller budget or month-to-month terms.",
+      `Med Spa Magic Marketing publishes growth programs from $3,495 to $6,995 a month for established med spas, with onboarding fees, a three-month minimum and a 90-day targets promise. RGVPM is a small agency with three month-to-month plans from ${usd(foundation.price)} a month and no setup fees. Pick Med Spa Magic for a performance program built for $1M+ practices. Pick us for a smaller budget or month-to-month terms.`,
     provider: {
       name: "Med Spa Magic Marketing",
       model: "Growth programs for established med spas",
@@ -215,9 +214,9 @@ export const VS_PAGES: VsPage[] = [
       { title: "You like learning from a founder's podcast and book", text: "Its founder publishes a podcast and a book for med spa owners." },
     ],
     weFit: [
-      { title: "You want month-to-month from day one", text: "Every RGVPM plan and add-on is month-to-month, with no minimum term." },
-      { title: "You have a smaller budget", text: `Our ${base.name} starts at ${usd(base.price)}/mo. The one-time ${usd(BUILD_FEE)} build fee is waived when you add anything, and there are no other setup fees.` },
-      { title: "You want a website and Google work first", text: "We start with the website, lead inbox and follow-up, then add Google, social or ads when you're ready." },
+      { title: "You want month-to-month from day one", text: "Every RGVPM plan is month-to-month, with no minimum term." },
+      { title: "You have a smaller budget", text: `${foundation.name} is ${usd(foundation.price)}/mo, with no setup fee. ${websiteOnlyLine}` },
+      { title: "You want a website and Google work first", text: `${foundation.name} covers your website, Google page, lead inbox and follow-up. Move up to ads when you're ready.` },
     ],
     faqs: [
       { q: "How much does Med Spa Magic Marketing cost?", a: `Its programs page lists $3,495, $4,495 and $6,995 a month, plus onboarding of $6,000 to $10,000 that is waived with a six-month commitment. On-ramp programs by application start at $1,000 a month plus $100 per booked and paid patient (${VS_AS_LISTED}).` },
@@ -263,8 +262,8 @@ export const VS_PAGES: VsPage[] = [
       { title: "You run several locations", text: "It lists multi-location technology and its own lead software, LeadLoop." },
     ],
     weFit: [
-      { title: "You want to see prices before a call", text: `Our prices are published: the ${base.name} is ${usd(base.price)}/mo, with add-ons from ${usd(lowestAddOn)}/mo.` },
-      { title: "You want month-to-month terms", text: "Every RGVPM plan and add-on is month-to-month." },
+      { title: "You want to see prices before a call", text: `Our prices are published: ${planList}.` },
+      { title: "You want month-to-month terms", text: "Every RGVPM plan is month-to-month." },
       { title: "You want a small team you talk to directly", text: "We are a small team based in Harlingen, Texas, led by our two founders." },
     ],
     faqs: [
@@ -285,7 +284,7 @@ export const VS_PAGES: VsPage[] = [
     heroSub:
       "Aesthetix Media is a med spa marketing agency that also sells its own software. We are a small med spa marketing agency. Both publish prices and month-to-month terms.",
     shortAnswer:
-      "Aesthetix Media publishes ad-led plans from $1,500 to $12,000+ a month and sells its own software, Aesthetix Hub. RGVPM starts with a website base and adds Google, social and ads on top. Both are month-to-month. Pick Aesthetix Media for ad-led growth plans with its own software. Pick us to start with a website and lead follow-up at a lower price.",
+      "Aesthetix Media publishes ad-led plans from $1,500 to $12,000+ a month and sells its own software, Aesthetix Hub. RGVPM has three plans: The Foundation builds your website, Google page and lead follow-up, and ads come with The Waitlist and The Marketing Department. Aesthetix Media and RGVPM are both month-to-month. Pick Aesthetix Media for ad-led growth plans with its own software. Pick us to start with a website and lead follow-up at a lower price.",
     provider: {
       name: "Aesthetix Media",
       model: "Med spa marketing agency with its own software",
@@ -311,9 +310,9 @@ export const VS_PAGES: VsPage[] = [
       { title: "You run a multi-location group", text: "Its Enterprise plan lists per-location reporting, a dedicated growth team and custom EMR and booking integrations." },
     ],
     weFit: [
-      { title: "You want a website and lead follow-up first", text: `Our ${base.name} at ${usd(base.price)}/mo includes the website, hosting, one lead inbox and automatic text and email follow-up. Ads are optional.` },
-      { title: "You want social media done for you without ads", text: "Content Crew and Full Service Social are sold as add-ons or on their own." },
-      { title: "You want a flat ad management fee", text: usAdsLine },
+      { title: "You want a website and lead follow-up first", text: `${foundation.name} at ${usd(foundation.price)}/mo includes the website, hosting, your Google page, one inbox for every lead and texts and emails that follow up for you. No ads needed.` },
+      { title: "You want edited reels without ads", text: `${foundation.name} turns your phone videos into 1 reel a week, with no ads.` },
+      { title: "You want a flat price with ads", text: usAdsLine },
     ],
     faqs: [
       { q: "How much does Aesthetix Media cost?", a: `Aesthetix Media lists plans from $1,500 a month (plus a $500 one-time setup) to $12,000+ a month for Enterprise. Its Aesthetix Hub software is $297 to $797 a month (${VS_AS_LISTED}).` },

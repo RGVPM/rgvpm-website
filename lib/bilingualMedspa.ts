@@ -11,7 +11,7 @@ import { ES_PATHS } from "@/lib/es";
 //   2026. 676 loaded. A site counts only if a Spanish page on the practice's own domain loads with Spanish text, or the
 //   homepage itself is in Spanish. Aggregates only: never name a practice.
 // - Google guidance is quoted from Search Central "Managing multi-regional and multilingual sites", read 2026-12-07.
-// - Prices are never typed here. The page renders them from PLANS (English) or ES_PLANS (Spanish).
+// - Prices are never typed here. The page renders them from PLANS / WEBSITE_ONLY in lib/site.ts (plans since 2026-12-17).
 // - No health or results claims, no promised rankings, no em dashes.
 
 export const BILINGUAL_PATHS = { en: "/bilingual-med-spa-marketing", es: ES_PATHS.medspa } as const;
@@ -62,17 +62,19 @@ export type BilingualCopy = {
   homeLinks: { label: string; href: string }[];
   pricingPill: string;
   pricingHeading: string;
-  websiteLabel: string;
-  websiteText: string;
+  plansLabel: string;
+  plansText: string;
   perMonth: string;
+  planListHeading: string;
+  adSpendLabel: string;
+  websiteOnlyLabel: string;
   buildFeeLine: (fee: string) => string;
-  addOnsHeading: string;
   pricingNote: string;
   pricingLinkLabel: string;
   pricingHref: string;
   faqPill: string;
   faqHeading: string;
-  faqs: (prices: { base: string; ads: string }) => { q: string; a: string }[];
+  faqs: (prices: { foundation: string; waitlist: string; department: string; site: string }) => { q: string; a: string }[];
   relatedHeading: string;
   related: { label: string; href: string }[];
   sourcesHeading: string;
@@ -162,17 +164,19 @@ export const BILINGUAL_EN: BilingualCopy = {
   ],
   pricingPill: "Pricing",
   pricingHeading: "Published, Month-to-Month Prices",
-  websiteLabel: "Website",
-  websiteText: "Custom site in English, Spanish or both, built, hosted and maintained, with one lead inbox and automatic text and email follow-up.",
+  plansLabel: "Plans start at",
+  plansText: "Three plans, each with one job. Your website, Google page, ads and follow-up can be in English, Spanish or both.",
   perMonth: "/mo",
-  buildFeeLine: (fee) => `Plus a one-time ${fee} build fee, waived when you add any add-on.`,
-  addOnsHeading: "Add only what you need",
-  pricingNote: "Every plan is month-to-month. Google and Meta bill ad spend to you directly.",
+  planListHeading: "Pick the job you want done",
+  adSpendLabel: "+ ad spend",
+  websiteOnlyLabel: "Just need a website?",
+  buildFeeLine: (fee) => `Website only adds a one-time ${fee} build fee. The three plans have no setup fees.`,
+  pricingNote: "Every plan is month-to-month, with no contracts. Google and Meta bill ad spend to you directly. Already a client? Nothing changes.",
   pricingLinkLabel: "See all prices",
   pricingHref: "/pricing",
   faqPill: "FAQ",
   faqHeading: "Bilingual Med Spa Marketing Questions",
-  faqs: ({ base, ads }) => [
+  faqs: ({ foundation, waitlist, department, site }) => [
     {
       q: "What is bilingual med spa marketing?",
       a: "It means a client can find you, read about a treatment and book in Spanish as well as English. That covers Spanish treatment pages with their own web addresses, Google Business posts and ads in Spanish, and follow-up texts in the language the client used.",
@@ -187,7 +191,7 @@ export const BILINGUAL_EN: BilingualCopy = {
     },
     {
       q: "Can you write my med spa ads in Spanish?",
-      a: `Yes. With the Ads Management add-on (+${ads}/mo) we write Google or Meta ads in Spanish and send them to the matching Spanish page. Google and Meta bill the ad spend to you directly.`,
+      a: `Yes. The Waitlist (${waitlist}/mo) and The Marketing Department (${department}/mo) include ads we make and run, and we can write them in Spanish and send them to the matching Spanish page. Google and Meta bill the ad spend to you directly.`,
     },
     {
       q: "Do you only work with Texas med spas?",
@@ -195,7 +199,7 @@ export const BILINGUAL_EN: BilingualCopy = {
     },
     {
       q: "What does it cost?",
-      a: `The website is ${base}/mo and comes in English, Spanish or both, with one lead inbox and automatic text and email follow-up. Add-ons such as Local SEO and Ads Management are priced on our pricing page. Every plan is month-to-month.`,
+      a: `We have three plans: The Foundation is ${foundation}/mo, The Waitlist is ${waitlist}/mo plus ad spend, and The Marketing Department is ${department}/mo plus ad spend. Each one can be in English, Spanish or both. Just need a website? It's ${site}/mo. Every plan is month-to-month.`,
     },
   ],
   relatedHeading: "Related",
@@ -296,17 +300,19 @@ export const BILINGUAL_ES: BilingualCopy = {
   ],
   pricingPill: "Precios",
   pricingHeading: "Precios Publicados, Mes a Mes",
-  websiteLabel: "Sitio web",
-  websiteText: "Sitio a la medida en inglés, español o ambos, que diseñamos, alojamos y mantenemos, con una bandeja para todos sus prospectos y seguimiento automático por texto y correo.",
+  plansLabel: "Planes desde",
+  plansText: "Tres planes, y cada uno hace un solo trabajo. Su sitio, su página de Google, sus anuncios y el seguimiento pueden ser en inglés, español o ambos.",
   perMonth: " al mes",
-  buildFeeLine: (fee) => `Más un cargo único de construcción de ${fee}, que no se cobra si agrega cualquier complemento.`,
-  addOnsHeading: "Agregue solo lo que necesita",
-  pricingNote: "Todos los planes son mes a mes. Google y Meta le cobran la inversión en anuncios directamente.",
+  planListHeading: "Elija el trabajo que quiere que hagamos",
+  adSpendLabel: "+ inversión en anuncios",
+  websiteOnlyLabel: "¿Solo necesita un sitio web?",
+  buildFeeLine: (fee) => `Solo sitio web lleva un cargo único de construcción de ${fee}. Los tres planes no tienen cargos de instalación.`,
+  pricingNote: "Todos los planes son mes a mes, sin contratos. Google y Meta le cobran la inversión en anuncios directamente. ¿Ya es cliente? No cambia nada.",
   pricingLinkLabel: "Ver todos los precios",
   pricingHref: ES_PATHS.precios,
   faqPill: "Preguntas",
   faqHeading: "Preguntas Frecuentes",
-  faqs: ({ base, ads }) => [
+  faqs: ({ foundation, waitlist, department, site }) => [
     {
       q: "¿Qué es el marketing bilingüe para med spas?",
       a: "Es que un cliente pueda encontrarlo, leer sobre un tratamiento y reservar en español, además de en inglés. Incluye páginas de tratamientos en español con su propia dirección web, publicaciones de Google y anuncios en español, y mensajes de seguimiento en el idioma que usó el cliente.",
@@ -321,7 +327,7 @@ export const BILINGUAL_ES: BilingualCopy = {
     },
     {
       q: "¿Pueden hacer los anuncios de mi med spa en español?",
-      a: `Sí. Con el complemento de Manejo de Anuncios (${ads} al mes) escribimos anuncios de Google o Meta en español y los llevamos a la página en español que les corresponde. Google y Meta le cobran la inversión directamente.`,
+      a: `Sí. The Waitlist (${waitlist} al mes) y The Marketing Department (${department} al mes) incluyen anuncios que hacemos y manejamos nosotros. Podemos escribirlos en español y llevarlos a la página en español que les corresponde. Google y Meta le cobran la inversión directamente.`,
     },
     {
       q: "¿Trabajan solo con med spas de Texas?",
@@ -329,7 +335,7 @@ export const BILINGUAL_ES: BilingualCopy = {
     },
     {
       q: "¿Cuánto cuesta?",
-      a: `El sitio web cuesta ${base} al mes y puede ser en inglés, español o ambos, con una bandeja para todos sus prospectos y seguimiento automático por texto y correo. Los complementos, como Local SEO y Manejo de Anuncios, están en nuestra página de precios. Todo es mes a mes.`,
+      a: `Tenemos tres planes: The Foundation cuesta ${foundation} al mes, The Waitlist ${waitlist} al mes más inversión en anuncios, y The Marketing Department ${department} al mes más inversión en anuncios. Cada uno puede ser en inglés, español o ambos. ¿Solo necesita un sitio web? Cuesta ${site} al mes. Todo es mes a mes.`,
     },
   ],
   relatedHeading: "Páginas relacionadas",

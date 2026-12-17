@@ -1,4 +1,10 @@
 import type { IconName } from "@/components/Icon";
+import { plan, usd } from "@/lib/site";
+
+/** startsAt reads from PLANS in lib/site.ts so prices stay in one place. */
+const FOUNDATION = plan("foundation");
+const WAITLIST = plan("waitlist");
+const perMonth = (n: number) => `${usd(n)}/mo`;
 
 export interface ServiceFAQ {
   q: string;
@@ -137,7 +143,7 @@ export const services: Service[] = [
       "Monthly content and local link building",
       "Monthly report: what moved, what's next",
     ],
-    startsAt: { plan: "the Local SEO & Google Profile add-on", price: "$297/mo", note: "on top of your $397/mo website" },
+    startsAt: { plan: FOUNDATION.name, price: perMonth(FOUNDATION.price), note: "website, one inbox and 1 reel a week included" },
   },
   {
     slug: "google-business-profile",
@@ -237,7 +243,7 @@ export const services: Service[] = [
       "Regular posts and fresh photos",
       "Ongoing monitoring",
     ],
-    startsAt: { plan: "the Local SEO & Google Profile add-on", price: "$297/mo", note: "on top of your $397/mo website" },
+    startsAt: { plan: FOUNDATION.name, price: perMonth(FOUNDATION.price), note: "website, one inbox and 1 reel a week included" },
   },
   {
     slug: "paid-advertising",
@@ -337,7 +343,7 @@ export const services: Service[] = [
       "Retargeting people who visited",
       "Reports on leads and cost per lead",
     ],
-    startsAt: { plan: "the Ads Management add-on", price: "$497/mo", note: "on top of your $397/mo website; ad spend is billed by Google and Meta directly" },
+    startsAt: { plan: WAITLIST.name, price: perMonth(WAITLIST.price), note: "plus ad spend, billed by Google and Meta directly" },
   },
   {
     slug: "lead-management",
@@ -428,7 +434,7 @@ export const services: Service[] = [
       },
       {
         q: "What is missed call text back?",
-        a: "When a call goes unanswered, the caller automatically gets a text from your business number so the conversation keeps going. They can reply right there, and the thread lands in the same inbox as your other leads. Missed call text back is included with every Plant the Flag website.",
+        a: "When a call goes unanswered, the caller automatically gets a text from your business number so the conversation keeps going. They can reply right there, and the thread lands in the same inbox as your other leads. It comes with the text and email follow-up in every plan.",
       },
       {
         q: "Will this replace my team?",
@@ -461,7 +467,7 @@ export const services: Service[] = [
       "Follow-ups, promos & rebooking texts",
       "Online booking with reminders",
     ],
-    startsAt: { plan: "Plant the Flag", price: "$397/mo", note: "lead inbox and automatic text & email follow-up included" },
+    startsAt: { plan: FOUNDATION.name, price: perMonth(FOUNDATION.price), note: "one inbox and text & email follow-up included" },
   },
   {
     slug: "social-media-newsletter",
@@ -494,7 +500,7 @@ export const services: Service[] = [
       heading: "What is social media & newsletter marketing?",
       body: [
         "Social media and newsletter marketing is how you stay visible to the customers you already have between purchases. Most businesses don't lose customers because they did bad work — they lose them because they faded from memory. Consistent content keeps your business in front of your audience so you're the first name they think of when they need you again.",
-        "Our service combines a social media planner — a tool to plan and schedule posts across your platforms from one place — with a done-for-you monthly newsletter. You choose the topic each month; we write, design, and send it. With the Full Service Social add-on, we manage and post your social content for you, too.",
+        "Our service combines a social media planner — a tool to plan and schedule posts across your platforms from one place — with a done-for-you monthly newsletter. You choose the topic each month; we write, design, and send it. With The Marketing Department plan, we plan and post your social content for you, too.",
       ],
     },
     howWeDoIt: {
@@ -511,7 +517,7 @@ export const services: Service[] = [
         },
         {
           title: "Managed social content",
-          text: "With the Full Service Social add-on, we create and post your social content for you, including reels and shorts, so your brand stays consistently visible.",
+          text: "With The Marketing Department plan, we plan and post your social content and answer your messages during business hours, so your brand stays visible.",
         },
         {
           title: "Bilingual content",
@@ -536,11 +542,11 @@ export const services: Service[] = [
       },
       {
         q: "What's the social media planner tool?",
-        a: "It's a scheduling tool included with every plan that lets you or your team plan and schedule posts across your social platforms from one place. With the Full Service Social add-on, we manage and post the content for you. On the other plans, you have the tool to do it yourself whenever you want.",
+        a: "It's a scheduling tool included with every plan that lets you or your team plan and schedule posts across your social platforms from one place. With The Marketing Department plan, we plan and post the content for you. On The Foundation and The Waitlist, you post it yourself whenever you want.",
       },
       {
         q: "Do you create the social media content for me?",
-        a: "With the Full Service Social add-on, yes — we create and post your content for you, including reels and shorts. On our other plans, you get the planner tool to schedule your own posts. We'll recommend the right level based on how hands-on you want to be.",
+        a: "On The Marketing Department plan, yes. We plan and post your content and answer your messages during business hours. On The Foundation and The Waitlist, you film and we edit 1 reel a week, and you post it. We'll help you pick the right plan on a free call.",
       },
       {
         q: "Can you produce content in Spanish?",
@@ -554,13 +560,11 @@ export const services: Service[] = [
     related: ["lead-management", "local-seo", "google-business-profile"],
     hat: "Social Media Manager",
     includes: [
-      "Monthly content calendar & captions",
-      "1 edited reel every week",
-      "1 branded post every week",
-      "Stories made from your content",
+      "1 edited reel every week from your phone videos",
       "Your branding on everything",
+      "On The Marketing Department: we plan, post and answer your messages",
     ],
-    startsAt: { plan: "Content Crew", price: "$297/mo", note: "we edit, you shoot" },
+    startsAt: { plan: FOUNDATION.name, price: perMonth(FOUNDATION.price), note: "1 reel a week: you film, we edit" },
   },
 ];
 

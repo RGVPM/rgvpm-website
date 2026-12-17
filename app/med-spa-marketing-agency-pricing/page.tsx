@@ -6,7 +6,7 @@ import InnerCTA from "@/components/InnerCTA";
 import JsonLd from "@/components/JsonLd";
 import { ProviderTable, ProviderProfiles, NotAFit, QuestionsToAsk, TrademarkNote } from "@/components/ProviderComparison";
 import { AS_LISTED } from "@/lib/comparisons";
-import { canonical, breadcrumbSchema, faqSchema, SITE, socialMeta, PLANS, BUILD_FEE, usd, planPrice, ORGANIZATION_ID } from "@/lib/site";
+import { canonical, breadcrumbSchema, faqSchema, SITE, socialMeta, PLANS, WEBSITE_ONLY, BUILD_FEE, PLAN_DIFFERENCE, usd, plan, ORGANIZATION_ID } from "@/lib/site";
 
 const path = "/med-spa-marketing-agency-pricing";
 const url = canonical(path);
@@ -27,8 +27,10 @@ const crumbs = [
   { name: "Med Spa Agency Pricing Compared", path },
 ];
 
-const base = PLANS[0];
-const ads = planPrice("Ads Management add-on");
+const first = PLANS[0];
+const last = PLANS[PLANS.length - 1];
+const waitlist = plan("waitlist");
+const department = plan("department");
 
 const MODELS = [
   {
@@ -52,7 +54,7 @@ const MODELS = [
 const faqs = [
   {
     q: "How much does a med spa marketing agency cost?",
-    a: `It varies a lot, and many agencies don't publish prices. Of the providers on this page, PatientGain lists plans from $800 to $4,000 a month, with $1,600 to $4,000 a month on its med spa page. DoctorLogic's company facts page says it starts at $11,000 a year for a single-provider practice. Growth99 and Studio III Marketing do not publish prices (${AS_LISTED}). RGV Performance Marketing starts at ${usd(base.price)}/mo for the website, with add-ons on top.`,
+    a: `It varies a lot, and many agencies don't publish prices. Of the providers on this page, PatientGain lists plans from $800 to $4,000 a month, with $1,600 to $4,000 a month on its med spa page. DoctorLogic's company facts page says it starts at $11,000 a year for a single-provider practice. Growth99 and Studio III Marketing do not publish prices (${AS_LISTED}). RGV Performance Marketing has three plans, from ${usd(first.price)}/mo to ${usd(last.price)}/mo, or ${usd(WEBSITE_ONLY.price)}/mo for a website alone.`,
   },
   {
     q: "Do med spa marketing agencies require contracts?",
@@ -60,11 +62,11 @@ const faqs = [
   },
   {
     q: "Is ad spend included in agency pricing?",
-    a: `Usually not. Ad spend is normally paid to Google or Meta on top of the management fee. PatientGain's Growth plan lists an 18% fee for Google and Meta ads (${AS_LISTED}). At RGV Performance Marketing, Ads Management is a flat +${usd(ads)}/mo and Google and Meta bill your ad spend to you directly.`,
+    a: `Usually not. Ad spend is normally paid to Google or Meta on top of the management fee. PatientGain's Growth plan lists an 18% fee for Google and Meta ads (${AS_LISTED}). At RGV Performance Marketing, ads come in ${waitlist.name} (${usd(waitlist.price)}/mo) and ${department.name} (${usd(department.price)}/mo). That is a flat price, and Google and Meta bill your ad spend to you directly.`,
   },
   {
     q: "How much does RGV Performance Marketing cost?",
-    a: `Every plan starts with the ${base.name} at ${usd(base.price)}/mo, which includes your website, hosting, one lead inbox and automatic text and email follow-up. Add-ons: ${PLANS.slice(1).map((p) => `${p.name.replace(" add-on", "")} +${usd(p.price)}/mo`).join(", ")}. The one-time ${usd(BUILD_FEE)} build fee is waived with any add-on, and there are no setup fees.`,
+    a: `There are three plans: ${PLANS.map((p) => `${p.name} at ${usd(p.price)}/mo`).join(", ")}. ${PLAN_DIFFERENCE} Ad spend is extra on the two plans with ads. No plan has a setup fee. Just need a website? ${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo plus a one-time ${usd(BUILD_FEE)} build fee.`,
   },
   {
     q: "What should I ask before signing with a med spa marketing agency?",

@@ -1,51 +1,13 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
+import { BUILD_FEE, PLANS, PLANS_WITH_AD_SPEND, PLAN_DIFFERENCE, SITE, UPGRADE_LINE, WEBSITE_ONLY, plan, usd } from "@/lib/site";
 
-const BOOKING = "https://api.rgvperformancemarketing.com/widget/bookings/rgvpmdiscoverycall";
+const BOOKING = SITE.bookingUrl;
 
 /**
- * Pricing is one base (the website) plus add-ons. Every price lives in BASE /
- * ADDONS below, so the builder's math stays right when a number changes.
+ * Three plans, each with one job, plus a small Website only line. Every price
+ * comes from PLANS / WEBSITE_ONLY in lib/site.ts, so nothing here can drift.
  */
-/** The build fee applies to the website on its own; any add-on waives it. */
-const BASE = { name: "Plant the Flag", price: 397, buildFee: 399 };
-
-type AddonId = "seo" | "content" | "social" | "ads";
-
-const ADDONS: { id: AddonId; name: string; price: number; text: string }[] = [
-  {
-    id: "seo",
-    name: "Local SEO & Google Profile",
-    price: 297,
-    text: "Google Business Profile built out, city and service pages, monthly content and a report.",
-  },
-  {
-    id: "content",
-    name: "Content Crew",
-    price: 297,
-    text: "You shoot, we edit: 1 reel and 1 branded creative a week, plus stories. You post.",
-  },
-  {
-    id: "social",
-    name: "Full Service Social",
-    price: 1497,
-    text: "2 reels and 1 post a week, unlimited stories, a monthly shoot. We post and answer DMs.",
-  },
-  {
-    id: "ads",
-    name: "Ads Management",
-    price: 497,
-    text: "Google or Meta ads built and run for you. You fund the ad spend.",
-  },
-];
-
-const addonPrice = (id: AddonId) => ADDONS.find((a) => a.id === id)!.price;
-
-const aLaCarte = (ids: AddonId[]) => BASE.price + ids.reduce((sum, id) => sum + addonPrice(id), 0);
-
-const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+const money = usd;
 
 /** "$397" + "/mo" -> "about $13 a day", so the monthly number feels as small as it is. */
 const perDay = (n: number) => `About $${Math.round((n * 12) / 365)} a day`;
@@ -58,17 +20,20 @@ interface CardProps {
   description: string;
   price: number;
   priceNote: string;
-  features: string[];
+  features: readonly string[];
+  /** "What you do:" line under the features. */
+  youDo: string;
   ctaLabel: string;
   ctaHref: string;
-  /** The hats this plan takes off the owner (the homepage hats). */
-  hats?: string[];
+  /** Marks the Best value card (navy card + ribbon). */
+  best?: boolean;
 }
 
 /** One plan card. Styles live in globals.css (`.rg-plan*`). */
-function Card({ tier, name, description, price, priceNote, features, ctaLabel, ctaHref, hats }: CardProps) {
+function Card({ tier, name, description, price, priceNote, features, youDo, ctaLabel, ctaHref, best }: CardProps) {
   return (
-    <div className="rg-plan">
+    <div className={`rg-plan${best ? " rg-plan--hl rg-plan--best" : ""}`}>
+      {best && <span className="rg-plan-ribbon">Best value</span>}
       <span className="rg-pill">{tier}</span>
       <h3 className="rg-display rg-plan-name">{name}</h3>
       <p className="rg-plan-desc">{description}</p>
@@ -80,19 +45,6 @@ function Card({ tier, name, description, price, priceNote, features, ctaLabel, c
       <p className="rg-plan-daily">{perDay(price)}</p>
       <p className="rg-plan-note">{priceNote}</p>
 
-      {hats && (
-        <div className="rg-plan-hats">
-          <p className="rg-plan-hats-label">
-            {hats.length} {hats.length === 1 ? "hat" : "hats"} off your plate
-          </p>
-          <ul>
-            {hats.map((h) => (
-              <li key={h}>{h}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
       <ul className="rg-plan-list">
         {features.map((f) => (
           <li key={f}>
@@ -101,6 +53,10 @@ function Card({ tier, name, description, price, priceNote, features, ctaLabel, c
           </li>
         ))}
       </ul>
+
+      <p className="rg-plan-youdo">
+        <strong>What you do:</strong> {youDo}
+      </p>
 
       <a
         href={ctaHref}
@@ -123,87 +79,25 @@ function SectionHead({ pill, title, text }: { pill: string; title: string; text:
   );
 }
 
-/* ---------------------------- add-on builder ---------------------------- */
-
-/** Content Crew and Full Service Social are either/or: picking one drops the other. */
-function withAddon(cur: AddonId[], id: AddonId): AddonId[] {
-  const rival = id === "content" ? "social" : id === "social" ? "content" : null;
-  return [...cur.filter((x) => x !== rival), id];
-}
-
-/** Tick add-ons, see the monthly total. */
-function Builder() {
-  const [picked, setPicked] = useState<AddonId[]>([]);
-  const toggle = (id: AddonId) => setPicked((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : withAddon(cur, id)));
-
-  const total = aLaCarte(picked);
-  const checkout = `/api/checkout?plan=site${picked.length ? `&add=${picked.join(",")}` : ""}`;
-
-  return (
-    <div className="rg-build">
-      <p className="rg-build-kicker">Add the hats you want handed off</p>
-      <ul className="rg-build-list">
-        {ADDONS.map((a) => {
-          const on = picked.includes(a.id);
-          return (
-            <li key={a.id}>
-              <label className={`rg-addon${on ? " is-on" : ""}`}>
-                <input type="checkbox" checked={on} onChange={() => toggle(a.id)} />
-                <span className="rg-addon-box" aria-hidden="true">✓</span>
-                <span className="rg-addon-body">
-                  <span className="rg-addon-name">{a.name}</span>
-                  <span className="rg-addon-text">{a.text}</span>
-                </span>
-                <span className="rg-addon-price">+{money(a.price)}/mo</span>
-              </label>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="rg-build-total" aria-live="polite">
-        <p className="rg-build-total-label">
-          {`Your website${picked.length > 0 ? ` + ${picked.length} add-on${picked.length === 1 ? "" : "s"}` : ""}`}
-        </p>
-        <p className="rg-display rg-build-total-num">
-          {money(total)}
-          <span>/mo</span>
-        </p>
-        <p className="rg-build-total-note">
-          {picked.length === 0
-            ? `+ ${money(BASE.buildFee)} one-time build fee · month-to-month`
-            : "Build fee waived · no setup fee · month-to-month"}
-        </p>
-        {picked.length === 0 && (
-          <p className="rg-build-applied">
-            <strong>Add anything and the {money(BASE.buildFee)} build fee is waived.</strong> Tick any add-on above.
-          </p>
-        )}
-      </div>
-
-      <a href={checkout} className="rg-btn rg-plan-cta rg-build-cta">
-        Start for {money(total)}/mo <span aria-hidden="true">→</span>
-      </a>
-      <p className="rg-build-fine">Secure checkout · cancel anytime · site live in 8 to 10 days</p>
-    </div>
-  );
-}
-
-/* ------------------------- social comparison ------------------------- */
+/* --------------------------- plan comparison --------------------------- */
 
 type Cell = string | { t: string; hl: true };
 
-function SocialCompare() {
+function PlanCompare() {
+  const [foundation, waitlist, department] = [plan("foundation"), plan("waitlist"), plan("department")];
   const rows: { label: string; cells: Cell[] }[] = [
-    { label: "Content calendar", cells: ["✓", "✓"] },
-    { label: "Reels per week", cells: ["1", "2"] },
-    { label: "Static posts per week", cells: ["—", "1"] },
-    { label: "Stories", cells: ["From your content", "Unlimited"] },
-    { label: "Who shoots?", cells: ["You", "You + monthly on-site shoot"] },
-    { label: "Who edits?", cells: [{ t: "We do", hl: true }, { t: "We do", hl: true }] },
-    { label: "Who posts?", cells: ["You", { t: "We do", hl: true }] },
-    { label: "DMs & lead messages", cells: ["—", { t: "We answer", hl: true }] },
-    { label: "Branding applied", cells: ["✓", "✓"] },
+    { label: "The job", cells: [foundation.job, waitlist.job, department.job] },
+    { label: "Website", cells: ["✓", "✓", "✓"] },
+    { label: "Google page", cells: ["✓", "✓", "✓"] },
+    { label: "Lead follow-up", cells: ["✓", { t: "Until they book", hl: true }, { t: "Until they book", hl: true }] },
+    { label: "Reels from your videos", cells: ["1 a week", "1 a week", "1 a week"] },
+    { label: "Ads", cells: ["—", "Facebook & Instagram, or Google", "Facebook, Instagram & Google"] },
+    { label: "New ads every month", cells: ["—", "✓", "✓"] },
+    { label: "Which ads booked patients", cells: ["—", "Monthly report", "Monthly report"] },
+    { label: "Google AND Facebook ads", cells: ["—", "—", "✓"] },
+    { label: "Social media management", cells: ["—", "—", { t: "We plan, post and reply", hl: true }] },
+    { label: "Strategy calls", cells: ["—", "—", { t: "Every 2 weeks", hl: true }] },
+    { label: "What you do", cells: [foundation.youDo, waitlist.youDo, { t: department.youDo, hl: true }] },
   ];
 
   const renderCell = (c: Cell) => {
@@ -219,9 +113,12 @@ function SocialCompare() {
         <table>
           <thead>
             <tr>
-              <th scope="col">Social add-ons</th>
-              <th scope="col">Content Crew · {money(addonPrice("content"))}/mo</th>
-              <th scope="col">Full Service Social · {money(addonPrice("social"))}/mo</th>
+              <th scope="col">Compare plans</th>
+              {PLANS.map((p) => (
+                <th key={p.id} scope="col">
+                  {p.name} · {money(p.price)}/mo
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
@@ -237,15 +134,7 @@ function SocialCompare() {
         </table>
       </div>
       <p className="rg-plan-fine">
-        Only need social? Both work on their own, no website from us required:{" "}
-        <a href={BOOKING} target="_blank" rel="noopener noreferrer" className="rg-text-link">
-          start Content Crew
-        </a>{" "}
-        or{" "}
-        <a href="https://api.rgvperformancemarketing.com/payment-link/6a25076203b17c94f5714f74" target="_blank" rel="noopener noreferrer" className="rg-text-link">
-          start Full Service Social
-        </a>
-        .
+        {PLAN_DIFFERENCE} {UPGRADE_LINE}
       </p>
     </>
   );
@@ -254,10 +143,11 @@ function SocialCompare() {
 /* ------------------------------- main --------------------------------- */
 
 export default function PricingPlans() {
+  const department = plan("department");
   return (
     <section className="rg-svc-band" style={{ background: "#fff" }}>
       <div className="rg-container">
-        <div className="rg-vs rg-reveal" aria-label="What one marketing hire costs, compared with a website, SEO and Content Crew">
+        <div className="rg-vs rg-reveal" aria-label={`What one marketing hire costs, compared with ${department.name}`}>
           <div className="rg-vs-side">
             <p className="rg-vs-kicker">Hire one marketing person</p>
             <p className="rg-display rg-vs-num rg-vs-num--old">$6,560<span>/mo</span></p>
@@ -268,11 +158,11 @@ export default function PricingPlans() {
           </div>
           <span className="rg-vs-badge rg-display" aria-hidden="true">vs</span>
           <div className="rg-vs-side rg-vs-side--us">
-            <p className="rg-vs-kicker">Website + SEO + Content Crew</p>
-            <p className="rg-display rg-vs-num">{money(aLaCarte(["seo", "content"]))}<span>/mo</span></p>
+            <p className="rg-vs-kicker">{department.name}</p>
+            <p className="rg-display rg-vs-num">{money(department.price)}<span>/mo</span></p>
             <p className="rg-vs-text">
-              A whole team wearing seven hats: your website, lead inbox, follow-up, SEO, Google
-              profile, video editing and design. No payroll, no contract, no setup fee.
+              A whole team: your website, Google page, lead follow-up, reels, ads and social media.
+              No payroll, no contract, no setup fee. Ad spend is extra.
             </p>
           </div>
         </div>
@@ -282,44 +172,47 @@ export default function PricingPlans() {
 
         <SectionHead
           pill="Pricing"
-          title="Start With a Website. Add the Hats You Want."
-          text="Every plan starts with a website that catches leads. Add only the jobs you want off your plate, and drop them any month."
+          title="Three Plans. Pick the Job You Want Done."
+          text="Each plan does one job. Every plan is month-to-month, with no contracts and no setup fees."
         />
-        <div className="rg-plan-grid rg-plan-grid--build">
-          <Card
-            tier="Start here"
-            name={BASE.name}
-            hats={["Web Designer", "Lead Inbox", "Follow-Up Specialist"]}
-            description="A site that actually catches jobs, plus one inbox for every lead and follow-up that runs itself."
-            price={BASE.price}
-            priceNote={`+ ${money(BASE.buildFee)} one-time build fee · $0 with any add-on`}
-            features={[
-              "Custom site, not a template",
-              "Hosting, SSL, backups, security",
-              "Unlimited standard updates (hours, photos, copy, services)",
-              "Every form fill, call, and chat lands in one inbox",
-              "Instant ping when a new lead comes in, text and email back from your phone",
-              "Follow-up on autopilot: missed-call text back, email and text campaigns, appointment reminders",
-              "Mobile-first and bilingual if you need it",
-              "We keep it live and patched so you don't babysit WordPress",
-            ]}
-            ctaLabel="Get Started →"
-            ctaHref="/api/checkout?plan=site"
-          />
-          <Builder />
+        <div className="rg-plan-grid rg-plan-grid--three">
+          {PLANS.map((p, i) => (
+            <Card
+              key={p.id}
+              tier={`Plan ${i + 1} · ${p.job}`}
+              name={p.name}
+              description={p.tagline}
+              price={p.price}
+              priceNote={`${PLANS_WITH_AD_SPEND.includes(p.id) ? "+ ad spend · " : ""}No setup fee · month-to-month`}
+              features={p.features}
+              youDo={p.youDo}
+              best={"bestValue" in p && p.bestValue}
+              ctaLabel="Book a free call"
+              // TODO(owner): The Foundation goes to STRIPE_LINKS.foundation once the $899 link exists.
+              ctaHref={BOOKING}
+            />
+          ))}
         </div>
 
-        <SocialCompare />
+        <p className="rg-plan-solo">
+          Just need a website?{" "}
+          <a href="/api/checkout?plan=site" className="rg-text-link">
+            {WEBSITE_ONLY.name}, {money(WEBSITE_ONLY.price)}/mo
+          </a>
+          <small>+ {money(BUILD_FEE)} one-time build fee · month-to-month</small>
+        </p>
+
+        <PlanCompare />
 
         <p className="rg-plan-fine" style={{ marginTop: "var(--s7)" }}>
-          All plans and add-ons are month-to-month. Ad spend is billed by Google and Meta directly. Want to see what&rsquo;s
-          in each add-on?{" "}
+          Ad spend is billed by Google and Meta directly. Already a client? Nothing changes. Your plan and price stay
+          the same. Want to see what we do?{" "}
           <Link href="/services" className="rg-text-link">
             Browse our services
           </Link>{" "}
           or{" "}
           <a href={BOOKING} target="_blank" rel="noopener noreferrer" className="rg-text-link">
-            book a free discovery call
+            book a free call
           </a>
           .
         </p>

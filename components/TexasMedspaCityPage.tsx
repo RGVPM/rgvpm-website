@@ -6,16 +6,14 @@ import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import { TEXAS_CITIES, TEXAS_RULES, TEXAS_RULE_SOURCES, type TexasCity } from "@/lib/texasMedspa";
-import { canonical, breadcrumbSchema, faqSchema, SITE, LOCAL_BUSINESS_ID, socialMeta, planPrice, usd, BUILD_FEE } from "@/lib/site";
+import { canonical, breadcrumbSchema, faqSchema, SITE, LOCAL_BUSINESS_ID, socialMeta, PLANS, PLANS_WITH_AD_SPEND, WEBSITE_ONLY, plan, usd, BUILD_FEE } from "@/lib/site";
 
-/** Prices pulled from PLANS by exact name (planPrice throws at build time if a name drifts). */
+/** Prices pulled from PLANS / WEBSITE_ONLY in lib/site.ts, never typed here. */
+const FOUNDATION = plan("foundation");
 const PRICE_ROWS = [
-  { label: "Local SEO & Google Profile", price: planPrice("Local SEO & Google Profile add-on") },
-  { label: "Content Crew (you shoot, we edit)", price: planPrice("Content Crew add-on") },
-  { label: "Ads Management", price: planPrice("Ads Management add-on") },
-  { label: "Full Service Social", price: planPrice("Full Service Social add-on") },
+  ...PLANS.map((p) => ({ label: p.name, price: `${usd(p.price)}/mo${PLANS_WITH_AD_SPEND.includes(p.id) ? " + ad spend" : ""}` })),
+  { label: WEBSITE_ONLY.name, price: `${usd(WEBSITE_ONLY.price)}/mo` },
 ];
-const BASE_PRICE = planPrice("Plant the Flag (website)");
 
 export function texasCityMetadata(c: TexasCity): Metadata {
   const url = canonical(c.path);
@@ -171,35 +169,35 @@ export default function TexasMedspaCityPage({ city: c }: { city: TexasCity }) {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }} className="why-grid-responsive">
               <div style={{ background: "var(--navy)", borderRadius: "var(--r-xl)", padding: 32 }}>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--cream)" }}>Website</h3>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--cream)" }}>{FOUNDATION.name}</h3>
                 <p className="rg-display" style={{ fontSize: 56, lineHeight: 1, color: "var(--cream)", margin: "12px 0" }}>
-                  {usd(BASE_PRICE)}<span style={{ fontSize: 22 }}>/mo</span>
+                  {usd(FOUNDATION.price)}<span style={{ fontSize: 22 }}>/mo</span>
                 </p>
                 <p style={{ fontSize: 15, color: "rgba(253,248,236,0.86)", lineHeight: 1.65 }}>
-                  Custom site built, hosted and maintained, with one lead inbox and automatic text and email follow-up.
+                  Your website, your Google page and local SEO, one inbox with texts and emails that follow up for you, and 1 reel a week from your videos.
                 </p>
                 <p style={{ fontSize: 14, color: "rgba(253,248,236,0.86)", lineHeight: 1.6, marginTop: 12 }}>
-                  Plus a one-time {usd(BUILD_FEE)} build fee, waived when you add any add-on.
+                  No setup fee. Month-to-month.
                 </p>
               </div>
               <div style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: "var(--r-xl)", padding: "20px 28px" }}>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--navy)", padding: "8px 0" }}>Add only what you need</h3>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--navy)", padding: "8px 0" }}>Every plan</h3>
                 <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                   {PRICE_ROWS.map((a) => (
                     <li key={a.label} style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "12px 0", borderTop: "1px solid var(--border)", fontSize: 15, color: "var(--navy)" }}>
                       <span>{a.label}</span>
-                      <strong style={{ whiteSpace: "nowrap" }}>+{usd(a.price)}/mo</strong>
+                      <strong style={{ whiteSpace: "nowrap" }}>{a.price}</strong>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
             <p style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.65, marginTop: 20, maxWidth: "70ch" }}>
-              Every plan is month-to-month. Google and Meta bill ad spend to you directly. EMR support is on our{" "}
+              Every plan is month-to-month. Google and Meta bill ad spend to you directly. {WEBSITE_ONLY.name} has a one-time {usd(BUILD_FEE)} build fee. EMR support is on our{" "}
               <Link href="/medspa-marketing#pricing" className="rg-text-link">medspa page</Link>.
             </p>
             <Link href="/pricing" style={{ display: "inline-block", marginTop: 12, fontSize: 15, fontWeight: 700, color: "var(--blue-ink)", textDecoration: "none" }}>
-              Build your plan <span aria-hidden="true">→</span>
+              Compare the plans <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
