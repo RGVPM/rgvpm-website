@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import JsonLd from "@/components/JsonLd";
 import MetaPixel from "@/components/offer/MetaPixel";
+import ChatWidget from "@/components/ChatWidget";
 import { businessSchema, websiteSchema, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -65,13 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `}
         </Script>
         <MetaPixel />
-        <Script
-          src="https://widgets.leadconnectorhq.com/loader.js"
-          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
-          data-widget-id="6a2d06d49cb8f1e129b49b63"
-          data-source="WEB_USER"
-          strategy="afterInteractive"
-        />
+        <ChatWidget />
         <Nav />
         <PageTransition>{children}</PageTransition>
         <Footer />
