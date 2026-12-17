@@ -8,15 +8,6 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.233"],
   async rewrites() {
     return [
-      // VBS Hair Show VIP offer (Oct 2026): a self-contained HTML page in
-      // public/, served at a clean URL. Built in rgv-marketing vip-landing-v3.
-      { source: "/vbs-offer", destination: "/vbs-offer.html" },
-      // "One team, one bill" page for practices (Nov 2026), sent to past
-      // medspa clients nationwide. Built in rgv-marketing practice-landing.
-      { source: "/practices", destination: "/practices.html" },
-      // VBS partner pricing (Nov 2026): plans only for Valley Beauty Supply
-      // customers. Built in rgv-marketing clients/rgvpm/vbs-landing.
-      { source: "/vbs", destination: "/vbs.html" },
       // Daily Vitals (Dec 2026): CEO Summary product page with on-page Stripe
       // checkout via /api/daily-vitals/checkout. Built in rgv-marketing
       // clients/rgvpm/ceo-summary-agent (build.py).
@@ -53,6 +44,15 @@ const nextConfig: NextConfig = {
       { source: "/ai-visibility-check/:path*", destination: "/scanrank/:path*", permanent: true },
       // Review request texts template removed Dec 2026. Send the old URL to the tools hub.
       { source: "/tools/review-request-texts", destination: "/tools", permanent: true },
+      // Old offer pages retired Dec 2026 when pricing moved to three plans
+      // (/pricing). /website-offer/thank-you stays up for old Stripe links.
+      { source: "/practices", destination: "/pricing", permanent: true },
+      { source: "/practices.html", destination: "/pricing", permanent: true },
+      { source: "/website-offer", destination: "/pricing", permanent: true },
+      { source: "/vbs", destination: "/pricing", permanent: true },
+      { source: "/vbs.html", destination: "/pricing", permanent: true },
+      { source: "/vbs-offer", destination: "/pricing", permanent: true },
+      { source: "/vbs-offer.html", destination: "/pricing", permanent: true },
     ];
   },
 };
