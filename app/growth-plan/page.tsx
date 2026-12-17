@@ -60,7 +60,7 @@ const FAQS = [
   },
   {
     q: "Am I locked into a contract?",
-    a: "No. Everything we do is month to month. You own your website, your domain and your accounts, so nothing is held hostage if you ever leave.",
+    a: "No. Everything we do is month to month. Your domain and ad accounts stay in your name.",
   },
   {
     q: "Who builds it?",
@@ -110,7 +110,7 @@ export default function GrowthPlanPage() {
               <p className="gp-sub">See a new homepage for your practice before you pay anything.</p>
               <ul className="gp-proof">
                 <li>Month to month. No long contract.</li>
-                <li>You own your site and accounts.</li>
+                <li>Your domain and ad accounts stay in your name.</li>
                 <li>Built by Derrick and Kelsey, who each spent 5 years in med spa software.</li>
               </ul>
             </div>
