@@ -1,11 +1,11 @@
 import type { IconName } from "@/components/Icon";
-import { PLANS, canonical } from "@/lib/site";
+import { BUILD_FEE, PLANS, PLANS_WITH_AD_SPEND, WEBSITE_ONLY, canonical, planPrice, type PlanId } from "@/lib/site";
 
 /**
  * Spanish pages (phase 1): the /es hub, /es/precios and /es/diseno-de-paginas-web.
  * Phase 2 (2026-12-07): /es/marketing-para-med-spas (copy in lib/bilingualMedspa.ts).
  * Each has an English twin; ES_ALTERNATES feeds hreflang on both sides.
- * Prices are never typed here: they come from PLANS in lib/site.ts by exact name.
+ * Prices are never typed here: they come from PLANS / WEBSITE_ONLY / BUILD_FEE in lib/site.ts.
  */
 
 export const ES_PATHS = {
@@ -34,71 +34,90 @@ export function esAlternates(path: string) {
   return { en, es: canonical(esPath), "x-default": en };
 }
 
-/** Plan price from lib/site.ts, so the Spanish pages can't drift from /pricing. */
-function price(name: (typeof PLANS)[number]["name"]) {
-  const plan = PLANS.find((p) => p.name === name);
-  if (!plan) throw new Error(`Plan not found: ${name}`);
-  return plan.price;
-}
-
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 /** Spanish form of ENTITY_LINE in lib/site.ts (med spa positioning, 2026-11-22). */
 export const ES_ENTITY =
   "RGV Performance Marketing es una agencia de IA y marketing para med spas y clínicas de estética, con sede en Harlingen, Texas, que atiende a clínicas en todo Estados Unidos.";
 
-/** Spanish plan cards, in the same order as /pricing. */
-export const ES_PLANS = [
-  {
-    tier: "Base",
-    name: "Plant the Flag (sitio web)",
-    price: price("Plant the Flag (website)"),
-    text: "Un sitio web a la medida que diseñamos, alojamos y mantenemos por usted. Incluye una bandeja para todos sus prospectos y seguimiento automático por mensaje de texto y correo electrónico.",
+/**
+ * Spanish plan cards, in the same order as /pricing (owner-approved 2026-12-17).
+ * Plan names stay in English: they are brand names. Price, id and Best value come
+ * from PLANS; only the words are translated here.
+ */
+const ES_PLAN_COPY: Record<PlanId, { job: string; tagline: string; bullets: string[]; youDo: string }> = {
+  foundation: {
+    job: "Construimos su base",
+    tagline: "El sistema de marketing que crece con usted.",
     bullets: [
-      "Sitio web a la medida, en inglés, español o ambos",
-      "Hosting y mantenimiento incluidos",
-      "Mensaje de texto automático cuando pierde una llamada",
-      "Recordatorios de citas y campañas por texto y correo",
+      "Un sitio web que convierte visitas en citas (lo hacemos, lo alojamos y lo mantenemos funcionando)",
+      "Su página de Google lista para que la gente cerca lo encuentre (Perfil de Negocio de Google + SEO local)",
+      "Soporte de CRM y EMR: configuramos y conectamos los sistemas que ya usa",
+      "Los videos de su celular convertidos en reels que la gente se detiene a ver (1 reel por semana; usted graba, nosotros editamos)",
     ],
+    youDo: "Atender su spa y grabar unos cuantos videos.",
   },
-  {
-    tier: "Complemento",
-    name: "Local SEO y Perfil de Google",
-    price: price("Local SEO & Google Profile add-on"),
-    text: "Su Perfil de Negocio de Google completo, páginas por ciudad y por servicio, mejoras en su sitio, contenido mensual y un reporte cada mes.",
-    bullets: [],
+  waitlist: {
+    job: "Le traemos pacientes nuevos",
+    tagline: "Todo lo de The Foundation, más anuncios que llenan su agenda.",
+    bullets: [
+      "Todo lo de The Foundation",
+      "Anuncios en Facebook e Instagram, o en Google: nosotros los hacemos y los manejamos",
+      "Anuncios nuevos cada mes para que nunca se vean viejos",
+      "Damos seguimiento a cada prospecto hasta que reserve su cita",
+      "Un reporte cada mes que muestra qué anuncios trajeron pacientes que pagaron",
+    ],
+    youDo: "Atender a los pacientes nuevos.",
   },
-  {
-    tier: "Complemento",
-    name: "Content Crew",
-    price: price("Content Crew add-on"),
-    text: "Usted graba, nosotros editamos: 1 reel y 1 diseño de marca por semana, más historias. Usted publica. También se vende por separado.",
-    bullets: [],
+  department: {
+    job: "Manejamos todo su marketing",
+    tagline: "Todo un equipo de marketing por menos de lo que cuesta contratar a una persona.",
+    bullets: [
+      "Todo lo de The Waitlist",
+      "Anuncios en Facebook, Instagram Y Google",
+      "Manejo de redes sociales: planeamos, publicamos y contestamos sus mensajes en horario de oficina",
+      "Una llamada de estrategia cada 2 semanas",
+    ],
+    youDo: "Nada. Nosotros nos encargamos de todo.",
   },
-  {
-    tier: "Complemento",
-    name: "Full Service Social",
-    price: price("Full Service Social add-on"),
-    text: "2 reels y 1 publicación por semana, historias ilimitadas y una sesión de fotos y video al mes. Nosotros publicamos y contestamos los mensajes. También se vende por separado.",
-    bullets: [],
-  },
-  {
-    tier: "Complemento",
-    name: "Manejo de Anuncios",
-    price: price("Ads Management add-on"),
-    text: "Anuncios en Google o Meta creados y manejados por nosotros. Google y Meta le cobran la inversión en anuncios directamente.",
-    bullets: [],
-  },
-];
+};
 
-export const ES_BASE_PRICE = ES_PLANS[0].price;
-export const ES_ADDON_FROM = Math.min(...ES_PLANS.slice(1).map((p) => p.price));
+export const ES_PLANS = PLANS.map((p) => ({
+  id: p.id,
+  name: p.name,
+  price: p.price,
+  adSpend: PLANS_WITH_AD_SPEND.includes(p.id),
+  bestValue: "bestValue" in p && p.bestValue,
+  ...ES_PLAN_COPY[p.id],
+}));
+
+/** Website only: a line under the plans, not a card. The only thing with a build fee. */
+export const ES_WEBSITE_ONLY = {
+  name: "Solo sitio web",
+  price: WEBSITE_ONLY.price,
+  buildFee: BUILD_FEE,
+  text: "Un sitio web a la medida que diseñamos, alojamos y mantenemos por usted, más una bandeja para todos sus prospectos.",
+};
+
+/** Lowest monthly price on the site (Website only), for "desde" lines. */
+export const ES_FROM_PRICE = WEBSITE_ONLY.price;
+
+/** "The Foundation ($899 al mes), The Waitlist ($2,297 al mes más inversión en anuncios) y ..." */
+const ES_PLAN_ITEMS = ES_PLANS.map((p) => `${p.name} (${money(p.price)} al mes${p.adSpend ? " más inversión en anuncios" : ""})`);
+const ES_PLAN_LIST = `${ES_PLAN_ITEMS.slice(0, -1).join(", ")} y ${ES_PLAN_ITEMS[ES_PLAN_ITEMS.length - 1]}`;
+
+/** Spanish form of PLAN_DIFFERENCE in lib/site.ts. */
+export const ES_PLAN_DIFFERENCE =
+  "The Foundation = construimos su base de marketing. The Waitlist = le traemos pacientes nuevos. The Marketing Department = manejamos todo su marketing.";
+
+/** Spanish form of UPGRADE_LINE, computed so it stays right if a price changes. */
+export const ES_UPGRADE_LINE = `Por ${money(planPrice("department") - planPrice("waitlist"))} más que The Waitlist, también tiene anuncios en Google y nosotros nos encargamos de sus redes sociales.`;
 
 /* --------------------------------- hub --------------------------------- */
 
 export const ES_HUB = {
   metaTitle: "Agencia de Marketing Digital en el Valle | RGV Performance Marketing",
-  metaDescription: `Agencia de marketing digital e IA en Harlingen, TX: sitios web, Google, SEO local, anuncios y seguimiento automático, en español e inglés. Desde ${money(ES_BASE_PRICE)} al mes.`,
+  metaDescription: `Agencia de marketing digital e IA en Harlingen, TX: sitios web, Google, SEO local, anuncios y seguimiento automático, en español e inglés. Desde ${money(ES_FROM_PRICE)} al mes.`,
   eyebrow: "En español · Harlingen, TX",
   h1: "Agencia de Marketing Digital en el Valle del Río Grande",
   heroSub:
@@ -138,11 +157,11 @@ export const ES_HUB_WHY = {
 export const ES_HUB_STEPS = [
   { title: "Llamada de estrategia gratis", text: "Revisamos su sitio, su Perfil de Google y lo que buscan sus clientes, y le decimos qué arreglaríamos primero." },
   { title: "Construimos la base", text: "Primero quedan listos su sitio web, su Perfil de Google, la medición y la bandeja de prospectos, para que cada cliente llegue a un solo lugar." },
-  { title: "Crecemos y reportamos", text: "Agregamos los complementos que usted elija, como SEO o anuncios, y le mandamos un reporte claro cada mes." },
+  { title: "Crecemos con usted", text: "Si su plan trae anuncios o redes sociales, los ponemos en marcha y le mostramos qué está funcionando." },
 ];
 
 export const ES_HUB_FAQS = [
-  { q: "¿Cuánto cuesta el marketing digital en el Valle?", a: `Todo plan empieza con un sitio web a la medida por ${money(ES_BASE_PRICE)} al mes. Los complementos empiezan en ${money(ES_ADDON_FROM)} al mes, así que solo paga por lo que quiere delegar. Todo es mes a mes y Google o Meta le cobran la inversión en anuncios directamente. Todos los precios están en nuestra página de precios.` },
+  { q: "¿Cuánto cuesta el marketing digital en el Valle?", a: `Tenemos tres planes: ${ES_PLAN_LIST}. Todos son mes a mes, sin contratos y sin cargos de instalación. Si solo necesita un sitio web, cuesta ${money(ES_WEBSITE_ONLY.price)} al mes más un cargo único de construcción de ${money(BUILD_FEE)}. Google y Meta le cobran la inversión en anuncios directamente. Todos los precios están en nuestra página de precios.` },
   { q: "¿Pueden hacer mi sitio web y mis anuncios en español?", a: "Sí. Hacemos su sitio web, su contenido de Google y sus anuncios en inglés y en español." },
   { q: "¿Están en el Valle de verdad?", a: "Sí. Nuestro equipo está en Harlingen, Texas. Podemos vernos en persona o hablar por teléfono o video, lo que le quede mejor." },
   { q: "¿Garantizan el primer lugar en Google?", a: "No. Nadie controla Google, y una agencia que garantiza un lugar o un número de clientes está adivinando. Nos comprometemos con el trabajo y cada mes le mostramos lo que trajo." },
@@ -154,32 +173,33 @@ export const ES_HUB_FAQS = [
 
 export const ES_PRECIOS = {
   metaTitle: "Precios de Marketing Digital | RGV Performance Marketing",
-  metaDescription: `Precios claros de marketing digital: sitio web a la medida desde ${money(ES_BASE_PRICE)} al mes y complementos desde ${money(ES_ADDON_FROM)}. Mes a mes, sin contratos largos ni cargos ocultos.`,
+  metaDescription: `Tres planes de marketing, mes a mes: ${ES_PLANS.map((p) => `${p.name} ${money(p.price)}`).join(", ")} al mes. Sin contratos ni cargos de instalación. La inversión en anuncios va aparte.`,
   eyebrow: "Precios y planes",
   h1: "Precios de Marketing Digital, Claros y Mes a Mes",
-  heroSub: "Empiece con un sitio web y agregue solo los trabajos que quiere delegar. Mes a mes, sin contratos largos y sin cargos ocultos.",
-  proof: [`Desde ${money(ES_BASE_PRICE)} al mes`, "Sin contratos", "Sin cargo de construcción con cualquier complemento", "Google y Meta cobran sus anuncios"],
+  heroSub: "Tres planes. Cada uno hace un solo trabajo. Mes a mes, sin contratos y sin cargos ocultos.",
+  proof: ["3 planes, mes a mes", "Sin contratos", "Sin cargos de instalación", "Google y Meta cobran sus anuncios"],
 };
 
 export const ES_PRECIOS_INTRO = {
   heading: "¿Cuánto cuesta una agencia de marketing digital?",
-  answer: `Con nosotros, todo empieza con un sitio web a la medida por ${money(ES_BASE_PRICE)} al mes, que ya incluye su bandeja de prospectos y seguimiento automático por texto y correo. Después agrega solo lo que necesita: SEO local, contenido, redes sociales o anuncios, desde ${money(ES_ADDON_FROM)} al mes cada uno.`,
+  answer: `Con nosotros hay tres planes y cada uno hace un solo trabajo: ${ES_PLAN_LIST}. ${ES_PLAN_DIFFERENCE} Si solo necesita un sitio web, cuesta ${money(ES_WEBSITE_ONLY.price)} al mes.`,
 };
 
 export const ES_PRECIOS_FAQS = [
-  { q: "¿Cómo funcionan sus precios?", a: `Todo plan empieza con un sitio web: Plant the Flag, ${money(ES_BASE_PRICE)} al mes, con su bandeja de prospectos y seguimiento automático por texto y correo. De ahí agrega solo los trabajos que quiere delegar: Local SEO y Perfil de Google (${money(price("Local SEO & Google Profile add-on"))} al mes), Content Crew (${money(price("Content Crew add-on"))} al mes) o Full Service Social (${money(price("Full Service Social add-on"))} al mes), y Manejo de Anuncios (${money(price("Ads Management add-on"))} al mes).` },
-  { q: "¿Hay un cargo de construcción?", a: "Solo si contrata el sitio web solo: un cargo único de $399 que cubre el diseño y la construcción de su sitio. Si agrega cualquier complemento, ese cargo no se cobra. No hay cargos de instalación ni de activación." },
-  { q: "¿Tengo que firmar un contrato largo?", a: "No. Todos los planes y complementos son mes a mes. Preferimos ganarnos su confianza cada mes en vez de amarrarlo con un contrato." },
-  { q: "¿La inversión en anuncios sale de la mensualidad?", a: "No. El complemento de Manejo de Anuncios cubre el manejo de sus campañas. La inversión en anuncios la paga usted: Google y Meta le cobran directamente, y nosotros la manejamos." },
-  { q: "¿El seguimiento por texto y correo está incluido?", a: "Sí, con cada sitio web. Las llamadas, formularios y mensajes llegan a una sola bandeja y el seguimiento corre solo: mensaje de texto cuando pierde una llamada, campañas por texto y correo, y recordatorios de citas." },
-  { q: "¿Puedo contratar redes sociales sin un sitio web de ustedes?", a: "Sí. Content Crew y Full Service Social también se venden por separado, así que puede quedarse con su sitio actual y solo delegarnos sus redes." },
+  { q: "¿Cómo funcionan sus precios?", a: `Tenemos tres planes: ${ES_PLAN_LIST}. Cada plan hace un solo trabajo. ${ES_PLAN_DIFFERENCE}` },
+  { q: "¿Cuál es la diferencia entre The Waitlist y The Marketing Department?", a: `${ES_UPGRADE_LINE} También tiene una llamada de estrategia cada 2 semanas.` },
+  { q: "¿Hay un cargo de construcción?", a: `Solo si contrata el sitio web solo: ${money(ES_WEBSITE_ONLY.price)} al mes más un cargo único de construcción de ${money(BUILD_FEE)}. Los tres planes no tienen cargos de instalación ni de construcción.` },
+  { q: "¿Tengo que firmar un contrato largo?", a: "No. Todos los planes son mes a mes. Puede subir o bajar de plan cualquier mes." },
+  { q: "¿La inversión en anuncios está incluida?", a: "No. The Waitlist y The Marketing Department incluyen hacer y manejar sus anuncios. La inversión en anuncios la paga usted: Google y Meta le cobran directamente." },
+  { q: "¿El seguimiento por texto y correo está incluido?", a: "Sí, en los tres planes. Todos sus prospectos llegan a una sola bandeja, y los textos y correos les dan seguimiento por usted." },
+  { q: "Ya soy cliente. ¿Cambia mi plan?", a: "No. Su plan y su precio se quedan igual." },
 ];
 
 /* ------------------------------- diseño -------------------------------- */
 
 export const ES_DISENO = {
   metaTitle: "Diseño de Páginas Web en el Valle | RGV Performance Marketing",
-  metaDescription: `Diseño de páginas web en el Valle: sitios rápidos para el celular, en español e inglés, con SEO y formularios. Listos en 8 a 10 días, desde ${money(ES_BASE_PRICE)} al mes.`,
+  metaDescription: `Diseño de páginas web en el Valle: sitios rápidos para el celular, en español e inglés, con SEO y formularios. Listos en 8 a 10 días, desde ${money(ES_FROM_PRICE)} al mes.`,
   eyebrow: "Diseño de páginas web",
   h1: "Diseño de Páginas Web en el Valle del Río Grande",
   heroSub: "Sitios web rápidos, hechos para el celular y en español o inglés, pensados para traerle clientes y no solo para verse bonitos.",
@@ -188,7 +208,7 @@ export const ES_DISENO = {
 
 export const ES_DISENO_INTRO = {
   heading: "¿Qué incluye un sitio web para un negocio local?",
-  answer: `Un buen sitio web para un negocio local carga rápido en el celular, explica en segundos qué hace usted y dónde, y facilita llamar, escribir o agendar. Nuestros sitios incluyen diseño a la medida, SEO básico, formularios conectados a su bandeja de prospectos y seguimiento automático, desde ${money(ES_BASE_PRICE)} al mes.`,
+  answer: `Un buen sitio web para un negocio local carga rápido en el celular, explica en segundos qué hace usted y dónde, y facilita llamar, escribir o agendar. Nuestros sitios incluyen diseño a la medida, SEO básico y formularios conectados a su bandeja de prospectos, desde ${money(ES_FROM_PRICE)} al mes.`,
 };
 
 export const ES_DISENO_INCLUDED: { icon: IconName; title: string; text: string }[] = [
@@ -197,7 +217,7 @@ export const ES_DISENO_INCLUDED: { icon: IconName; title: string; text: string }
   { icon: "search", title: "SEO desde el primer día", text: "Títulos, encabezados, estructura y datos estructurados correctos para que Google entienda su sitio." },
   { icon: "bolt", title: "Carga rápida", text: "Páginas ligeras que no hacen esperar a sus visitantes." },
   { icon: "mail", title: "Formularios que convierten", text: "Formularios bien ubicados para que la visita se convierta en prospecto." },
-  { icon: "settings", title: "Conectado a su bandeja de prospectos", text: "Cada formulario llega a su bandeja, con respuesta y seguimiento automático." },
+  { icon: "settings", title: "Conectado a su bandeja de prospectos", text: "Cada formulario llega a su bandeja. En los tres planes, los textos y correos también les dan seguimiento por usted." },
   { icon: "globe", title: "En español, inglés o ambos", text: "Llegue a todo el mercado del Valle con un sitio en el idioma de sus clientes." },
 ];
 
@@ -208,9 +228,9 @@ export const ES_DISENO_STEPS = [
 ];
 
 export const ES_DISENO_FAQS = [
-  { q: "¿Cuánto cuesta una página web para mi negocio?", a: `Nuestro plan de sitio web, Plant the Flag, cuesta ${money(ES_BASE_PRICE)} al mes e incluye diseño, hosting y mantenimiento, su bandeja de prospectos y seguimiento automático. Si contrata el sitio solo hay un cargo único de construcción de $399, que no se cobra si agrega cualquier complemento.` },
+  { q: "¿Cuánto cuesta una página web para mi negocio?", a: `Si solo necesita un sitio web, cuesta ${money(ES_WEBSITE_ONLY.price)} al mes e incluye diseño, hosting y mantenimiento, más su bandeja de prospectos. Hay un cargo único de construcción de ${money(BUILD_FEE)}. El sitio también viene en los tres planes, desde The Foundation por ${money(planPrice("foundation"))} al mes, sin cargo de construcción.` },
   { q: "¿Cuánto tarda en estar listo mi sitio?", a: "La mayoría de los sitios quedan listos en 8 a 10 días. Depende del número de páginas y de qué tan rápido juntamos su contenido y sus comentarios. Le damos un calendario claro antes de empezar." },
   { q: "¿Pueden hacer mi sitio en español y en inglés?", a: "Sí. Hacemos sitios en español, en inglés o en los dos idiomas. En el Valle eso le ayuda a llegar a clientes que su competencia está ignorando." },
-  { q: "¿El SEO está incluido?", a: "Sí, el SEO básico viene en cada sitio: títulos, encabezados, estructura, velocidad y datos estructurados. El SEO local continuo para subir en Google es el complemento de Local SEO y Perfil de Google." },
+  { q: "¿El SEO está incluido?", a: "Sí, el SEO básico viene en cada sitio: títulos, encabezados, estructura, velocidad y datos estructurados. El SEO local continuo y su Perfil de Google vienen en los tres planes, desde The Foundation." },
   { q: "¿Tengo que firmar un contrato?", a: "No. El plan es mes a mes, sin contratos largos." },
 ];

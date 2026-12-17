@@ -8,7 +8,7 @@ import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import { MEDSPA_SERVICE_PAGES, MEDSPA_SERVICE_LIST, type MedspaServiceSlug } from "@/lib/medspaServicePages";
 import { REPORT } from "@/lib/medspaWebsiteReport";
-import { canonical, breadcrumbSchema, faqSchema, SITE, ORGANIZATION_ID, socialMeta, PLANS } from "@/lib/site";
+import { canonical, breadcrumbSchema, faqSchema, SITE, ORGANIZATION_ID, socialMeta, PLANS, WEBSITE_ONLY } from "@/lib/site";
 
 /**
  * Shared layout for the med spa service pages (/med-spa-website-design, /med-spa-seo,
@@ -49,8 +49,8 @@ export default function MedspaServicePage({ slug }: { slug: MedspaServiceSlug })
     audience: { "@type": "BusinessAudience", audienceType: "Med spas and aesthetic practices" },
     areaServed: { "@type": "Country", name: "United States" },
     provider: { "@id": ORGANIZATION_ID },
-    offers: page.offers.map((name) => {
-      const plan = PLANS.find((p) => p.name === name)!;
+    offers: page.offers.map((id) => {
+      const plan = id === "websiteOnly" ? WEBSITE_ONLY : PLANS.find((p) => p.id === id)!;
       return {
         "@type": "Offer",
         name: plan.name,

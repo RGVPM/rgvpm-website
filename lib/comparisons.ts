@@ -1,4 +1,4 @@
-import { PLANS, BUILD_FEE, usd, planPrice } from "@/lib/site";
+import { PLANS, WEBSITE_ONLY, BUILD_FEE, usd } from "@/lib/site";
 
 /**
  * Med spa marketing provider comparison, used by /growth99-alternatives and
@@ -9,7 +9,7 @@ import { PLANS, BUILD_FEE, usd, planPrice } from "@/lib/site";
  *   on the date in CHECKED. Keep the source URL next to the fact.
  * - If a company doesn't publish a price or term, say "Not published".
  * - Fair and factual. Describe each model and who it fits. No put-downs.
- * - RGVPM prices come from PLANS / BUILD_FEE only.
+ * - RGVPM prices come from PLANS / WEBSITE_ONLY / BUILD_FEE only.
  */
 export const CHECKED = "Nov 2026";
 export const AS_LISTED = `as listed on their site, ${CHECKED}`;
@@ -31,8 +31,7 @@ export type Provider = {
   isUs?: boolean;
 };
 
-const base = PLANS[0];
-const adsMgmt = planPrice("Ads Management add-on");
+const planList = PLANS.map((p) => `${p.name} ${usd(p.price)}/mo`).join(", ");
 
 export const PROVIDERS: Provider[] = [
   {
@@ -94,10 +93,10 @@ export const PROVIDERS: Provider[] = [
   {
     name: "RGV Performance Marketing",
     model: "Small AI & marketing agency for med spas",
-    pricing: `Published. ${base.name} ${usd(base.price)}/mo, add-ons from ${usd(Math.min(...PLANS.slice(1).map((p) => p.price)))}/mo`,
-    contract: "Month-to-month on every plan and add-on",
-    adSpend: `Ads Management is a flat +${usd(adsMgmt)}/mo; Google and Meta bill ad spend to you directly`,
-    summary: `We build and run your website, Google profile and local SEO, social media, ads and lead follow-up. Every plan starts with the ${base.name} at ${usd(base.price)}/mo, which includes the website, hosting, one lead inbox and automatic text and email follow-up. The one-time ${usd(BUILD_FEE)} build fee is waived when you add anything.`,
+    pricing: `Published. Three plans: ${planList}. ${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo`,
+    contract: "Month-to-month on every plan. No contracts",
+    adSpend: "Not included. Ads come with The Waitlist and The Marketing Department at a flat monthly price; Google and Meta bill ad spend to you directly",
+    summary: `We build and run your website, Google profile and local SEO, social media, ads and lead follow-up. We have three plans: ${planList}. The Foundation builds your base: the website, your Google page, one inbox for every lead with texts and emails that follow up for you, and 1 reel a week. The other two add ads, and The Marketing Department adds social media too. No setup fees on the plans. Just need a website? ${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo plus a one-time ${usd(BUILD_FEE)} build fee.`,
     fits: "Med spas and aesthetic practices that want one small team to run their marketing, published prices and no long-term contract.",
     tradeoffs: "We are a small team based in Harlingen, Texas. We don't sell practice-management software, and we don't have a large in-house film crew.",
     sources: [{ label: "rgvperformancemarketing.com/pricing", url: "https://rgvperformancemarketing.com/pricing" }],

@@ -111,42 +111,119 @@ export const OPENING_HOURS = {
 } as const;
 
 export const STRIPE_LINKS = {
-  plantTheFlag: "https://buy.stripe.com/28E00jcv2gd03dw1cZ7Zu0h",
+  /** Website only ($397/mo). /api/checkout?plan=site uses its own payment link. */
+  websiteOnly: "https://buy.stripe.com/28E00jcv2gd03dw1cZ7Zu0h",
+  /** The Foundation ($899/mo). The old Build the Machine payment link, which charges $899 (Derrick, 2026-12-17). */
+  foundation: "https://api.rgvperformancemarketing.com/payment-link/6a25cba371a0aa761e46375b",
 } as const;
 
-/** One-time build fee on the Plant the Flag website alone; waived with any add-on. Matches PLANS[0].description. */
+/**
+ * The plans (owner-approved 2026-12-17) — single source of truth for prices on
+ * /pricing, pricing schema and llms.txt. Each plan has one job. All are
+ * month-to-month with no setup fee; ad spend is never included (Google and
+ * Meta bill the client directly).
+ */
+export const PLANS = [
+  {
+    id: "foundation",
+    name: "The Foundation",
+    price: 899,
+    job: "Build your base",
+    tagline: "The marketing system that grows with you.",
+    description:
+      "A website that turns visitors into bookings, your Google page and local SEO, CRM & EMR support, and 1 reel a week from your videos. Month-to-month, no setup fee.",
+    features: [
+      "A website that turns visitors into bookings (we build it, host it, keep it running)",
+      "Your Google page set up so people nearby find you (Google Business Profile + local SEO)",
+      "CRM & EMR support: we set up and connect the systems you already use",
+      "Your phone videos turned into reels people stop scrolling for (1 reel a week; you film, we edit)",
+    ],
+    youDo: "Run your spa and film a few videos.",
+  },
+  {
+    id: "waitlist",
+    name: "The Waitlist",
+    price: 2297,
+    job: "Bring you new patients",
+    tagline: "Everything in The Foundation, plus ads that fill your calendar.",
+    description:
+      "Everything in The Foundation, plus Facebook and Instagram or Google ads we make and run, new ads every month, follow-up with every lead until they book, and a monthly report on which ads brought in paying patients. Ad spend not included.",
+    features: [
+      "Everything in The Foundation",
+      "Ads on Facebook and Instagram, or Google: we make them and run them",
+      "New ads every month so they never go stale",
+      "We follow up with every lead until they book",
+      "A monthly report that shows which ads brought in paying patients",
+    ],
+    youDo: "See the new patients.",
+  },
+  {
+    id: "department",
+    name: "The Marketing Department",
+    price: 2997,
+    job: "Run all of your marketing",
+    tagline: "A whole marketing team for less than the cost of one hire.",
+    description:
+      "Everything in The Waitlist, plus ads on Facebook, Instagram and Google, social media we plan, post and answer messages for during business hours, and a strategy call every 2 weeks. Ad spend not included.",
+    features: [
+      "Everything in The Waitlist",
+      "Ads on Facebook, Instagram AND Google",
+      "Social media management: we plan, post and answer your messages during business hours",
+      "A strategy call every 2 weeks",
+    ],
+    youDo: "Nothing. We handle it all.",
+    bestValue: true,
+  },
+] as const;
+
+export type PlanId = (typeof PLANS)[number]["id"];
+
+/** Website only: not a plan card, just a line under the plans. The only thing with a build fee. */
+export const WEBSITE_ONLY = {
+  name: "Website only",
+  price: 397,
+  description:
+    "A custom website built, hosted and maintained for you, plus one inbox for every lead. One-time $399 build fee.",
+} as const;
+
+/** One-time build fee. Applies to Website only; the three plans have no setup or build fee. */
 export const BUILD_FEE = 399;
 
-/** The monthly plans and add-ons — single source of truth for pricing schema and llms.txt. */
-export const PLANS = [
-  { name: "Plant the Flag (website)", price: 397, description: "A custom website built, hosted, and maintained for you, plus one inbox for every lead and automatic text and email follow-up. One-time $399 build fee, waived with any add-on. Every add-on builds on this." },
-  { name: "Local SEO & Google Profile add-on", price: 297, description: "Google Business Profile built out, city and service pages, on-page cleanup, monthly content and a monthly report." },
-  { name: "Content Crew add-on", price: 297, description: "You shoot, we edit: 1 reel and 1 branded creative a week, plus stories. Also sold on its own." },
-  { name: "Full Service Social add-on", price: 1497, description: "2 reels and 1 post a week, unlimited stories, a monthly on-site shoot; we post and answer DMs. Also sold on its own." },
-  { name: "Ads Management add-on", price: 497, description: "Google or Meta ads built and managed for you. Ad spend is billed by Google and Meta directly." },
-] as const;
+/** Plans that add ad spend on top of the monthly price. */
+export const PLANS_WITH_AD_SPEND: readonly PlanId[] = ["waitlist", "department"];
+
+/** The one-line difference between the plans (owner's wording). Use wherever a comparison is needed. */
+export const PLAN_DIFFERENCE =
+  "The Foundation = we build your marketing base. The Waitlist = we bring you new patients. The Marketing Department = we run all of your marketing.";
 
 /** "$1,497" from 1497. */
 export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-/** A plan's price by its exact PLANS name. Throws at build time if the name drifts. */
-export function planPrice(name: (typeof PLANS)[number]["name"]): number {
-  const plan = PLANS.find((p) => p.name === name);
-  if (!plan) throw new Error(`Unknown plan: ${name}`);
-  return plan.price;
+/** A plan by id. */
+export function plan(id: PlanId) {
+  return PLANS.find((p) => p.id === id)!;
 }
 
+/** A plan's price by id. */
+export function planPrice(id: PlanId): number {
+  return plan(id).price;
+}
+
+/** The upgrade line, computed so it stays right if a price changes. */
+export const UPGRADE_LINE = `For ${usd(planPrice("department") - planPrice("waitlist"))} more than The Waitlist, you get Google ads too and we take social media off your plate.`;
+
 /**
- * Plain-language pricing terms. Every number comes from PLANS / BUILD_FEE.
- * Shared by /pricing, llms.txt and llms-full.txt so they can't disagree.
+ * Pricing terms in simple words. Every number comes from PLANS / WEBSITE_ONLY /
+ * BUILD_FEE. Shared by /pricing, llms.txt and llms-full.txt so they can't disagree.
  */
 export const PRICING_TERMS = [
-  `${PLANS[0].name} is the base: ${usd(PLANS[0].price)}/mo. On its own it has a one-time ${usd(BUILD_FEE)} build fee, waived when you add any add-on.`,
-  "No setup or activation fees on anything.",
-  "Every plan and add-on is month-to-month. No long-term contracts.",
-  "Ad spend is not included. Google and Meta bill it to you directly; the Ads Management add-on covers running the campaigns.",
-  "Content Crew and Full Service Social are also sold on their own, without the website.",
-  "We no longer sell bundles to new clients. Existing Build the Machine and Own the Market clients keep their plans and prices.",
+  `Three plans: ${PLANS.map((p) => `${p.name} ${usd(p.price)}/mo`).join(", ")}.`,
+  PLAN_DIFFERENCE,
+  "Every plan is month-to-month. No contracts. You can switch plans up or down any month.",
+  "No setup fees on any plan.",
+  "Ad spend is not included. Google and Meta bill it to you directly.",
+  `Just need a website? ${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo plus a one-time ${usd(BUILD_FEE)} build fee.`,
+  "Already a client? Nothing changes. Your plan and price stay the same.",
 ] as const;
 
 /** Absolute canonical URL for a given path ("/" or "/services/local-seo"). */
@@ -367,8 +444,8 @@ export function websiteSchema() {
 }
 
 /**
- * Offer catalog for /pricing, built only from PLANS (the single source of
- * truth for prices). Nothing here may introduce a price that PLANS lacks.
+ * Offer catalog for /pricing: the three plans plus Website only, built only
+ * from PLANS / WEBSITE_ONLY. Nothing here may introduce a price they lack.
  */
 export function pricingSchema() {
   const url = canonical("/pricing");
@@ -387,7 +464,7 @@ export function pricingSchema() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Monthly plans (month-to-month)",
-      itemListElement: PLANS.map((p) => ({
+      itemListElement: [...PLANS, WEBSITE_ONLY].map((p) => ({
         "@type": "Offer",
         name: p.name,
         description: p.description,

@@ -4,8 +4,19 @@ import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import SpanishCTA from "@/components/SpanishCTA";
-import { ES_PATHS, ES_PRECIOS, ES_PRECIOS_INTRO, ES_PRECIOS_FAQS, ES_PLANS, esAlternates, money } from "@/lib/es";
-import { canonical, breadcrumbSchema, faqSchema, socialMeta } from "@/lib/site";
+import {
+  ES_PATHS,
+  ES_PRECIOS,
+  ES_PRECIOS_INTRO,
+  ES_PRECIOS_FAQS,
+  ES_PLANS,
+  ES_WEBSITE_ONLY,
+  ES_PLAN_DIFFERENCE,
+  ES_UPGRADE_LINE,
+  esAlternates,
+  money,
+} from "@/lib/es";
+import { canonical, breadcrumbSchema, faqSchema, socialMeta, SITE } from "@/lib/site";
 
 const path = ES_PATHS.precios;
 const url = canonical(path);
@@ -24,7 +35,6 @@ const crumbs = [
 ];
 
 export default function SpanishPricingPage() {
-  const [base, ...addons] = ES_PLANS;
   return (
     <>
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(ES_PRECIOS_FAQS)]} />
@@ -46,42 +56,58 @@ export default function SpanishPricingPage() {
 
         <section className="rg-svc-band" style={{ background: "#fff" }}>
           <div className="rg-container">
-            <div style={{ background: "var(--navy)", color: "#fff", borderRadius: "var(--r-xl)", padding: "34px 32px", marginBottom: 24 }}>
-              <span className="rg-pill">{base.tier}</span>
-              <h2 className="rg-display" style={{ fontSize: "clamp(32px,4vw,48px)", color: "var(--cream)", margin: "14px 0 6px" }}>{base.name}</h2>
-              <p style={{ fontSize: 15, color: "rgba(255,255,255,0.85)", marginBottom: 12 }}>
-                <span className="rg-display" style={{ fontSize: 44, color: "var(--cream)" }}>{money(base.price)}</span> al mes
-              </p>
-              <p style={{ fontSize: 15.5, color: "rgba(255,255,255,0.88)", lineHeight: 1.7, maxWidth: "62ch" }}>{base.text}</p>
-              <ul style={{ marginTop: 14, paddingLeft: 20, color: "rgba(255,255,255,0.88)", lineHeight: 1.85, fontSize: 15 }}>
-                {base.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-              <p style={{ fontSize: 13.5, color: "rgba(255,255,255,0.75)", marginTop: 14 }}>
-                Cargo único de construcción de $399 si contrata el sitio solo. Con cualquier complemento, no se cobra.
-              </p>
-            </div>
-
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }} className="svc-grid-responsive">
-              {addons.map((p) => (
-                <div key={p.name} style={{ background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "var(--r-xl)", padding: "28px 26px" }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--blue-ink)" }}>{p.tier}</span>
-                  <h3 style={{ fontSize: 19, fontWeight: 700, color: "var(--navy)", margin: "8px 0 6px" }}>{p.name}</h3>
-                  <p style={{ fontSize: 15, color: "var(--navy)", marginBottom: 10 }}>
-                    <strong>+{money(p.price)}</strong> al mes
+            {/* Same .rg-plan* cards as /pricing (styles in globals.css). */}
+            <div className="rg-plan-grid rg-plan-grid--three">
+              {ES_PLANS.map((p, i) => (
+                <div key={p.id} className={`rg-plan${p.bestValue ? " rg-plan--hl rg-plan--best" : ""}`}>
+                  {p.bestValue && <span className="rg-plan-ribbon">Mejor valor</span>}
+                  <span className="rg-pill">{`Plan ${i + 1} · ${p.job}`}</span>
+                  <h3 className="rg-display rg-plan-name">{p.name}</h3>
+                  <p className="rg-plan-desc">{p.tagline}</p>
+                  <div className="rg-plan-price">
+                    <span className="rg-display rg-plan-num">{money(p.price)}</span>
+                    <span className="rg-plan-suffix"> al mes</span>
+                  </div>
+                  <p className="rg-plan-note">{`${p.adSpend ? "+ inversión en anuncios · " : ""}Sin cargo de instalación · mes a mes`}</p>
+                  <ul className="rg-plan-list">
+                    {p.bullets.map((b) => (
+                      <li key={b}>
+                        <span className="rg-plan-check" aria-hidden="true">✓</span>
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="rg-plan-youdo">
+                    <strong>Lo que usted hace:</strong> {p.youDo}
                   </p>
-                  <p style={{ fontSize: 14.5, color: "var(--muted)", lineHeight: 1.65 }}>{p.text}</p>
+                  {/* TODO(owner): The Foundation goes to STRIPE_LINKS.foundation once the $899 link exists. */}
+                  <a href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer" className="rg-btn rg-plan-cta">
+                    Agendar llamada gratis
+                  </a>
                 </div>
               ))}
             </div>
 
+            <p className="rg-plan-solo">
+              ¿Solo necesita un sitio web?{" "}
+              <a href="/api/checkout?plan=site" className="rg-text-link">
+                {ES_WEBSITE_ONLY.name}, {money(ES_WEBSITE_ONLY.price)} al mes
+              </a>
+              <small>+ cargo único de construcción de {money(ES_WEBSITE_ONLY.buildFee)} · mes a mes</small>
+            </p>
+
+            <p style={{ fontSize: 14.5, color: "var(--muted)", lineHeight: 1.7, marginTop: 20, maxWidth: "70ch" }}>
+              {ES_PLAN_DIFFERENCE} {ES_UPGRADE_LINE}
+            </p>
+
             <p style={{ fontSize: 14.5, color: "var(--muted)", lineHeight: 1.7, marginTop: 28, maxWidth: "70ch" }}>
-              Todos los planes son mes a mes. Para contratar en línea, use nuestra{" "}
+              Todos los planes son mes a mes. Google y Meta le cobran la inversión en anuncios directamente. ¿Ya es
+              cliente? No cambia nada: su plan y su precio se quedan igual. Para empezar, agende una llamada gratis y lo
+              hacemos juntos. También puede ver la{" "}
               <Link href="/pricing" hrefLang="en" style={{ fontWeight: 700, color: "var(--blue-ink)" }}>
                 página de precios en inglés
-              </Link>{" "}
-              o agende una llamada y lo hacemos juntos. Para ver qué incluye el sitio web, lea{" "}
+              </Link>
+              . Para ver qué incluye el sitio web, lea{" "}
               <Link href={ES_PATHS.diseno} style={{ fontWeight: 700, color: "var(--blue-ink)" }}>
                 diseño de páginas web
               </Link>

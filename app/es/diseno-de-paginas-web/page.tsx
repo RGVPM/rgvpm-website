@@ -12,11 +12,11 @@ import {
   ES_DISENO_INCLUDED,
   ES_DISENO_STEPS,
   ES_DISENO_FAQS,
-  ES_PLANS,
+  ES_WEBSITE_ONLY,
   esAlternates,
   money,
 } from "@/lib/es";
-import { canonical, breadcrumbSchema, faqSchema, SITE, LOCAL_BUSINESS_ID, socialMeta } from "@/lib/site";
+import { canonical, breadcrumbSchema, faqSchema, SITE, LOCAL_BUSINESS_ID, socialMeta, plan } from "@/lib/site";
 import { cities, webDesignCityPath } from "@/lib/cities";
 
 const path = ES_PATHS.diseno;
@@ -48,7 +48,8 @@ const serviceSchema = {
 };
 
 export default function SpanishWebDesignPage() {
-  const base = ES_PLANS[0];
+  const site = ES_WEBSITE_ONLY;
+  const foundation = plan("foundation");
   return (
     <>
       <JsonLd data={[serviceSchema, breadcrumbSchema(crumbs), faqSchema(ES_DISENO_FAQS)]} />
@@ -114,12 +115,13 @@ export default function SpanishWebDesignPage() {
             <span className="rg-pill">Precio</span>
             <h2 className="rg-display rg-svc-h2">¿Cuánto Cuesta?</h2>
             <p style={{ fontSize: 16.5, color: "var(--muted)", lineHeight: 1.75, marginTop: 16 }}>
-              Su sitio web es el plan {base.name}: <strong style={{ color: "var(--navy)" }}>{money(base.price)} al mes</strong>, mes a mes. {base.text} Si
-              contrata el sitio solo hay un cargo único de construcción de $399, que no se cobra si agrega SEO, contenido, redes o anuncios.
+              Si solo necesita un sitio web: <strong style={{ color: "var(--navy)" }}>{money(site.price)} al mes</strong>, mes a mes. {site.text} Hay
+              un cargo único de construcción de {money(site.buildFee)}. Su sitio también viene en los tres planes, desde {foundation.name} por{" "}
+              {money(foundation.price)} al mes, sin cargo de construcción.
             </p>
             <p style={{ marginTop: 18 }}>
               <Link href={ES_PATHS.precios} style={{ fontWeight: 700, color: "var(--blue-ink)" }}>
-                Ver todos los planes y complementos <span aria-hidden="true">→</span>
+                Ver todos los planes <span aria-hidden="true">→</span>
               </Link>
             </p>
           </div>

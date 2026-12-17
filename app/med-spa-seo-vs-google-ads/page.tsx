@@ -5,11 +5,11 @@ import FaqAccordion from "@/components/FaqAccordion";
 import InnerCTA from "@/components/InnerCTA";
 import JsonLd from "@/components/JsonLd";
 import { SEO_VS_ADS_PATH } from "@/lib/costGuides";
-import { canonical, breadcrumbSchema, faqSchema, SITE, socialMeta, founderRef, ORGANIZATION_ID, WEBSITE_ID, PLANS, planPrice, usd } from "@/lib/site";
+import { canonical, breadcrumbSchema, faqSchema, SITE, socialMeta, founderRef, ORGANIZATION_ID, WEBSITE_ID, WEBSITE_ONLY, BUILD_FEE, plan, usd } from "@/lib/site";
 
 /**
  * Answer page: should a med spa start with SEO or Google Ads? (90-day plan, W11.)
- * Every price comes from PLANS. Google facts come from the pages in SOURCES,
+ * Every price comes from PLANS (via plan) and WEBSITE_ONLY. Google facts come from the pages in SOURCES,
  * read on CHECKED. Re-read them before changing any rule on this page.
  */
 
@@ -34,9 +34,9 @@ const crumbs = [
   { name: "SEO or Google Ads First?", path },
 ];
 
-const base = PLANS[0];
-const seo = planPrice("Local SEO & Google Profile add-on");
-const ads = planPrice("Ads Management add-on");
+const foundation = plan("foundation");
+const waitlist = plan("waitlist");
+const department = plan("department");
 
 const ROWS = [
   {
@@ -71,8 +71,8 @@ const ROWS = [
   },
   {
     q: "With RGV Performance Marketing",
-    seo: `Local SEO & Google Profile add-on: +${usd(seo)}/mo`,
-    ads: `Ads Management add-on: +${usd(ads)}/mo. Google bills your ad spend to you directly.`,
+    seo: `In every plan, starting with ${foundation.name} at ${usd(foundation.price)}/mo.`,
+    ads: `Starts with ${waitlist.name} at ${usd(waitlist.price)}/mo, which has SEO too. Google bills your ad spend to you directly.`,
   },
 ];
 
@@ -114,9 +114,9 @@ const ORDER = [
 ];
 
 const PATHS = [
-  { name: "SEO first", math: `${usd(base.price)} + ${usd(seo)}`, total: `${usd(base.price + seo)}/mo`, note: "Website plus Local SEO & Google Profile. No ad spend." },
-  { name: "Ads first", math: `${usd(base.price)} + ${usd(ads)}`, total: `${usd(base.price + ads)}/mo`, note: "Website plus Ads Management, plus the ad spend Google bills you." },
-  { name: "Both", math: `${usd(base.price)} + ${usd(seo)} + ${usd(ads)}`, total: `${usd(base.price + seo + ads)}/mo`, note: "Website, SEO and ads, plus the ad spend Google bills you." },
+  { name: "SEO first", plan: foundation.name, total: `${usd(foundation.price)}/mo`, note: "Website, Google page and local SEO, one inbox, and 1 reel a week. No ad spend." },
+  { name: "SEO and Google Ads", plan: waitlist.name, total: `${usd(waitlist.price)}/mo`, note: "Everything in The Foundation, plus Google ads we make and run. Plus the ad spend Google bills you." },
+  { name: "SEO, Google and Meta ads", plan: department.name, total: `${usd(department.price)}/mo`, note: "Everything in The Waitlist, plus ads on Google, Facebook and Instagram and your social media. Plus ad spend." },
 ];
 
 const SOURCES = [
@@ -133,7 +133,7 @@ const faqs = [
   },
   {
     q: "How much should a med spa spend on Google Ads?",
-    a: `There's no set number. Google Ads is an auction, and you choose an average daily budget. Google's help pages say a campaign can spend up to twice that amount on a given day, but no more than 30.4 times it in a month for most campaigns. So a $10 average daily budget tops out around $304 a month. Management is a separate fee. With us, Ads Management is ${usd(ads)}/mo, and Google bills your ad spend to you directly.`,
+    a: `There's no set number. Google Ads is an auction, and you choose an average daily budget. Google's help pages say a campaign can spend up to twice that amount on a given day, but no more than 30.4 times it in a month for most campaigns. So a $10 average daily budget tops out around $304 a month. Management is a separate fee. With us, ads start with ${waitlist.name} at ${usd(waitlist.price)}/mo, and Google bills your ad spend to you directly.`,
   },
   {
     q: "How long does med spa SEO take to work?",
@@ -145,11 +145,11 @@ const faqs = [
   },
   {
     q: "Do I need a new website before SEO or ads?",
-    a: `Not always a new one, but it has to work on a phone, explain each treatment and make booking a consult easy. Both SEO and ads send people there. Every plan with us starts with the ${base.name}, ${usd(base.price)}/mo, which includes the site, one lead inbox and automatic text and email follow-up.`,
+    a: `Not always a new one, but it has to work on a phone, explain each treatment and make booking a consult easy. Both SEO and ads send people there. Every plan with us includes the site. ${foundation.name} is ${usd(foundation.price)}/mo and comes with the site, your Google page, one inbox for every lead, and texts and emails that follow up for you. Just need the site? ${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo plus a one-time ${usd(BUILD_FEE)} build fee.`,
   },
   {
     q: "Can I do SEO and Google Ads at the same time?",
-    a: `Yes, if the budget allows. Ads bring consults while SEO builds, and the searches that book from your ads show which treatment pages to write next. With us that's ${usd(base.price)} + ${usd(seo)} + ${usd(ads)} = ${usd(base.price + seo + ads)}/mo, plus the ad spend Google bills you, month-to-month.`,
+    a: `Yes, if the budget allows. Ads bring consults while SEO builds, and the searches that book from your ads show which treatment pages to write next. With us that's ${waitlist.name}, ${usd(waitlist.price)}/mo plus the ad spend Google bills you, month-to-month. It has everything in ${foundation.name}, SEO included.`,
   },
 ];
 
@@ -310,7 +310,7 @@ export default function SeoVsAdsPage() {
               <p className="rg-svc-body">
                 Google Ads has two costs: the ad spend you pay Google, and the fee to run it. You choose an average daily budget.
                 Google&apos;s help pages say a campaign can spend up to twice that on a given day, and no more than 30.4 times it in a
-                month for most campaigns. With us, every plan starts with the {base.name}, and everything is month-to-month.
+                month for most campaigns. With us, SEO is in every plan, and everything is month-to-month.
               </p>
             </div>
             <div className="rg-compare">
@@ -319,7 +319,7 @@ export default function SeoVsAdsPage() {
                 <thead>
                   <tr>
                     <th scope="col">Path</th>
-                    <th scope="col">Math</th>
+                    <th scope="col">Plan</th>
                     <th scope="col">Per month</th>
                     <th scope="col">What it covers</th>
                   </tr>
@@ -328,7 +328,7 @@ export default function SeoVsAdsPage() {
                   {PATHS.map((p) => (
                     <tr key={p.name}>
                       <th scope="row">{p.name}</th>
-                      <td>{p.math}</td>
+                      <td>{p.plan}</td>
                       <td>{p.total}</td>
                       <td style={{ textAlign: "left" }}>{p.note}</td>
                     </tr>

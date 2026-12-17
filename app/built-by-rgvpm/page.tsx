@@ -24,12 +24,12 @@ export const metadata: Metadata = {
   ...socialMeta({ url, title: `Built by ${SITE.name}`, description }),
 };
 
-/** Plain summaries of PLANS in lib/site.ts. Prices live on /pricing only. */
+/** Simple summaries of what the PLANS in lib/site.ts include. Prices live on /pricing only. */
 const SERVICES = [
   { name: "Websites", text: "We build your site, host it and keep it updated. Every lead lands in one inbox." },
   { name: "Local SEO & Google profile", text: "We build out your Google Business Profile and add city and service pages." },
-  { name: "Content & social", text: "You shoot and we edit. Or we shoot, post and answer your DMs." },
-  { name: "Ads", text: "We build and manage your Google or Meta ads. Google and Meta bill the ad spend to you." },
+  { name: "Content & social", text: "You film and we edit your reels. Or we plan, post and answer your messages." },
+  { name: "Ads", text: "We make and run your Facebook, Instagram and Google ads. Google and Meta bill the ad spend to you." },
   { name: "AI follow-up", text: "We text back missed calls and follow up with new leads by text and email." },
 ];
 

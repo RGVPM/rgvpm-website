@@ -1,32 +1,29 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SITE } from "@/lib/site";
+import { SITE, STRIPE_LINKS } from "@/lib/site";
 
 /**
- * GET /api/checkout?plan=site&add=seo,ads
+ * GET /api/checkout?plan=site
  *
- * Self-serve signup: turns the pricing page's picks into a Stripe Checkout
- * session (a monthly subscription, plus the one-time build fee when the
- * website is bought on its own) and redirects there. Price IDs come from env vars,
- * one per product, so prices are changed in Stripe, not here. Links to the retired
- * bundle plans go to /pricing.
+ * Self-serve signup for Website only: a Stripe Checkout session (the monthly
+ * subscription plus the one-time build fee) and a redirect there. Price IDs come
+ * from env vars, so prices are changed in Stripe, not here.
  *
- * Until those env vars are set, it falls back to the website payment link,
- * then to the booking page, so the button never dead-ends.
+ * The three plans (plan=foundation|waitlist|department) have no checkout yet, so
+ * they, and links from the retired add-on menu (any `add=`), go to the booking
+ * page. Links to the retired bundle plans (machine|market) go to /pricing.
+ *
+ * Until the env vars are set, Website only falls back to its payment link, so
+ * the button never dead-ends.
  */
-type Addon = "seo" | "content" | "social" | "ads";
-
-const ADDONS: Addon[] = ["seo", "content", "social", "ads"];
-
-const PRICE_ENV: Record<"site" | Addon | "buildFee", string> = {
+const PRICE_ENV = {
   site: "STRIPE_PRICE_SITE",
   buildFee: "STRIPE_PRICE_BUILD_FEE",
-  seo: "STRIPE_PRICE_SEO",
-  content: "STRIPE_PRICE_CONTENT",
-  social: "STRIPE_PRICE_SOCIAL",
-  ads: "STRIPE_PRICE_ADS",
-};
+} as const;
 
-/** Payment link that works today, for the website on its own. */
+/** Plans sold on a free call. The Foundation has its own payment link. */
+const BOOK_A_CALL = ["waitlist", "department"];
+
+/** Payment link that works today, for Website only. */
 const FALLBACK_LINK = "https://buy.stripe.com/7sY9ATeDa4ui3dwg7T7Zu0F";
 
 export async function GET(req: NextRequest) {
@@ -35,18 +32,20 @@ export async function GET(req: NextRequest) {
   if (planParam === "machine" || planParam === "market") {
     return NextResponse.redirect(`${SITE.url}/pricing`, 303);
   }
-  const picked = Array.from(new Set((params.get("add") ?? "").split(",")))
-    .filter((a): a is Addon => (ADDONS as string[]).includes(a));
-  // Content Crew and Full Service Social are either/or; keep the bigger one.
-  const addons = picked.includes("social") ? picked.filter((a) => a !== "content") : picked;
+  if (planParam === "foundation") {
+    return NextResponse.redirect(STRIPE_LINKS.foundation, 303);
+  }
+  // The add-on menu is retired; old add-on links become a free call.
+  if ((planParam && BOOK_A_CALL.includes(planParam)) || params.get("add")) {
+    return NextResponse.redirect(SITE.bookingUrl, 303);
+  }
 
   const key = process.env.STRIPE_SECRET_KEY;
-  // The build fee is only for the website on its own; any add-on waives it.
-  const fee = addons.length === 0 ? (["buildFee"] as const) : [];
-  const items = (["site", ...addons, ...fee] as const).map((k) => process.env[PRICE_ENV[k]]);
+  // Website only: the monthly site plus the one-time build fee.
+  const items = (["site", "buildFee"] as const).map((k) => process.env[PRICE_ENV[k]]);
 
   if (!key || items.some((id) => !id)) {
-    return NextResponse.redirect(addons.length === 0 ? FALLBACK_LINK : SITE.bookingUrl, 303);
+    return NextResponse.redirect(FALLBACK_LINK, 303);
   }
 
   const body = new URLSearchParams({
@@ -57,7 +56,6 @@ export async function GET(req: NextRequest) {
     billing_address_collection: "auto",
     "phone_number_collection[enabled]": "true",
     "subscription_data[metadata][plan]": "site",
-    "subscription_data[metadata][addons]": addons.join(","),
   });
   items.forEach((price, i) => {
     body.set(`line_items[${i}][price]`, price!);

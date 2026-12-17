@@ -1,4 +1,4 @@
-import { SITE, PLANS, SERVICE_AREA_CITIES, SOCIAL_PROFILES, OPENING_HOURS, ENTITY_LINE, DISAMBIGUATING_DESCRIPTION, PRICING_TERMS, FOUNDER_BACKGROUND, AR_INDEPENDENCE_LINE, AR_TRADEMARKS, usd } from "@/lib/site";
+import { SITE, PLANS, WEBSITE_ONLY, SERVICE_AREA_CITIES, SOCIAL_PROFILES, OPENING_HOURS, ENTITY_LINE, DISAMBIGUATING_DESCRIPTION, PRICING_TERMS, FOUNDER_BACKGROUND, AR_INDEPENDENCE_LINE, AR_TRADEMARKS, usd } from "@/lib/site";
 import { citySlugs, webDesignCityPath, aiCityPath } from "@/lib/cities";
 import { localSeoCityPath } from "@/lib/localSeo";
 import { googleAdsCityPath } from "@/lib/googleAds";
@@ -87,8 +87,9 @@ export function GET() {
   lines.push("");
 
   lines.push("## Pricing");
-  lines.push("Published, month-to-month pricing (USD): a website base with add-ons on top.");
+  lines.push("Published, month-to-month pricing (USD): three plans, plus a website-only option.");
   for (const p of PLANS) lines.push(`- **${p.name} — ${usd(p.price)}/mo:** ${p.description}`);
+  lines.push(`- **${WEBSITE_ONLY.name} — ${usd(WEBSITE_ONLY.price)}/mo:** ${WEBSITE_ONLY.description}`);
   for (const t of PRICING_TERMS) lines.push(`- ${t}`);
   lines.push(`- Details: [Pricing & Plans](${u("/pricing")})`);
   lines.push("");

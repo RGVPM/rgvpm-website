@@ -81,7 +81,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Paid-traffic offer page. Indexable and canonical to itself — it targets
     // "$0 upfront website" intent that /pricing doesn't. Its thank-you page is
     // noindex and deliberately absent here.
-    "/website-offer",
     "/learn-claude-code",
     "/claude-code-templates",
     "/about",

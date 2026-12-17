@@ -6,7 +6,7 @@ import InnerCTA from "@/components/InnerCTA";
 import JsonLd from "@/components/JsonLd";
 import { ProviderTable, ProviderProfiles, NotAFit, QuestionsToAsk, TrademarkNote } from "@/components/ProviderComparison";
 import { AS_LISTED } from "@/lib/comparisons";
-import { canonical, breadcrumbSchema, faqSchema, SITE, socialMeta, PLANS, BUILD_FEE, usd, ORGANIZATION_ID } from "@/lib/site";
+import { canonical, breadcrumbSchema, faqSchema, SITE, socialMeta, PLANS, WEBSITE_ONLY, BUILD_FEE, PLAN_DIFFERENCE, usd, ORGANIZATION_ID } from "@/lib/site";
 
 const path = "/growth99-alternatives";
 const url = canonical(path);
@@ -27,8 +27,6 @@ const crumbs = [
   { name: "Growth99 Alternatives", path },
 ];
 
-const base = PLANS[0];
-
 const faqs = [
   {
     q: "What is Growth99?",
@@ -44,11 +42,11 @@ const faqs = [
   },
   {
     q: "Is RGV Performance Marketing a software platform like Growth99?",
-    a: "No. We are an AI & marketing agency. We build and run your website, Google profile, social, ads and lead follow-up, and every website comes with one lead inbox and automatic text and email follow-up. We don't sell practice-management software.",
+    a: "No. We are an AI & marketing agency. We build and run your website, Google profile, social, ads and lead follow-up, and every plan puts each lead in one inbox, with texts and emails that follow up for you. We don't sell practice-management software.",
   },
   {
     q: "How much does RGV Performance Marketing cost?",
-    a: `Every plan starts with the ${base.name} at ${usd(base.price)}/mo. Add-ons go on top: ${PLANS.slice(1).map((p) => `${p.name.replace(" add-on", "")} +${usd(p.price)}/mo`).join(", ")}. The one-time ${usd(BUILD_FEE)} build fee is waived with any add-on. Everything is month-to-month.`,
+    a: `We have three plans: ${PLANS.map((p) => `${p.name} ${usd(p.price)}/mo`).join(", ")}. ${PLAN_DIFFERENCE} Every plan is month-to-month, with no setup fees. Ad spend is not included; Google and Meta bill it to you directly. Just need a website? ${WEBSITE_ONLY.name} is ${usd(WEBSITE_ONLY.price)}/mo plus a one-time ${usd(BUILD_FEE)} build fee.`,
   },
 ];
 

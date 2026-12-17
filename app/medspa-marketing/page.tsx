@@ -168,7 +168,7 @@ export default function MedspaMarketingPage() {
                 <p style={{ fontSize: 14, color: "rgba(253,248,236,0.86)", lineHeight: 1.6, marginTop: 12 }}>{MEDSPA_PRICING.baseNote}</p>
               </div>
               <div style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: "var(--r-xl)", padding: "20px 28px" }}>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--navy)", padding: "8px 0" }}>Add only what you need</h3>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--navy)", padding: "8px 0" }}>More options</h3>
                 <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                   {MEDSPA_PRICING.addons.map((a) => (
                     <li key={a.name} style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "12px 0", borderTop: "1px solid var(--border)", fontSize: 15, color: "var(--navy)" }}>
@@ -181,7 +181,7 @@ export default function MedspaMarketingPage() {
             </div>
             <p style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.65, marginTop: 20, maxWidth: "70ch" }}>{MEDSPA_PRICING.note}</p>
             <Link href="/pricing" style={{ display: "inline-block", marginTop: 12, fontSize: 15, fontWeight: 700, color: "var(--blue-ink)", textDecoration: "none" }}>
-              Build your plan <span aria-hidden="true">→</span>
+              Compare the plans <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>

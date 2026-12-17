@@ -5,7 +5,7 @@ import type { CityLink } from "@/components/CityLinks";
 export const HARLINGEN = {
   metaTitle: "Digital Marketing Harlingen TX | RGV Performance Marketing",
   metaDescription:
-    "Digital marketing in Harlingen, TX: website, Google, local SEO, ads and AI follow-up from one local team. Month-to-month plans from $397/mo.",
+    "Digital marketing in Harlingen, TX: website, Google, local SEO, ads and AI follow-up from one local team. Month-to-month plans from $899/mo, or a website alone from $397/mo.",
   primaryKeyword: "digital marketing Harlingen TX",
   keywordCluster: [
     "digital marketing Harlingen",
@@ -65,11 +65,11 @@ export const HARLINGEN_SERVICES: { icon: IconName; title: string; text: string; 
 export const HARLINGEN_STEPS = [
   { title: "Free strategy call", text: "We look at your website, your Google listing and what your customers search, then tell you what we'd fix first." },
   { title: "Build the foundation", text: "Your website, Google profile, tracking and lead inbox get set up first, so every lead lands in one place." },
-  { title: "Grow and report", text: "We add the add-ons you choose, like SEO or ads, and send a clear report each month." },
+  { title: "Grow and report", text: "We turn on the reels, ads or social media in your plan, and keep you posted on what they bring in." },
 ];
 
 export const HARLINGEN_FAQS = [
-  { q: "How much does digital marketing cost in Harlingen?", a: "Every plan starts with a custom website at $397 a month. Add-ons start at $297 a month, so you only pay for what you want handed off. Plans are month-to-month, and ad spend is billed directly by Google or Meta. Every price is on our pricing page." },
+  { q: "How much does digital marketing cost in Harlingen?", a: "We have three plans, from $899 to $2,997 a month. The Foundation ($899) covers your website, your Google profile and local SEO, one inbox for every lead, and a reel a week. Just need a website? It is $397 a month plus a one-time $399 build fee. Plans are month-to-month, and ad spend is billed directly by Google or Meta. Every price is on our pricing page." },
   { q: "Are you actually based in Harlingen?", a: "Yes. We're a Harlingen team, so we can meet in person or talk by phone or video, whichever is easier for you." },
   { q: "Do you guarantee rankings or a number of leads?", a: "No. Nobody controls Google, and an agency that guarantees a ranking or lead count is guessing. We commit to the work, and a monthly report shows what it brought in." },
   { q: "Can you market my business in Spanish?", a: "Yes. We can build your website, Google content and ads in English and Spanish." },
