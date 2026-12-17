@@ -43,7 +43,7 @@ const FIELDS = [
   "utm_campaign",
   "utm_term",
   "utm_content",
-  "company",
+  "hp_gp",
 ] as const;
 type Body = Partial<Record<(typeof FIELDS)[number], string>>;
 
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
   const b = clean(await req.json().catch(() => ({})));
 
   // Honeypot: pretend success so bots learn nothing.
-  if (b.company) return NextResponse.json({ ok: true });
+  if (b.hp_gp) return NextResponse.json({ ok: true });
 
   const email = (b.email ?? "").toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -94,10 +94,10 @@ export async function POST(req: NextRequest) {
   const origin = ref
     ? `ref ${ref}`
     : [b.utm_source, b.utm_campaign].filter(Boolean).join(" / ") || "direct";
-  // US numbers to E.164 (+1XXXXXXXXXX); anything else passes through as digits.
+  // US numbers to E.164 (+1XXXXXXXXXX); anything else is left off the upsert so GHL never rejects it.
   const digits = (b.phone ?? "").replace(/\D/g, "");
   const phone =
-    digits.length === 10 ? `+1${digits}` : digits.length === 11 && digits.startsWith("1") ? `+${digits}` : digits;
+    digits.length === 10 ? `+1${digits}` : digits.length === 11 && digits.startsWith("1") ? `+${digits}` : "";
 
   const up = await fetch(`${GHL_BASE}/contacts/upsert`, {
     method: "POST",

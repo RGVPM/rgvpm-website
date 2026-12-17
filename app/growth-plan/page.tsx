@@ -103,9 +103,9 @@ export default function GrowthPlanPage() {
         <section className="gp-hero">
           <div className="rg-container gp-hero-grid">
             <div className="gp-hero-copy">
-              <p className="gp-eyebrow gp-mono">For med spa owners</p>
+              <p className="gp-eyebrow gp-mono">For practice owners</p>
               <h1 className="rg-display gp-h1">
-                More booked consults. <span>A fuller book.</span>
+                Be the easy one <span>to book.</span>
               </h1>
               <p className="gp-sub">See a new homepage for your practice before you pay anything.</p>
               <ul className="gp-proof">

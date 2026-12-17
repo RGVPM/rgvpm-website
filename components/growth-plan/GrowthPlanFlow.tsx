@@ -146,11 +146,11 @@ export default function GrowthPlanFlow() {
       sms_consent: fd.get("sms_consent") === "yes" ? "yes" : "no",
       qualified: qualified ? "yes" : "no",
       event_id: qualified ? eventId : "",
-      company: String(fd.get("company") ?? ""),
+      hp_gp: String(fd.get("hp_gp") ?? ""),
       ...attribution(),
     };
 
-    if (qualified) track("Lead", { content_name: "Growth Plan" }, { eventID: eventId });
+    if (qualified && !fields.hp_gp) track("Lead", { content_name: "Growth Plan" }, { eventID: eventId });
 
     const body = new URLSearchParams({ "form-name": FORM_NAME, ...fields });
     // Neither request may block the visitor: wait at most a few seconds, then move on.
@@ -311,7 +311,7 @@ export default function GrowthPlanFlow() {
             {/* Honeypot: off-screen, not display:none, so bots still fill it. */}
             <p className="gp-hp" aria-hidden="true">
               <label>
-                Leave this empty <input name="company" tabIndex={-1} autoComplete="off" />
+                Leave this empty <input name="hp_gp" tabIndex={-1} autoComplete="off" />
               </label>
             </p>
             <div className="gp-row">
@@ -470,8 +470,9 @@ function TextStep({
   );
 }
 
-function BookStep({ first, last, email, phone }: { first: string; last: string; email: string; phone: string }) {
-  const qs = new URLSearchParams({ first_name: first.trim(), last_name: last.trim(), email: email.trim(), phone: phone.trim() });
+function BookStep({ first, last }: { first: string; last: string; email?: string; phone?: string }) {
+  // Names only: email/phone in the calendar URL would leak into the pixel page URL.
+  const qs = new URLSearchParams({ first_name: first.trim(), last_name: last.trim() });
   const src = `${SITE.bookingUrl}?${qs.toString()}`;
   return (
     <div className="gp-q gp-book">
