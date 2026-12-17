@@ -83,8 +83,8 @@ export default function HomeHero() {
                 animationDelay: "0.27s",
               }}
             >
-              Your website, Google, ads and follow-up, run by one team that knows med spas. More
-              patients find you, more of them book, and you get your evenings back.
+              We get your med spa found, booked and busy. One team runs your website, Google, ads
+              and follow-up, so you get your evenings back.
             </p>
 
             <div

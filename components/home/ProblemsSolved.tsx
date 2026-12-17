@@ -14,20 +14,20 @@ import { SITE } from "@/lib/site";
  */
 const PROBLEMS = [
   {
-    problem: "Leads go cold before anyone replies.",
-    fix: "Every form, text and DM gets a reply in seconds, day or night, and lands in one inbox.",
+    problem: "Leads go cold before you reply.",
+    fix: "Every text, form and DM gets an answer in seconds, day or night.",
   },
   {
     problem: "Clients forget to come back.",
-    fix: "Friendly reminders and rebooking texts go out on their own, with a link straight to your calendar.",
+    fix: "A friendly text reminds them, with a link to book.",
   },
   {
-    problem: "Reviews only show up when someone is upset.",
-    fix: "Happy clients get a review request after every visit, so they speak up too.",
+    problem: "Only upset people leave reviews.",
+    fix: "Happy clients get asked after every visit, so they speak up too.",
   },
   {
-    problem: "Questions pile up after you close.",
-    fix: "Your website answers the common ones after hours and books the appointment for you.",
+    problem: "Questions come in after you close.",
+    fix: "Your website answers them and books the visit for you.",
   },
 ];
 
@@ -45,8 +45,7 @@ export default function ProblemsSolved() {
             <span style={{ color: "var(--blue)" }}>You Stay With Your Clients.</span>
           </SectionHeading>
           <Lede>
-            Most of what slips through the cracks is the same few jobs. We set them up to run on
-            their own, then keep an eye on them for you.
+            The same few things slip through the cracks every week. We make them run on their own.
           </Lede>
         </div>
 
@@ -76,8 +75,8 @@ export default function ProblemsSolved() {
 
         <div className="rg-problems-foot rg-reveal">
           <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--muted)", margin: 0, maxWidth: "52ch" }}>
-            Behind the scenes it&rsquo;s AI and automation we build and run for you. You
-            don&rsquo;t have to learn any of it.
+            It&rsquo;s AI working for you behind the scenes. You don&rsquo;t have to learn any of
+            it.
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "var(--s5)", flexWrap: "wrap" }}>
             <Button href={SITE.bookingUrl}>

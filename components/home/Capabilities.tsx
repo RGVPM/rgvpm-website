@@ -23,42 +23,42 @@ const HATS: {
   {
     hat: "Web Designer",
     sub: "+ website & portfolio",
-    text: "Custom websites and portfolios, live in 8 to 10 days. We host it, update it and keep the Book button where customers see it.",
+    text: "We build your website and keep it running. The Book button is always easy to find.",
     href: "/services/website-design",
     cta: "Website design",
   },
   {
     hat: "SEO Specialist",
     sub: "+ Google & AI search",
-    text: "Local SEO and your Google Business Profile, so you show up first. Our own site ranks #1 for “seo harlingen.”",
+    text: "We help you show up first on Google. Our own site is #1 for “seo harlingen.”",
     href: "/services/local-seo",
     cta: "Local SEO",
   },
   {
     hat: "Retention Specialist",
     sub: "+ lead management",
-    text: "Every lead in one inbox, with follow-up, reminders and rebooking texts that bring clients back.",
+    text: "Every lead lands in one inbox. We text them back and remind clients to come again.",
     href: "/services/lead-management",
     cta: "Lead management",
   },
   {
     hat: "Page Designer",
     sub: "+ events, specials & services",
-    text: "A landing page for every event, special and new service, branded to you, so it doesn’t get buried in your feed.",
+    text: "Got a special or a new service? We make it its own page so it doesn’t get lost.",
     href: "/services/website-design",
     cta: "Landing pages",
   },
   {
     hat: "Social Media Manager",
     sub: "+ content creator",
-    text: "You film on your phone, we edit it into a reel every week. Want it off your plate? We'll plan, post and answer your DMs.",
+    text: "You film on your phone. We turn it into a reel every week. Want more? We post and answer DMs too.",
     href: "/services/social-media-newsletter",
     cta: "Social media",
   },
   {
     hat: "Ads Manager",
     sub: "+ Google & Meta ads",
-    text: "We build, run and tune the campaigns. You see what every dollar brought in.",
+    text: "We make your ads and run them. You see what every dollar brought in.",
     href: "/services/paid-advertising",
     cta: "Paid advertising",
   },
@@ -79,8 +79,7 @@ export default function Capabilities() {
             <span style={{ color: "var(--blue)" }}> We&rsquo;ll Wear the Hats.</span>
           </h2>
           <p style={{ fontSize: 17, lineHeight: 1.7, color: "var(--muted)", margin: "var(--s5) 0 0", maxWidth: "58ch" }}>
-            One team runs your website, Google, follow-up, content and ads, so you can get back to
-            your clients.
+            You run the spa. We&rsquo;ll do the rest.
           </p>
         </div>
 
