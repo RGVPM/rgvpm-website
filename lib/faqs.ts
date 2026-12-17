@@ -10,16 +10,16 @@ export const homeFaqs = [
     a: "Yes. Every plan comes with a custom website we build, host, and keep running. Just need a website? Website only is $397/mo plus a one-time $399 build fee.",
   },
   {
-    q: "How does the newsletter work?",
-    a: "Every month, you tell us the topic — a promotion, a seasonal update, a service spotlight, whatever makes sense for your business. We write it, design it, and send it to your customer list. You stay top of mind without lifting a finger.",
+    q: "What's the difference between the three plans?",
+    a: "Each plan has one job. The Foundation ($899/mo) builds your base: your website, your Google profile and local SEO, CRM and EMR support, and 1 reel a week. The Waitlist ($2,297/mo plus ad spend) brings you new patients with Facebook and Instagram or Google ads, new ads every month, and follow-up with every lead until they book. The Marketing Department ($2,997/mo plus ad spend) runs all of your marketing: ads on Facebook, Instagram and Google, social media management, and a strategy call every 2 weeks.",
   },
   {
-    q: "What's the social media planner tool?",
-    a: "It's a scheduling tool included with every plan that lets you (or your team) plan and schedule posts across your social platforms from one place. On The Marketing Department plan, we plan and post the content for you. On our other plans, you have the tool to do it yourself whenever you want.",
+    q: "Who films the reels?",
+    a: "Your team films short videos on a phone and we edit them into 1 reel a week. On The Foundation and The Waitlist, your team posts them. On The Marketing Department, we plan and post your social media and answer your messages during business hours.",
   },
   {
-    q: "What does \"two-way SMS & email\" mean?",
-    a: "It means you can have real back-and-forth conversations with leads and customers via text and email — all from one inbox. When someone texts your business number or replies to an email, you see it and can respond. Every website plan also lets you send broadcast campaigns — promos, announcements, and follow-ups — to your entire list at once.",
+    q: "Do you work with the systems I already use?",
+    a: "Yes. Every plan includes CRM and EMR support: we set up and connect the systems you already use, so you don't have to switch.",
   },
   {
     q: "Does ad spend come out of the monthly fee?",

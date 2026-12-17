@@ -44,7 +44,7 @@ export default function HomeHero() {
               className="hero-animate rg-label"
               style={{ color: "var(--cream)", margin: "0 0 var(--s5)", animationDelay: "0s" }}
             >
-              Harlingen, TX &middot; AI &amp; Marketing Agency
+              AI &amp; Marketing for Med Spas &middot; Harlingen, TX
             </p>
             <h1
               id="hero-heading"
@@ -83,8 +83,8 @@ export default function HomeHero() {
                 animationDelay: "0.27s",
               }}
             >
-              Your website, Google, ads and follow-up, run by one team. More people find you,
-              more of them book, and you get your evenings back.
+              Your website, Google, ads and follow-up, run by one team that knows med spas. More
+              patients find you, more of them book, and you get your evenings back.
             </p>
 
             <div

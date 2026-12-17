@@ -51,9 +51,9 @@ const HATS: {
   {
     hat: "Social Media Manager",
     sub: "+ content creator",
-    text: "Content shoots, edited reels, branded posts and a monthly newsletter, so past clients remember who to call.",
+    text: "You film on your phone, we edit it into a reel every week. Want it off your plate? We'll plan, post and answer your DMs.",
     href: "/services/social-media-newsletter",
-    cta: "Social & newsletters",
+    cta: "Social media",
   },
   {
     hat: "Ads Manager",
