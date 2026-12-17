@@ -27,7 +27,7 @@ export default function FinalCta() {
           className="rg-display"
           style={{ fontSize: "clamp(42px, 6vw, 88px)", color: "var(--cream)", margin: "0 auto var(--s5)", maxWidth: "16ch" }}
         >
-          Ready for a Fuller Book?
+          Ready for More Patients?
         </h2>
         <p style={{ fontSize: 17, color: "rgba(253,248,236,0.94)", lineHeight: 1.7, margin: "0 auto var(--s7)", maxWidth: "50ch" }}>
           Hop on a quick call. We&rsquo;ll show you what we&rsquo;d fix first.

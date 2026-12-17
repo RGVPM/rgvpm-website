@@ -3,31 +3,28 @@ import { Button, Label, Lede, Section, SectionHeading } from "@/components/home/
 import { SITE } from "@/lib/site";
 
 /**
- * "The busywork, handled": AI sold as the fix for a problem the owner
- * already has, not as a product. Each card names the problem first, then
- * a "We handle it" pill with the orange check, the same card the social
- * graphics use. AI only comes up once, at the end, as the how.
- *
- * Every fix here maps to something in the plans (lead inbox and follow-up,
- * reminders, review requests, the after-hours website assistant). No
- * outcome numbers: there are no verified stats for these yet.
+ * "Sound familiar?": the pains a med spa owner already feels, each with
+ * the fix we deliver, in short plain words. Every fix maps to something in
+ * the plans (Google profile + local SEO, ads with new creative monthly and
+ * booked-patient reporting, lead follow-up until they book, a reel a week).
+ * No outcome numbers: there are no verified stats for these yet.
  */
 const PROBLEMS = [
   {
-    problem: "Leads go cold before you reply.",
-    fix: "Every text, form and DM gets an answer in seconds, day or night.",
+    problem: "People can’t find you on Google.",
+    fix: "We fix your Google page and website, so you show up when someone nearby searches for a med spa.",
   },
   {
-    problem: "Clients forget to come back.",
-    fix: "A friendly text reminds them, with a link to book.",
+    problem: "You pay for ads but don’t know if they work.",
+    fix: "We make new ads every month and show you which ones brought in paying patients.",
   },
   {
-    problem: "Only upset people leave reviews.",
-    fix: "Happy clients get asked after every visit, so they speak up too.",
+    problem: "People message you, then disappear.",
+    fix: "We follow up with every lead by text until they book.",
   },
   {
-    problem: "Questions come in after you close.",
-    fix: "Your website answers them and books the visit for you.",
+    problem: "Your Instagram hasn’t moved in weeks.",
+    fix: "You film a few videos on your phone. We turn them into a reel every week.",
   },
 ];
 
@@ -38,14 +35,14 @@ export default function ProblemsSolved() {
     <Section id="busywork" background="var(--cream)" labelledBy="busywork-heading">
       <div className="rg-container">
         <div className="rg-reveal">
-          <Label>Less busywork</Label>
+          <Label>What we fix</Label>
           <SectionHeading id="busywork-heading">
-            The Busywork, Handled.
+            Sound Familiar?
             <br />
-            <span style={{ color: "var(--blue)" }}>You Stay With Your Clients.</span>
+            <span style={{ color: "var(--blue)" }}>We Fix That.</span>
           </SectionHeading>
           <Lede>
-            The same few things slip through the cracks every week. We make them run on their own.
+            We hear these from med spa owners all the time. Here&rsquo;s what we do about each one.
           </Lede>
         </div>
 
@@ -64,7 +61,7 @@ export default function ProblemsSolved() {
                 </span>
                 <div>
                   <p style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--blue-ink)", margin: 0 }}>
-                    We handle it
+                    We fix it
                   </p>
                   <p style={{ fontSize: 15.5, lineHeight: 1.55, color: "var(--navy)", margin: "4px 0 0" }}>{p.fix}</p>
                 </div>
@@ -75,8 +72,8 @@ export default function ProblemsSolved() {
 
         <div className="rg-problems-foot rg-reveal">
           <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--muted)", margin: 0, maxWidth: "52ch" }}>
-            It&rsquo;s AI working for you behind the scenes. You don&rsquo;t have to learn any of
-            it.
+            One team fixes all of it, with AI doing the busywork behind the scenes. You don&rsquo;t
+            have to learn any of it.
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "var(--s5)", flexWrap: "wrap" }}>
             <Button href={SITE.bookingUrl}>
