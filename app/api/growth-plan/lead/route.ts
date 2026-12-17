@@ -1,15 +1,21 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { PLANS } from "@/lib/site";
 
 /**
  * POST /api/growth-plan/lead
  *
- * Survey from /growth-plan (the Meta ads landing page). Upserts the person
- * into GoHighLevel by email + phone, tags them, and writes the survey answers
+ * Pre-call form from /growth-plan (the Meta ads landing page). Upserts the
+ * person into GoHighLevel by email + phone, tags them, and writes every answer
  * as a contact note (no custom-field IDs exist yet, so a note is the safe
- * place for them). The page also posts the same answers to Netlify Forms
- * ("growth-plan"), so nothing is lost if GHL is down or not configured.
+ * place for them) so Derrick has it before the call. The page also posts the
+ * same answers to Netlify Forms ("growth-plan"), so nothing is lost if GHL is
+ * down or not configured.
  *
- * Tags: growth-plan, qualified-yes | qualified-no, role-<role>, ref-<ref>.
+ * Tags: growth-plan, qualified-yes | qualified-no, role-<role>,
+ * gp-plan-<foundation|waitlist|department|unsure>,
+ * gp-budget-<none|under-1k|1k-3k|3k-plus>,
+ * gp-challenge-<new-patients|leads-dont-book|no-time|not-sure-whats-working|other>,
+ * ref-<ref>, sms-ok.
  *
  * Needs GHL_API_TOKEN in Netlify: a Private Integration token from the RGVPM
  * sub-account with contacts.write. Without it this returns 503 and the lead
@@ -19,16 +25,38 @@ import { NextResponse, type NextRequest } from "next/server";
 const LOCATION_ID = process.env.GHL_LOCATION_ID ?? "yfZzKZcduiIr57ods1Nr"; // RGVPM sub-account
 const GHL_BASE = process.env.GHL_API_BASE ?? "https://services.leadconnectorhq.com";
 
-const ROLES = ["owner", "partner", "manager", "staff", "patient"] as const;
+const ROLES = ["owner", "partner", "manager", "other"] as const;
 type Role = (typeof ROLES)[number];
 const QUALIFIED: Role[] = ["owner", "partner", "manager"];
 
+/** Allowed answers -> label for the note. Anything else is dropped. */
+const PLAN_LABELS: Record<string, string> = Object.fromEntries([
+  ...PLANS.map((p) => [p.id, p.name] as const),
+  ["unsure", "Not sure yet"] as const,
+]);
+const BUDGET_LABELS: Record<string, string> = {
+  none: "Not running ads yet",
+  "under-1k": "Under $1,000",
+  "1k-3k": "$1,000-$3,000",
+  "3k-plus": "$3,000+",
+};
+const CHALLENGE_LABELS: Record<string, string> = {
+  "new-patients": "Not enough new patients",
+  "leads-dont-book": "Leads don't book",
+  "no-time": "No time for marketing",
+  "not-sure-whats-working": "Not sure what's working",
+  other: "Other",
+};
+const pick = (map: Record<string, string>, v: string | undefined) => (v && Object.hasOwn(map, v) ? v : "");
+
 const FIELDS = [
   "role",
+  "plan",
+  "budget",
+  "challenge",
+  "practice",
   "website",
-  "providers",
-  "treatments",
-  "city",
+  "notes",
   "first_name",
   "last_name",
   "email",
@@ -53,7 +81,10 @@ function clean(raw: unknown): Body {
   const out: Body = {};
   for (const k of FIELDS) {
     const v = src[k];
-    if (typeof v === "string") out[k] = v.trim().slice(0, k === "landing_page" || k === "referrer" ? 500 : 200);
+    if (typeof v === "string") {
+      const max = k === "landing_page" || k === "referrer" ? 500 : k === "notes" ? 300 : 200;
+      out[k] = v.trim().slice(0, max);
+    }
   }
   return out;
 }
@@ -108,8 +139,8 @@ export async function POST(req: NextRequest) {
       phone: phone.length >= 7 ? phone : undefined,
       firstName: b.first_name || undefined,
       lastName: b.last_name || undefined,
+      companyName: b.practice || undefined,
       website: b.website || undefined,
-      city: b.city || undefined,
       source: `Growth Plan page: ${origin}`.slice(0, 120),
     }),
   });
@@ -121,16 +152,25 @@ export async function POST(req: NextRequest) {
   }
 
   const tags = ["growth-plan", qualified ? "qualified-yes" : "qualified-no", `role-${role}`];
+  const planId = pick(PLAN_LABELS, b.plan);
+  const budget = pick(BUDGET_LABELS, b.budget);
+  const challenge = pick(CHALLENGE_LABELS, b.challenge);
+  if (planId) tags.push(`gp-plan-${planId}`);
+  if (budget) tags.push(`gp-budget-${budget}`);
+  if (challenge) tags.push(`gp-challenge-${challenge}`);
   if (ref) tags.push(`ref-${ref}`);
   if (b.sms_consent === "yes") tags.push("sms-ok");
 
   const note = [
-    "Growth Plan survey (/growth-plan)",
-    `Role: ${role} (qualified: ${qualified ? "yes" : "no"})`,
+    "Pre-call form (/growth-plan)",
+    `Name: ${[b.first_name, b.last_name].filter(Boolean).join(" ") || "-"}`,
+    `Practice: ${b.practice || "-"}`,
     `Website / Instagram: ${b.website || "-"}`,
-    `Providers: ${b.providers || "-"}`,
-    `Top treatments: ${b.treatments || "-"}`,
-    `City: ${b.city || "-"}`,
+    `Role: ${role} (qualified: ${qualified ? "yes" : "no"})`,
+    `Plan that sounds right: ${planId ? PLAN_LABELS[planId] : "-"}`,
+    `Monthly ad budget: ${budget ? BUDGET_LABELS[budget] : "-"}`,
+    `Biggest challenge: ${challenge ? CHALLENGE_LABELS[challenge] : "-"}`,
+    `Anything we should know: ${b.notes || "-"}`,
     `OK to text about the call: ${b.sms_consent === "yes" ? "yes" : "no"}`,
     `Source: ${origin}`,
     b.utm_medium || b.utm_content || b.utm_term

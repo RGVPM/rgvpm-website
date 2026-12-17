@@ -6,7 +6,7 @@
        free-template-lead components/FreeTemplateGate.tsx (unlock form on the four
                          /tools/* templates; "template" is the page slug)
        more-agents       public/daily-vitals.html ("More agents" waitlist on /daily-vitals)
-       growth-plan       components/growth-plan/GrowthPlanFlow.tsx (survey on /growth-plan,
+       growth-plan       components/growth-plan/GrowthPlanFlow.tsx (pre-call form on /growth-plan,
                          the Meta ads landing page; "qualified" is yes for owner/partner/manager)
      Every field name a form sends must be listed here or Netlify drops it. -->
 <!DOCTYPE html>
@@ -72,10 +72,12 @@
   <form name="growth-plan" data-netlify="true" netlify-honeypot="hp_gp" hidden>
     <input type="hidden" name="form-name" value="growth-plan" />
     <input name="role" />
+    <input name="plan" />
+    <input name="budget" />
+    <input name="challenge" />
+    <input name="practice" />
     <input name="website" />
-    <input name="providers" />
-    <input name="treatments" />
-    <input name="city" />
+    <textarea name="notes"></textarea>
     <input name="first_name" />
     <input name="last_name" />
     <input name="email" type="email" />

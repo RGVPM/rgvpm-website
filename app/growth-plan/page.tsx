@@ -5,25 +5,28 @@ import BrandMark from "@/components/BrandMark";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import GrowthPlanFlow from "@/components/growth-plan/GrowthPlanFlow";
-import { DEFAULT_OG_IMAGE, SITE, canonical, faqSchema } from "@/lib/site";
+import PlanPickButton from "@/components/growth-plan/PlanPickButton";
+import { DEFAULT_OG_IMAGE, PLANS, SITE, canonical, faqSchema } from "@/lib/site";
 
 import "./growth-plan.css";
 
 const PATH = "/growth-plan";
-const TITLE = "Free Growth Plan Call for Med Spas";
+const TITLE = "Free 30-Minute Call: A Marketing System for Your Practice";
 const DESCRIPTION =
-  "See a new homepage for your practice before you pay anything, plus a 90-day plan to get found, get chosen and get booked. Free 30-minute call for med spa owners.";
+  "One marketing system for aesthetic practices: we build it and run it. See the three plans, answer a few quick questions and book a free 30-minute call.";
 
 /**
- * Landing page for Meta ads (generic brand ads, "Learn More" button). The ads
- * build awareness; this page qualifies the visitor and books the call.
+ * Landing page for the Meta "sell the system" ads. Flow (Derrick, 2026-12-17):
+ * ad -> this page -> the 3 plans (no prices) -> short pre-call form -> book.
  *
  * Runs without the site nav and footer: the `.lp-root` wrapper triggers the
- * chrome-suppression rules in globals.css, the same way /website-offer does.
- * Deliberately left out of app/sitemap.ts (ads-only), but not noindexed.
+ * chrome-suppression rules in globals.css. Deliberately left out of
+ * app/sitemap.ts (ads-only), but not noindexed.
  *
- * Copy rules: no prices, no stats or testimonials we can't back up, never
- * call the product a CRM, and never name the founders' former employer.
+ * Copy rules: no prices anywhere on this page (PLANS is used for names,
+ * jobs and features only), no stats, results or testimonials we can't back
+ * up, no credential or years-of-experience lines, never call the product a
+ * CRM, and no "med spa" in the big headline.
  */
 export const metadata: Metadata = {
   title: TITLE,
@@ -48,42 +51,32 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What happens on the call?",
-    a: "It's 30 minutes with our team. Before the call we build a new homepage for your practice, so you see it live, not a mockup of someone else's site. Then we walk through a 90-day plan to help you get found, get chosen and get booked, and answer your questions.",
+    a: "It's 30 minutes with Derrick or Kelsey, our founders. We look at how your practice gets patients today, talk about what's working and what isn't, and help you pick the plan that fits. We'll come to the call with ideas for your practice.",
   },
   {
     q: "Is it really free?",
-    a: "Yes. The call and the homepage preview cost nothing, and you don't need a card to book. If it's not a fit, you don't owe us anything.",
+    a: "Yes. No card needed. If it's not a fit, you don't owe us anything.",
   },
   {
-    q: "Do I have to switch my booking software?",
-    a: "No. Keep the booking and patient software you already use. We connect your new site to it so patients book the way they do today.",
+    q: "Do I have to pick a plan now?",
+    a: "No. Pick the one that sounds closest, or \"Not sure yet.\" We'll help you choose on the call. Every plan is month-to-month, with no contracts.",
   },
   {
-    q: "Am I locked into a contract?",
-    a: "No. Everything we do is month to month. Your domain and ad accounts stay in your name.",
-  },
-  {
-    q: "Who builds it?",
-    a: "Our team at RGV Performance Marketing, led by Derrick and Kelsey Tamez. They each spent five years inside med spa software, working with practices on sales, training and growth, before starting the agency.",
+    q: "Do you work outside Texas?",
+    a: "Yes. We work with aesthetic practices across the US. Everything is done remotely.",
   },
 ];
 
-const PLAN = [
-  {
-    n: "01",
-    title: "Get found",
-    text: "Show up when people nearby search for the treatments you offer, on Google, Maps and AI answers.",
-  },
-  {
-    n: "02",
-    title: "Get chosen",
-    text: "A homepage that looks as good as your results and makes the next step obvious.",
-  },
-  {
-    n: "03",
-    title: "Get booked",
-    text: "Fast follow-up on every call, text and form, so interested patients turn into consults.",
-  },
+const SYSTEM = [
+  { n: "01", title: "Get found", text: "Your website and Google profile bring people nearby to you." },
+  { n: "02", title: "Get chosen", text: "Ads and reels show people why they should pick you." },
+  { n: "03", title: "Get booked", text: "Every lead gets a fast follow-up until they book." },
+];
+
+const PAINS = [
+  "Some weeks are full. Some weeks are empty.",
+  "Leads reach out, then never book.",
+  "Marketing waits until you have time. You never do.",
 ];
 
 export default function GrowthPlanPage() {
@@ -96,48 +89,129 @@ export default function GrowthPlanPage() {
           <Link href="/" aria-label={`${SITE.name} home`}>
             <BrandMark size={42} priority />
           </Link>
+          <a href="#gp-form" className="gp-top-cta">
+            Get my free call
+          </a>
         </div>
       </header>
 
       <main id="main">
+        {/* ── Hero ─────────────────────────────────────────────── */}
         <section className="gp-hero">
           <div className="rg-container gp-hero-grid">
             <div className="gp-hero-copy">
-              <p className="gp-eyebrow gp-mono">For practice owners</p>
+              <p className="gp-eyebrow gp-mono">For aesthetic practice owners</p>
               <h1 className="rg-display gp-h1">
-                Be the easy one <span>to book.</span>
+                Your calendar shouldn&apos;t <span>depend on luck.</span>
               </h1>
-              <p className="gp-sub">See a new homepage for your practice before you pay anything.</p>
+              <p className="gp-sub">
+                We build one marketing system for your practice, then we run it for you. Get found, get chosen, get
+                booked.
+              </p>
+              <a href="#gp-form" className="gp-btn gp-hero-cta">
+                Get my free call <span aria-hidden="true">→</span>
+              </a>
               <ul className="gp-proof">
-                <li>Month to month. No long contract.</li>
-                <li>Your domain and ad accounts stay in your name.</li>
-                <li>Built by Derrick and Kelsey, who each spent 5 years in med spa software.</li>
+                <li>Month-to-month</li>
+                <li>Built for aesthetic practices</li>
+                <li>Free 30-minute call</li>
               </ul>
             </div>
-            <GrowthPlanFlow />
+
+            <div className="gp-system" aria-labelledby="gp-system-title">
+              <p className="gp-mono gp-system-kicker" id="gp-system-title">
+                The system
+              </p>
+              <ol>
+                {SYSTEM.map((s) => (
+                  <li key={s.n}>
+                    <span className="gp-mono gp-system-n">{s.n}</span>
+                    <div>
+                      <h2>{s.title}</h2>
+                      <p>{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="gp-system-foot">You run your practice. We run the system.</p>
+            </div>
           </div>
         </section>
 
-        <section className="gp-band">
+        {/* ── Pain strip ───────────────────────────────────────── */}
+        <section className="gp-pains" aria-labelledby="gp-pains-title">
           <div className="rg-container">
-            <p className="gp-mono gp-band-kicker">On your free 30-minute call</p>
-            <h2 className="rg-display gp-h2">Your new homepage, plus a 90-day plan</h2>
-            <p className="gp-band-lead">
-              We build a homepage for your practice before we meet. On the call you see it live and get a plan for the
-              next 90 days.
+            <p className="gp-mono gp-pains-kicker" id="gp-pains-title">
+              Sound familiar?
             </p>
-            <ol className="gp-plan">
-              {PLAN.map((p) => (
-                <li key={p.n}>
-                  <span className="gp-plan-n gp-mono">{p.n}</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </li>
+            <ul className="gp-pain-list">
+              {PAINS.map((p) => (
+                <li key={p}>{p}</li>
               ))}
-            </ol>
-            <a href="#gp-survey" className="gp-btn gp-band-cta">
-              See if you qualify <span aria-hidden="true">→</span>
-            </a>
+            </ul>
+            <p className="gp-pains-fix rg-display">One system fixes all three.</p>
+          </div>
+        </section>
+
+        {/* ── Plans (no prices) ────────────────────────────────── */}
+        <section className="gp-plans" id="plans" aria-labelledby="gp-plans-title">
+          <div className="rg-container">
+            <p className="gp-mono gp-kicker">Three plans</p>
+            <h2 className="rg-display gp-h2" id="gp-plans-title">
+              Pick the job you need done
+            </h2>
+            <p className="gp-lead">Each plan builds on the one before it. All of them are month-to-month.</p>
+            <ul className="gp-plan-grid">
+              {PLANS.map((p) => {
+                const featured = p.id === "department";
+                return (
+                  <li key={p.id} className={`gp-plan-card${featured ? " is-featured" : ""}`}>
+                    {featured && <span className="gp-badge gp-mono">Most complete</span>}
+                    <p className="gp-mono gp-plan-job">Job: {p.job}</p>
+                    <h3 className="gp-plan-name">{p.name}</h3>
+                    <p className="gp-plan-tag">{p.tagline}</p>
+                    <ul className="gp-feats">
+                      {p.features.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                    <p className="gp-youdo">
+                      <span className="gp-mono">What you do</span>
+                      {p.youDo}
+                    </p>
+                    <PlanPickButton planId={p.id} planName={p.name} featured={featured} />
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="gp-plans-note">We&apos;ll help you pick the right plan on the call.</p>
+          </div>
+        </section>
+
+        {/* ── Pre-call form ────────────────────────────────────── */}
+        <section className="gp-book-sec" id="gp-form" aria-labelledby="gp-form-title">
+          <div className="rg-container gp-book-grid">
+            <div className="gp-book-copy">
+              <p className="gp-mono gp-kicker">Free 30-minute call</p>
+              <h2 className="rg-display gp-h2" id="gp-form-title">
+                Book your free call
+              </h2>
+              <p className="gp-lead">
+                A few quick questions so we come to the call with ideas for your practice. Takes about a minute.
+              </p>
+              <ol className="gp-steps">
+                <li>
+                  <span className="gp-mono">1</span> Answer a few questions
+                </li>
+                <li>
+                  <span className="gp-mono">2</span> Pick a time that works
+                </li>
+                <li>
+                  <span className="gp-mono">3</span> Talk with Derrick or Kelsey
+                </li>
+              </ol>
+            </div>
+            <GrowthPlanFlow />
           </div>
         </section>
 
@@ -151,9 +225,7 @@ export default function GrowthPlanPage() {
 
       <footer className="gp-foot">
         <div className="rg-container gp-foot-inner">
-          <p>
-            © 2026 {SITE.name}. AI &amp; marketing for med spas and aesthetic practices.
-          </p>
+          <p>© 2026 {SITE.name}. Marketing for med spas and aesthetic practices.</p>
           <nav aria-label="Legal">
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
