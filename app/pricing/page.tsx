@@ -81,6 +81,7 @@ export default function PricingPage() {
       <main>
         <PageHero
           tone="blue"
+          className="rg-pricing-hero"
           eyebrow="Digital marketing pricing & plans"
           title={
             <>

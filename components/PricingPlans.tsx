@@ -1,7 +1,12 @@
 import Link from "next/link";
-import { BUILD_FEE, PLANS, PLANS_WITH_AD_SPEND, PLAN_DIFFERENCE, SITE, UPGRADE_LINE, WEBSITE_ONLY, plan, usd } from "@/lib/site";
+import MobileMore from "@/components/MobileMore";
+import PlanRow from "@/components/PlanRow";
+import { BUILD_FEE, PLANS, PLANS_WITH_AD_SPEND, PLAN_DIFFERENCE, SITE, UPGRADE_LINE, WEBSITE_ONLY, plan, usd, type PlanId } from "@/lib/site";
 
 const BOOKING = SITE.bookingUrl;
+
+/** Short names for the phone-only jump chips above the swipe row. */
+const CHIP_NAME: Record<PlanId, string> = { foundation: "Foundation", waitlist: "Waitlist", department: "Marketing Dept" };
 
 /**
  * Three plans, each with one job, plus a small Website only line. Every price
@@ -15,6 +20,8 @@ const perDay = (n: number) => `About $${Math.round((n * 12) / 365)} a day`;
 /* ----------------------------- shared card ----------------------------- */
 
 interface CardProps {
+  /** DOM id the phone chips jump to. */
+  id: string;
   tier: string;
   name: string;
   description: string;
@@ -30,9 +37,9 @@ interface CardProps {
 }
 
 /** One plan card. Styles live in globals.css (`.rg-plan*`). */
-function Card({ tier, name, description, price, priceNote, features, youDo, ctaLabel, ctaHref, best }: CardProps) {
+function Card({ id, tier, name, description, price, priceNote, features, youDo, ctaLabel, ctaHref, best }: CardProps) {
   return (
-    <div className={`rg-plan${best ? " rg-plan--hl rg-plan--best" : ""}`}>
+    <div id={id} tabIndex={-1} className={`rg-plan${best ? " rg-plan--hl rg-plan--best" : ""}`}>
       {best && <span className="rg-plan-ribbon">Best value</span>}
       <span className="rg-pill">{tier}</span>
       <h3 className="rg-display rg-plan-name">{name}</h3>
@@ -45,14 +52,17 @@ function Card({ tier, name, description, price, priceNote, features, youDo, ctaL
       <p className="rg-plan-daily">{perDay(price)}</p>
       <p className="rg-plan-note">{priceNote}</p>
 
-      <ul className="rg-plan-list">
-        {features.map((f) => (
-          <li key={f}>
-            <span className="rg-plan-check" aria-hidden="true">✓</span>
-            {f}
-          </li>
-        ))}
-      </ul>
+      {/* Always open on desktop; on phones it sits under the CTA behind "See what's included". */}
+      <MobileMore id={`${id}-features`} label="See what’s included" openLabel="Hide details" className="rg-plan-more">
+        <ul className="rg-plan-list">
+          {features.map((f) => (
+            <li key={f}>
+              <span className="rg-plan-check" aria-hidden="true">✓</span>
+              {f}
+            </li>
+          ))}
+        </ul>
+      </MobileMore>
 
       <p className="rg-plan-youdo">
         <strong>What you do:</strong> {youDo}
@@ -110,30 +120,33 @@ function PlanCompare() {
 
   return (
     <>
-      <div className="rg-compare">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Compare plans</th>
-              {PLANS.map((p) => (
-                <th key={p.id} scope="col">
-                  {p.name} · {money(p.price)}/mo
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.label}>
-                <th scope="row">{row.label}</th>
-                {row.cells.map((c, j) => (
-                  <td key={j}>{renderCell(c)}</td>
+      {/* A wall of rows on a phone, so it starts closed there; always open on desktop. */}
+      <MobileMore id="plan-compare" label="Compare every feature" className="rg-compare-more">
+        <div className="rg-compare">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Compare plans</th>
+                {PLANS.map((p) => (
+                  <th key={p.id} scope="col">
+                    {p.name} · {money(p.price)}/mo
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  {row.cells.map((c, j) => (
+                    <td key={j}>{renderCell(c)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </MobileMore>
       <p className="rg-plan-fine">
         {PLAN_DIFFERENCE} {UPGRADE_LINE}
       </p>
@@ -146,62 +159,71 @@ function PlanCompare() {
 export default function PricingPlans() {
   const department = plan("department");
   return (
-    <section className="rg-svc-band" style={{ background: "#fff" }}>
+    <section className="rg-svc-band rg-pricing-band" style={{ background: "#fff" }}>
+      {/* Desktop: the "vs one hire" box, then the plans. Phones flip that with CSS
+          order (.rg-pricing) so the plans come first; the markup is not duplicated. */}
       <div className="rg-container">
-        <div className="rg-vs rg-reveal" aria-label={`What one marketing hire costs, compared with ${department.name}`}>
-          <div className="rg-vs-side">
-            <p className="rg-vs-kicker">Hire one marketing person</p>
-            <p className="rg-display rg-vs-num rg-vs-num--old">$6,560<span>/mo</span></p>
-            <p className="rg-vs-text">
-              Median salary alone, before taxes, benefits and software. And it&rsquo;s one person
-              wearing one or two hats.
+        <div className="rg-pricing">
+          <div className="rg-pricing-vs">
+            <div className="rg-vs rg-reveal" aria-label={`What one marketing hire costs, compared with ${department.name}`}>
+              <div className="rg-vs-side">
+                <p className="rg-vs-kicker">Hire one marketing person</p>
+                <p className="rg-display rg-vs-num rg-vs-num--old">$6,560<span>/mo</span></p>
+                <p className="rg-vs-text">
+                  Median salary alone, before taxes, benefits and software. And it&rsquo;s one person
+                  wearing one or two hats.
+                </p>
+              </div>
+              <span className="rg-vs-badge rg-display" aria-hidden="true">vs</span>
+              <div className="rg-vs-side rg-vs-side--us">
+                <p className="rg-vs-kicker">{department.name}</p>
+                <p className="rg-display rg-vs-num">{money(department.price)}<span>/mo</span></p>
+                <p className="rg-vs-text">
+                  A whole team: your website, Google page, lead follow-up, reels, ads and social media.
+                  No payroll, no contract, no setup fee. Ad spend is extra.
+                </p>
+              </div>
+            </div>
+            <p className="rg-vs-source">
+              Salary: U.S. median pay for marketing specialists, $78,760 a year (Bureau of Labor Statistics, May 2025).
             </p>
           </div>
-          <span className="rg-vs-badge rg-display" aria-hidden="true">vs</span>
-          <div className="rg-vs-side rg-vs-side--us">
-            <p className="rg-vs-kicker">{department.name}</p>
-            <p className="rg-display rg-vs-num">{money(department.price)}<span>/mo</span></p>
-            <p className="rg-vs-text">
-              A whole team: your website, Google page, lead follow-up, reels, ads and social media.
-              No payroll, no contract, no setup fee. Ad spend is extra.
-            </p>
-          </div>
-        </div>
-        <p className="rg-vs-source">
-          Salary: U.S. median pay for marketing specialists, $78,760 a year (Bureau of Labor Statistics, May 2025).
-        </p>
 
-        <SectionHead
-          pill="Pricing"
-          title="Three Plans. Pick the Job You Want Done."
-          text="Each plan does one job. Every plan is month-to-month, with no contracts and no setup fees."
-        />
-        <div className="rg-plan-grid rg-plan-grid--three">
-          {PLANS.map((p, i) => (
-            <Card
-              key={p.id}
-              tier={`Plan ${i + 1} · ${p.job}`}
-              name={p.name}
-              description={p.tagline}
-              price={p.price}
-              priceNote={`${PLANS_WITH_AD_SPEND.includes(p.id) ? "+ ad spend · " : ""}No setup fee · month-to-month`}
-              features={p.features}
-              youDo={p.youDo}
-              best={"bestValue" in p && p.bestValue}
-              ctaLabel="Book a free call"
-              // TODO(owner): The Foundation goes to STRIPE_LINKS.foundation once the $899 link exists.
-              ctaHref={BOOKING}
+          <div className="rg-pricing-plans">
+            <SectionHead
+              pill="Pricing"
+              title="Three Plans. Pick the Job You Want Done."
+              text="Each plan does one job. Every plan is month-to-month, with no contracts and no setup fees."
             />
-          ))}
-        </div>
+            <PlanRow chips={PLANS.map((p) => ({ id: `plan-${p.id}`, label: CHIP_NAME[p.id], price: money(p.price) }))}>
+              {PLANS.map((p, i) => (
+                <Card
+                  key={p.id}
+                  id={`plan-${p.id}`}
+                  tier={`Plan ${i + 1} · ${p.job}`}
+                  name={p.name}
+                  description={p.tagline}
+                  price={p.price}
+                  priceNote={`${PLANS_WITH_AD_SPEND.includes(p.id) ? "+ ad spend · " : ""}No setup fee · month-to-month`}
+                  features={p.features}
+                  youDo={p.youDo}
+                  best={"bestValue" in p && p.bestValue}
+                  ctaLabel="Book a free call"
+                  // TODO(owner): The Foundation goes to STRIPE_LINKS.foundation once the $899 link exists.
+                  ctaHref={BOOKING}
+                />
+              ))}
+            </PlanRow>
 
-        <p className="rg-plan-solo">
-          Just need a website?{" "}
-          <a href="/api/checkout?plan=site" className="rg-text-link">
-            {WEBSITE_ONLY.name}, {money(WEBSITE_ONLY.price)}/mo
-          </a>
-          <small>+ {money(BUILD_FEE)} one-time build fee · month-to-month</small>
-        </p>
+            <p className="rg-plan-solo">
+              Just need a website?{" "}
+              <a href="/api/checkout?plan=site" className="rg-text-link">
+                {WEBSITE_ONLY.name}, {money(WEBSITE_ONLY.price)}/mo
+              </a>
+              <small>+ {money(BUILD_FEE)} one-time build fee · month-to-month</small>
+            </p>
+          </div>
+        </div>
 
         <PlanCompare />
 
