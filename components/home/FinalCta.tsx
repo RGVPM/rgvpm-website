@@ -15,7 +15,6 @@ import { SITE } from "@/lib/site";
 const REASSURANCE = ["Month-to-month, cancel anytime", "New site live in 8 to 10 days", "No long-term contracts"];
 
 const FOUNDERS = [
-  { src: "/founders/anthony.jpg", alt: "Anthony Lopez" },
   { src: "/founders/derrick.jpg", alt: "Derrick Tamez" },
   { src: "/founders/kelsey.jpg", alt: "Kelsey Tamez" },
 ];
