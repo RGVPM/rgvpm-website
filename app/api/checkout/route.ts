@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SITE } from "@/lib/site";
+import { SITE, STRIPE_LINKS } from "@/lib/site";
 
 /**
  * GET /api/checkout?plan=site
@@ -20,8 +20,8 @@ const PRICE_ENV = {
   buildFee: "STRIPE_PRICE_BUILD_FEE",
 } as const;
 
-/** Plans sold on a free call for now. TODO(owner): send foundation to STRIPE_LINKS.foundation once it exists. */
-const BOOK_A_CALL = ["foundation", "waitlist", "department"];
+/** Plans sold on a free call. The Foundation has its own payment link. */
+const BOOK_A_CALL = ["waitlist", "department"];
 
 /** Payment link that works today, for Website only. */
 const FALLBACK_LINK = "https://buy.stripe.com/7sY9ATeDa4ui3dwg7T7Zu0F";
@@ -31,6 +31,9 @@ export async function GET(req: NextRequest) {
   const planParam = params.get("plan");
   if (planParam === "machine" || planParam === "market") {
     return NextResponse.redirect(`${SITE.url}/pricing`, 303);
+  }
+  if (planParam === "foundation") {
+    return NextResponse.redirect(STRIPE_LINKS.foundation, 303);
   }
   // The add-on menu is retired; old add-on links become a free call.
   if ((planParam && BOOK_A_CALL.includes(planParam)) || params.get("add")) {
