@@ -45,6 +45,72 @@ export interface Post {
 
 export const POSTS: Post[] = [
   {
+    slug: "ai-friday-medspa-emr-ai",
+    title: "AI Friday: What to Check Before You Connect AI to Your Medspa EMR",
+    metaTitle: "AI Friday: Check This Before Connecting AI to Your EMR",
+    description:
+      "An AI Friday guide for medspa owners: what to ask your EMR vendor and compliance contact before AI touches client records, with a checklist.",
+    excerpt:
+      "Before AI gets near your medspa EMR, you need to know what it can see, what it can change and who signs off. Here is a checklist to run first.",
+    category: "AI Friday",
+    icon: "cpu",
+    datePublished: "2026-12-18",
+    dateModified: "2026-12-18",
+    readMinutes: 6,
+    tldr:
+      "Before you connect AI to your medspa EMR, find out whether your EMR supports it at all, what data the AI would see, whether it can only read or also change records, and who reviews the setup. Ask your EMR vendor and your compliance or legal contact in writing. Start with AI that works from your answer sheet and leaves client records alone.",
+    sections: [
+      { type: "p", text: "This AI Friday is for medspa owners anywhere in the U.S. who have been asked, or have wondered, whether AI can plug straight into the EMR. Our earlier AI Friday posts covered answering, capturing, reminding and content. This week is about the step that carries the most risk: letting AI near client records. The goal is not to say no. It is to know what you are saying yes to." },
+      { type: "h2", text: "Can you connect AI to your medspa EMR?" },
+      { type: "p", text: "Maybe, but do not assume it. Whether an AI tool can work with your EMR depends on what your EMR supports, so check with your EMR vendor before you plan anything. We do not say any AI setup connects to a specific EMR. Get the answer from the vendor, in writing, and have your compliance or legal contact review it." },
+      { type: "h2", text: "What should you ask before AI touches client records?" },
+      { type: "p", text: "Treat it like hiring someone with a key to the file room. Ask these questions before any tool gets access." },
+      { type: "ul", items: [
+        "Does our EMR support connecting outside AI tools, and how does it do that?",
+        "What exactly would the AI be able to see: names, contact details, appointment history, notes, photos?",
+        "Can it only read information, or can it also create and change records?",
+        "Where does the information go once the AI has it, and who else can access it?",
+        "Can we turn access off quickly, and can we see a record of what the AI did?",
+        "Who on our side reviews and approves the setup before it goes live?",
+      ]},
+      { type: "h2", text: "What can AI do without touching the EMR?" },
+      { type: "p", text: "More than most owners expect. A lot of front desk work runs from your answer sheet instead of client records: answering common questions, capturing a consult request and following up with a new lead. That work does not require a connection to your EMR, which makes it a lower-risk place to start. Our answer sheet post shows how to write it.", links: [{ text: "answer sheet", href: "/blog/ai-friday-medspa-answer-sheet" }] },
+      { type: "table", text: "Two ways to start", headers: ["Approach", "What AI sees", "Good first step?"], rows: [
+        ["Works from your answer sheet and lead forms", "Only what a new lead types in, plus the answers you wrote", "Usually yes"],
+        ["Connected to the EMR", "Whatever the connection allows, which you must confirm", "Only after vendor and compliance review"],
+      ]},
+      { type: "h2", text: "What should a person always decide?" },
+      { type: "p", text: "Anything involving medical advice, treatment results, who is a candidate for a treatment, or a client's records stays with your team. AI can hand the question to a person. It should not answer it. This is the same hand-off list we recommend for any AI receptionist." },
+      { type: "h2", text: "What is the pre-connection checklist?" },
+      { type: "table", text: "Run this before any EMR connection", headers: ["Check", "Done when"], rows: [
+        ["EMR support", "Your vendor confirms in writing whether and how outside AI tools are supported"],
+        ["Data scope", "You have a written list of what the AI could see and change"],
+        ["Read or write", "You know whether it can only read, and you have limited it where possible"],
+        ["Compliance review", "Your compliance or legal contact has reviewed the privacy and consent side, including HIPAA questions"],
+        ["Off switch", "You know how to cut access fast and where activity is logged"],
+        ["Hand-offs", "Medical questions and upset clients go to a person"],
+        ["Weekly check", "Someone reads what the AI did each week for the first month"],
+      ]},
+      { type: "p", text: "Privacy rules for client information are for your compliance or legal contact to decide. Do not describe any tool, ours included, as HIPAA compliant, and do not rely on a vendor's marketing line in place of that review." },
+      { type: "h2", text: "Where do you go from here?" },
+      { type: "p", text: "Your Friday homework: send your EMR vendor the six questions above and ask for the answers in writing. In the meantime, you can put AI to work on the parts of the front desk that do not need client records. If you want help mapping what to start with, see our AI consulting and implementation, read how we run medspa marketing, or book a call.", links: [{ text: "AI consulting and implementation", href: "/services/ai-implementation" }, { text: "medspa marketing", href: "/medspa-marketing" }, { text: "book a call", href: "/contact" }] },
+    ],
+    faqs: [
+      { q: "Does AI connect to my medspa's EMR?", a: "It depends on your EMR. Ask your EMR vendor whether it supports outside AI tools and get the answer in writing. We do not claim a connection to any specific EMR." },
+      { q: "Is it safe to give AI access to client records?", a: "That is a question for your compliance or legal contact. Limit what the AI can see, prefer read-only access where possible, and make sure you can switch it off." },
+      { q: "Can AI work for my medspa without the EMR?", a: "Yes. Answering questions, capturing consult requests and following up with new leads can run from your answer sheet and your lead forms without reading client records." },
+      { q: "Should AI answer medical questions from clients?", a: "No. Medical questions, treatment results and who is a candidate should go to your team." },
+      { q: "Who should approve an AI setup in a medspa?", a: "Someone who owns the practice's compliance, plus your legal contact where needed. Have them review it before anything goes live and check the activity weekly after." },
+    ],
+    related: [
+      { href: "/medspa-marketing", label: "Medspa Marketing" },
+      { href: "/blog/ai-friday-medspa-answer-sheet", label: "AI Friday: Write Your Medspa's AI Answer Sheet" },
+      { href: "/blog/ai-friday-medspa-treatment-pages", label: "AI Friday: Using AI to Write Medspa Treatment Pages That Sound Human" },
+      { href: "/services/ai-implementation", label: "AI Consulting & Implementation" },
+      { href: "/contact", label: "Book a Call" },
+    ],
+  },
+  {
     slug: "ai-friday-medspa-treatment-pages",
     title: "AI Friday: Using AI to Write Medspa Treatment Pages That Sound Human",
     metaTitle: "AI Friday: AI Treatment Pages for Medspas That Sound Human",
