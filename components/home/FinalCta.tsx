@@ -1,24 +1,15 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/home/Primitives";
 import { SITE } from "@/lib/site";
 
 /**
- * Closing section. Blue like the hero, with the team's faces so the last
- * thing a visitor sees is real people. Add a photo here when a new team
- * member's headshot is ready.
+ * Closing section. Blue like the hero.
  *
  * One dominant CTA, same label as the nav and hero ("Book with us!"), with
  * pricing, phone, and email as secondary paths. No countdowns, no
  * manufactured scarcity.
  */
 const REASSURANCE = ["Month-to-month, cancel anytime", "New site live in 8 to 10 days", "No long-term contracts"];
-
-const FOUNDERS = [
-  { src: "/founders/anthony.jpg", alt: "Anthony Lopez" },
-  { src: "/founders/derrick.jpg", alt: "Derrick Tamez" },
-  { src: "/founders/kelsey.jpg", alt: "Kelsey Tamez" },
-];
 
 export default function FinalCta() {
   return (
@@ -31,41 +22,15 @@ export default function FinalCta() {
       }}
     >
       <div className="rg-container" style={{ textAlign: "center" }}>
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: "var(--s5)" }}>
-          {FOUNDERS.map((f, i) => (
-            <span
-              key={f.src}
-              className="rg-founder"
-              style={{
-                width: 64,
-                height: 64,
-                borderRadius: "50%",
-                overflow: "hidden",
-                border: "3px solid var(--blue)",
-                boxShadow: "0 0 0 1px rgba(253,248,236,0.5)",
-                marginLeft: i === 0 ? 0 : -14,
-                position: "relative",
-                display: "block",
-              }}
-            >
-              <Image src={f.src} alt={f.alt} fill sizes="64px" style={{ objectFit: "cover", objectPosition: "50% 18%" }} />
-            </span>
-          ))}
-        </div>
-        <p style={{ fontSize: 14, color: "rgba(253,248,236,0.9)", margin: "0 0 var(--s5)" }}>
-          A real person on our team, not a call center.
-        </p>
-
         <h2
           id="final-cta-heading"
           className="rg-display"
           style={{ fontSize: "clamp(42px, 6vw, 88px)", color: "var(--cream)", margin: "0 auto var(--s5)", maxWidth: "16ch" }}
         >
-          Ready to Grow Your Practice?
+          Ready for More Patients?
         </h2>
         <p style={{ fontSize: 17, color: "rgba(253,248,236,0.94)", lineHeight: 1.7, margin: "0 auto var(--s7)", maxWidth: "50ch" }}>
-          Tell us what you&rsquo;re trying to grow. We&rsquo;ll map out the plan on a quick call and can
-          have your new site live in as little as 8 to 10 days.
+          Hop on a quick call. We&rsquo;ll show you what we&rsquo;d fix first.
         </p>
 
         <div

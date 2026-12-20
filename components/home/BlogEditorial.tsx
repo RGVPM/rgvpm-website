@@ -1,18 +1,19 @@
 import Link from "next/link";
-import Icon from "@/components/Icon";
 import { Label, Section } from "@/components/home/Primitives";
+import PostCover from "@/components/PostCover";
 import { POSTS } from "@/lib/posts";
 
+/** The one post the homepage features (owner, 2026-12-17: just the best one). */
+const FEATURED_SLUG = "medspa-seo-show-up-locally";
+
 /**
- * Blog strip, reworked as one lead article plus supporting articles.
- * Every title, excerpt, category and read time is a server-rendered link
- * — nothing is hover-only, so the copy stays crawlable and readable.
+ * Blog strip: one featured article plus a link to the rest. The title,
+ * excerpt, category and read time are a server-rendered link, so the copy
+ * stays crawlable and readable.
  */
 export default function BlogEditorial() {
-  const posts = POSTS.slice(0, 3);
-  if (posts.length === 0) return null;
-
-  const [lead, ...rest] = posts;
+  const lead = POSTS.find((p) => p.slug === FEATURED_SLUG) ?? POSTS[0];
+  if (!lead) return null;
 
   return (
     <Section background="var(--cream)" labelledBy="blog-heading">
@@ -33,9 +34,13 @@ export default function BlogEditorial() {
             <h2
               id="blog-heading"
               className="rg-display"
-              style={{ fontSize: "var(--fs-h2)", color: "var(--navy)", margin: "var(--s4) 0 0" }}
+              style={{
+                fontSize: "var(--fs-h2)",
+                color: "var(--navy)",
+                margin: "var(--s4) 0 0",
+              }}
             >
-              Local Marketing, Made Practical
+              Read This First
             </h2>
           </div>
           <Link
@@ -52,24 +57,11 @@ export default function BlogEditorial() {
           </Link>
         </div>
 
-        <div
-          className="rg-blog-feature"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1.25fr 1fr",
-            gap: "clamp(24px, 3vw, 44px)",
-            alignItems: "stretch",
-          }}
-        >
-          {/* Lead article */}
+        <div>
           <Link
             href={`/blog/${lead.slug}`}
-            className="rg-lead-card"
+            className="rg-lead-card rg-home-feature"
             style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              gap: "var(--s7)",
               background: "var(--navy)",
               borderRadius: "var(--r-lg)",
               padding: "clamp(28px, 3.4vw, 48px)",
@@ -77,7 +69,7 @@ export default function BlogEditorial() {
               color: "inherit",
               position: "relative",
               overflow: "hidden",
-              minHeight: 320,
+              minHeight: 280,
             }}
           >
             <div
@@ -88,148 +80,90 @@ export default function BlogEditorial() {
                 top: "-30%",
                 width: "70%",
                 aspectRatio: "1",
-                background: "radial-gradient(circle, rgba(11,140,235,0.22) 0%, transparent 66%)",
+                background:
+                  "radial-gradient(circle, rgba(11,140,235,0.22) 0%, transparent 66%)",
                 pointerEvents: "none",
               }}
             />
-            <div style={{ position: "relative" }}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                  fontFamily: "var(--font-dm-mono), monospace",
-                  fontSize: 10.5,
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase",
-                  color: "var(--blue-on-dark)",
-                  marginBottom: "var(--s5)",
-                }}
-              >
-                <span
-                  style={{
-                    background: "rgba(11,140,235,0.16)",
-                    border: "1px solid rgba(11,140,235,0.35)",
-                    borderRadius: "var(--r-pill)",
-                    padding: "6px 12px",
-                  }}
-                >
-                  Latest
-                </span>
-                <span style={{ color: "rgba(255,255,255,0.45)" }}>
-                  {lead.category} · {lead.readMinutes} min read
-                </span>
-              </div>
-              <h3
-                className="rg-display"
-                style={{
-                  fontSize: "clamp(26px, 2.8vw, 40px)",
-                  color: "#fff",
-                  margin: "0 0 var(--s4)",
-                  maxWidth: "20ch",
-                }}
-              >
-                {lead.title}
-              </h3>
-              <p
-                style={{
-                  fontSize: 15,
-                  color: "rgba(255,255,255,0.62)",
-                  lineHeight: 1.7,
-                  margin: 0,
-                  maxWidth: "52ch",
-                }}
-              >
-                {lead.excerpt}
-              </p>
-            </div>
-            <span
+            <div
               style={{
                 position: "relative",
-                fontSize: 13.5,
-                fontWeight: 700,
-                color: "var(--blue-on-dark)",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: "var(--s7)",
               }}
             >
-              Read the guide <span aria-hidden="true">→</span>
-            </span>
-          </Link>
-
-          {/* Supporting articles */}
-          <div style={{ display: "grid", gap: "clamp(16px, 2vw, 24px)", alignContent: "stretch" }}>
-            {rest.map((p) => (
-              <Link
-                key={p.slug}
-                href={`/blog/${p.slug}`}
-                className="rg-post-card"
-                style={{
-                  display: "flex",
-                  gap: "var(--s4)",
-                  background: "#fff",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--r-md)",
-                  padding: "clamp(20px, 2.2vw, 28px)",
-                  textDecoration: "none",
-                  color: "inherit",
-                  alignItems: "flex-start",
-                  flex: 1,
-                }}
-              >
-                <span
+              <div>
+                <div
                   style={{
-                    width: 42,
-                    height: 42,
-                    borderRadius: "var(--r-sm)",
-                    background: "var(--cream)",
-                    border: "1px solid var(--border)",
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
+                    gap: 12,
+                    fontFamily: "var(--font-dm-mono), monospace",
+                    fontSize: 10.5,
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                    color: "var(--blue-on-dark)",
+                    marginBottom: "var(--s5)",
                   }}
                 >
-                  <Icon name={p.icon} size={20} color="var(--blue)" />
-                </span>
-                <span style={{ minWidth: 0 }}>
                   <span
                     style={{
-                      display: "block",
-                      fontFamily: "var(--font-dm-mono), monospace",
-                      fontSize: 10,
-                      letterSpacing: "0.12em",
-                      textTransform: "uppercase",
-                      color: "var(--muted)",
-                      marginBottom: 8,
+                      background: "rgba(11,140,235,0.16)",
+                      border: "1px solid rgba(11,140,235,0.35)",
+                      borderRadius: "var(--r-pill)",
+                      padding: "6px 12px",
                     }}
                   >
-                    {p.category} · {p.readMinutes} min
+                    Featured
                   </span>
-                  <span
-                    style={{
-                      display: "block",
-                      fontSize: 16,
-                      fontWeight: 700,
-                      color: "var(--navy)",
-                      lineHeight: 1.35,
-                      marginBottom: 8,
-                    }}
-                  >
-                    {p.title}
+                  <span style={{ color: "rgba(255,255,255,0.45)" }}>
+                    {lead.category} · {lead.readMinutes} min read
                   </span>
-                  <span
-                    style={{
-                      display: "block",
-                      fontSize: 13.5,
-                      color: "var(--muted)",
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    {p.excerpt}
-                  </span>
-                </span>
-              </Link>
-            ))}
-          </div>
+                </div>
+                <h3
+                  className="rg-display"
+                  style={{
+                    fontSize: "clamp(26px, 2.8vw, 40px)",
+                    color: "#fff",
+                    margin: "0 0 var(--s4)",
+                    maxWidth: "20ch",
+                  }}
+                >
+                  {lead.title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: 15,
+                    color: "rgba(255,255,255,0.62)",
+                    lineHeight: 1.7,
+                    margin: 0,
+                    maxWidth: "52ch",
+                  }}
+                >
+                  {lead.excerpt}
+                </p>
+              </div>
+              <span
+                style={{
+                  position: "relative",
+                  fontSize: 13.5,
+                  fontWeight: 700,
+                  color: "var(--blue-on-dark)",
+                }}
+              >
+                Read the guide <span aria-hidden="true">→</span>
+              </span>
+            </div>
+            <span className="rg-home-feature-art">
+              <PostCover
+                slug={lead.slug}
+                category={lead.category}
+                sizes="(max-width: 860px) 100vw, 520px"
+              />
+            </span>
+          </Link>
         </div>
       </div>
     </Section>
