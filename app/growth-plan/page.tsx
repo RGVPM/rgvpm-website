@@ -105,8 +105,8 @@ export default function GrowthPlanPage() {
                 Your calendar shouldn&apos;t <span>depend on luck.</span>
               </h1>
               <p className="gp-sub">
-                We build one marketing system for your practice, then we run it for you. Get found, get chosen, get
-                booked.
+                We build one marketing system for your practice, then we run it for you. On a free growth call,
+                we&apos;ll map how to get you more new patients, more bookings and more repeat visits.
               </p>
               <a href="#gp-form" className="gp-btn gp-hero-cta">
                 Get my free call <span aria-hidden="true">→</span>
