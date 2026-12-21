@@ -21,31 +21,43 @@ import { SEO_VS_ADS_PATH } from "@/lib/costGuides";
  */
 const PAGES_LAST_MODIFIED = "2026-11-21";
 
+/**
+ * The 3-plan pricing (2026-12-17, #156/#157) changed the prices and plan copy on
+ * every page below that reads from PLANS. Their lastmod moves to that day so
+ * search and AI crawlers re-read the new prices instead of the old add-on menu.
+ */
+const PRICING_3_PLANS = "2026-12-17";
+
 /** Pages updated after PAGES_LAST_MODIFIED, with their own date. */
 const PAGE_LAST_MODIFIED: Record<string, string> = {
-  "/": "2026-11-22",
+  "/": "2026-12-20",
   "/about": "2026-11-22",
-  "/pricing": "2026-12-14",
-  [SEO_VS_ADS_PATH]: "2026-12-14",
-  "/medspa-marketing": "2026-12-07",
-  "/growth99-alternatives": "2026-11-22",
-  "/med-spa-marketing-agency-pricing": "2026-11-22",
-  [GUIDE_PATH]: "2026-11-25",
-  ...Object.fromEntries(VS_PAGES.map((v) => [v.path, "2026-11-22"])),
-  "/services/lead-management": "2026-11-22",
+  "/services": PRICING_3_PLANS,
+  "/services/local-seo": PRICING_3_PLANS,
+  "/services/paid-advertising": PRICING_3_PLANS,
+  "/services/google-business-profile": PRICING_3_PLANS,
+  "/services/social-media-newsletter": PRICING_3_PLANS,
+  "/services/lead-management": PRICING_3_PLANS,
+  "/pricing": PRICING_3_PLANS,
+  [SEO_VS_ADS_PATH]: PRICING_3_PLANS,
+  "/medspa-marketing": PRICING_3_PLANS,
+  "/growth99-alternatives": PRICING_3_PLANS,
+  "/med-spa-marketing-agency-pricing": PRICING_3_PLANS,
+  [GUIDE_PATH]: PRICING_3_PLANS,
+  ...Object.fromEntries(VS_PAGES.map((v) => [v.path, PRICING_3_PLANS])),
+  "/digital-marketing-harlingen-tx": PRICING_3_PLANS,
   "/research/texas-med-spa-website-report-2026": "2026-11-22",
   "/scanrank": "2026-11-22",
   "/med-spa-ad-checker": "2026-11-25",
   [FREE_TOOLS_PATH]: "2026-12-01",
   ...Object.fromEntries(FREE_TEMPLATES.map((t) => [templatePath(t.slug), "2026-12-01"])),
   "/areas-we-serve": "2026-11-30",
-  "/bilingual-med-spa-marketing": "2026-12-07",
-  [ES_PATHS.medspa]: "2026-12-07",
-  [ES_PATHS.hub]: "2026-12-07",
-  "/built-by-rgvpm": "2026-11-22",
-  "/company-facts": "2026-11-22",
-  ...Object.fromEntries(TEXAS_CITIES.map((c) => [c.path, c.slug === "mcallen" || c.slug === "brownsville" ? "2026-11-30" : "2026-11-22"])),
-  ...Object.fromEntries(MEDSPA_SERVICE_LIST.map((p) => [p.path, p.slug === "seo" || p.slug === "advertising" ? "2026-12-14" : p.slug === "website" ? "2026-11-25" : "2026-11-22"])),
+  "/bilingual-med-spa-marketing": PRICING_3_PLANS,
+  ...Object.fromEntries(Object.values(ES_PATHS).map((p) => [p, PRICING_3_PLANS])),
+  "/built-by-rgvpm": PRICING_3_PLANS,
+  "/company-facts": PRICING_3_PLANS,
+  ...Object.fromEntries(TEXAS_CITIES.map((c) => [c.path, PRICING_3_PLANS])),
+  ...Object.fromEntries(MEDSPA_SERVICE_LIST.map((p) => [p.path, PRICING_3_PLANS])),
 };
 
 /** Pages with an /es twin (both sides of each pair). */
