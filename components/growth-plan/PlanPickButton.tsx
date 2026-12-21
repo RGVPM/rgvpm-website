@@ -6,7 +6,7 @@ import type { PlanId } from "@/lib/site";
 export const PICK_PLAN_EVENT = "gp:pick-plan";
 
 /**
- * "This one sounds right" on a /growth-plan plan card: pre-selects the plan in
+ * "Choose this plan" on a /growth-plan plan card: pre-selects the plan in
  * the pre-call form and scrolls to it. The form owns the state, so this only
  * sends an event; with JS off it is still a plain link to the form.
  */
@@ -15,10 +15,10 @@ export default function PlanPickButton({ planId, planName, featured }: { planId:
     <a
       href="#gp-form"
       className={featured ? "gp-btn gp-plan-btn" : "gp-btn gp-btn--ghost gp-plan-btn"}
-      aria-label={`${planName} sounds right: go to the form`}
+      aria-label={`Choose ${planName}: go to the form`}
       onClick={() => window.dispatchEvent(new CustomEvent(PICK_PLAN_EVENT, { detail: planId }))}
     >
-      This one sounds right <span aria-hidden="true">→</span>
+      Choose this plan <span aria-hidden="true">→</span>
     </a>
   );
 }

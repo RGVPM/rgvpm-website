@@ -103,11 +103,12 @@ export default function GrowthPlanPage() {
             <div className="gp-hero-copy">
               <p className="gp-eyebrow gp-mono">For aesthetic practice owners</p>
               <h1 className="rg-display gp-h1">
-                Your calendar shouldn&apos;t <span>depend on luck.</span>
+                Build a waitlist, <span>not a wish list.</span>
               </h1>
               <p className="gp-sub">
-                We build one marketing system for your practice, then we run it for you. On a free growth call,
-                we&apos;ll map how to get you more new patients, more bookings and more repeat visits.
+                New patients find you, book on their own and show up, while you&apos;re busy with the one in your chair.
+                We build that system, run it for you and show you which ads filled your calendar. It starts with a free
+                growth call.
               </p>
               <a href="#gp-form" className="gp-btn gp-hero-cta">
                 Get my free call <span aria-hidden="true">→</span>
@@ -177,8 +178,7 @@ export default function GrowthPlanPage() {
                       ))}
                     </ul>
                     <p className="gp-youdo">
-                      <span className="gp-mono">What you do</span>
-                      {p.youDo}
+                      <span className="gp-mono">Your part</span> {p.youDo}
                     </p>
                     <PlanPickButton planId={p.id} planName={p.name} featured={featured} />
                   </li>
