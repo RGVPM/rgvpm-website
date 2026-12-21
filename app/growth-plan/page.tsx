@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What happens on the call?",
-    a: "It's 30 minutes with Derrick or Kelsey, our founders. We look at how your practice gets patients today, talk about what's working and what isn't, and help you pick the plan that fits. We'll come to the call with ideas for your practice.",
+    a: "It's 30 minutes with our team. We look at how your practice gets patients today, talk about what's working and what isn't, and help you pick the plan that fits. We'll come to the call with ideas for your practice.",
   },
   {
     q: "Is it really free?",
@@ -68,9 +68,10 @@ const FAQS = [
 ];
 
 const SYSTEM = [
-  { n: "01", title: "Get found", text: "Your website and Google profile bring people nearby to you." },
-  { n: "02", title: "Get chosen", text: "Ads and reels show people why they should pick you." },
-  { n: "03", title: "Get booked", text: "Every lead gets a fast follow-up until they book." },
+  { n: "01", title: "Get seen", text: "We upgrade your website and Google Business Profile so more people nearby find you." },
+  { n: "02", title: "Bring in leads", text: "Ads on Facebook, Instagram and Google put you in front of people ready to book." },
+  { n: "03", title: "Follow up fast", text: "Automated texts and emails reach every lead right away and keep going until they book. No lead sits there." },
+  { n: "04", title: "Know what works", text: "Monthly numbers on booked and showed appointments, so you see which ads brought in patients." },
 ];
 
 const PAINS = [
@@ -207,7 +208,7 @@ export default function GrowthPlanPage() {
                   <span className="gp-mono">2</span> Pick a time that works
                 </li>
                 <li>
-                  <span className="gp-mono">3</span> Talk with Derrick or Kelsey
+                  <span className="gp-mono">3</span> Book with us
                 </li>
               </ol>
             </div>

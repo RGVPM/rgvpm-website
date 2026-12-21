@@ -496,7 +496,7 @@ function BookStep({ first, last }: { first: string; last: string }) {
       <h2 className="gp-q-title" data-autofocus tabIndex={-1}>
         Last step: pick a time
       </h2>
-      <p className="gp-q-hint">Your free 30-minute call with Derrick or Kelsey. We&apos;ll come with ideas for your practice.</p>
+      <p className="gp-q-hint">Your free 30-minute call with our team. We&apos;ll come with ideas for your practice.</p>
       <Script src="https://api.rgvperformancemarketing.com/js/form_embed.js" strategy="afterInteractive" />
       <iframe src={src} id={BOOKING_ID} title="Book your free 30-minute call" scrolling="no" className="gp-embed" />
       <p className="gp-fine">
