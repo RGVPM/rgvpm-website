@@ -237,18 +237,7 @@ body:has(.gp-root) .lc_text-widget {
     center / 16px no-repeat;
 }
 .is-featured .gp-feats li::before { filter: brightness(1.5); }
-.gp-youdo {
-  margin: auto 0 var(--s4);
-  padding-top: var(--s4);
-  border-top: 1px solid rgba(16, 34, 63, 0.1);
-  font-size: 15px;
-  line-height: 1.45;
-  font-weight: 600;
-}
-.is-featured .gp-youdo { border-top-color: rgba(253, 248, 236, 0.14); }
-.gp-youdo .gp-mono { font-size: 11px; color: var(--muted); margin-right: 6px; font-weight: 400; text-transform: uppercase; }
-.is-featured .gp-youdo .gp-mono { color: rgba(253, 248, 236, 0.65); }
-.gp-plan-btn { width: 100%; }
+.gp-plan-btn { width: 100%; margin-top: auto; }
 .is-featured .gp-btn--ghost { color: var(--cream); }
 .gp-plan-card:not(.is-featured) .gp-btn--ghost:hover { background: var(--cream); }
 .gp-plans-note { margin: var(--s6) 0 0; text-align: center; font-size: 16px; font-weight: 600; color: var(--muted); }

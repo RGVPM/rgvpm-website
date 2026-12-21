@@ -397,7 +397,8 @@ export default function GrowthPlanFlow() {
           <label className="gp-check">
             <input type="checkbox" name="sms_consent" value="yes" />
             <span>
-              OK to text me about my call <span className="gp-opt">(optional)</span>
+              I confirm that I want to receive content from this company using any contact information I provide.{" "}
+              <span className="gp-opt">(optional) Msg &amp; data rates may apply. Reply STOP to opt out.</span>
             </span>
           </label>
           <button type="submit" className="gp-btn" disabled={sending}>

@@ -177,9 +177,6 @@ export default function GrowthPlanPage() {
                         <li key={f}>{f}</li>
                       ))}
                     </ul>
-                    <p className="gp-youdo">
-                      <span className="gp-mono">Your part</span> {p.youDo}
-                    </p>
                     <PlanPickButton planId={p.id} planName={p.name} featured={featured} />
                   </li>
                 );

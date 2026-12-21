@@ -159,7 +159,7 @@ export async function POST(req: NextRequest) {
   if (budget) tags.push(`gp-budget-${budget}`);
   if (challenge) tags.push(`gp-challenge-${challenge}`);
   if (ref) tags.push(`ref-${ref}`);
-  if (b.sms_consent === "yes") tags.push("sms-ok");
+  if (b.sms_consent === "yes") tags.push("sms-ok", "marketing-opt-in");
 
   const note = [
     "Pre-call form (/growth-plan)",
@@ -171,7 +171,7 @@ export async function POST(req: NextRequest) {
     `Monthly ad budget: ${budget ? BUDGET_LABELS[budget] : "-"}`,
     `Biggest challenge: ${challenge ? CHALLENGE_LABELS[challenge] : "-"}`,
     `Anything we should know: ${b.notes || "-"}`,
-    `OK to text about the call: ${b.sms_consent === "yes" ? "yes" : "no"}`,
+    `Marketing opt-in (content by text/email/phone): ${b.sms_consent === "yes" ? "yes" : "no"}`,
     `Source: ${origin}`,
     b.utm_medium || b.utm_content || b.utm_term
       ? `UTM: medium=${b.utm_medium || "-"} content=${b.utm_content || "-"} term=${b.utm_term || "-"}`
