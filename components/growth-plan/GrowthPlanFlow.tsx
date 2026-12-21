@@ -411,7 +411,7 @@ export default function GrowthPlanFlow() {
             )}
           </button>
           <p className="gp-fine">
-            We only use this to set up your call. No spam. See our{" "}
+            We use this to set up your call, and only send marketing if you check the box. No spam. See our{" "}
             <Link href="/privacy" className="gp-link">
               privacy policy
             </Link>
