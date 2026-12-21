@@ -6,6 +6,8 @@
        free-template-lead components/FreeTemplateGate.tsx (unlock form on the four
                          /tools/* templates; "template" is the page slug)
        more-agents       public/daily-vitals.html ("More agents" waitlist on /daily-vitals)
+       growth-plan       components/growth-plan/GrowthPlanFlow.tsx (pre-call form on /growth-plan,
+                         the Meta ads landing page; "qualified" is yes for owner/partner/manager)
      Every field name a form sends must be listed here or Netlify drops it. -->
 <!DOCTYPE html>
 <html><body>
@@ -66,5 +68,31 @@
     <input name="email" type="email" />
     <input name="landing_page" />
     <input name="company" />
+  </form>
+  <form name="growth-plan" data-netlify="true" netlify-honeypot="hp_gp" hidden>
+    <input type="hidden" name="form-name" value="growth-plan" />
+    <input name="role" />
+    <input name="plan" />
+    <input name="budget" />
+    <input name="challenge" />
+    <input name="practice" />
+    <input name="website" />
+    <textarea name="notes"></textarea>
+    <input name="first_name" />
+    <input name="last_name" />
+    <input name="email" type="email" />
+    <input name="phone" type="tel" />
+    <input name="sms_consent" type="checkbox" value="yes" />
+    <input name="qualified" />
+    <input name="ref" />
+    <input name="event_id" />
+    <input name="landing_page" />
+    <input name="referrer" />
+    <input name="utm_source" />
+    <input name="utm_medium" />
+    <input name="utm_campaign" />
+    <input name="utm_term" />
+    <input name="utm_content" />
+    <input name="hp_gp" />
   </form>
 </body></html>

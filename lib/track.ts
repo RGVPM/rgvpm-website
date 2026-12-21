@@ -20,8 +20,13 @@ declare global {
   }
 }
 
-/** Fires a Meta standard event and mirrors it into GA4. */
-export function track(event: string, params: Params = {}): void {
+/**
+ * Fires a Meta standard event and mirrors it into GA4.
+ *
+ * `opts.eventID` is passed to Meta as the event's deduplication ID, so a
+ * matching server-side (Conversions API) event with the same ID counts once.
+ */
+export function track(event: string, params: Params = {}, opts?: { eventID?: string }): void {
   if (typeof window === "undefined") return;
 
   // Strip undefined so neither platform receives empty keys.
@@ -30,7 +35,8 @@ export function track(event: string, params: Params = {}): void {
   ) as Record<string, string | number>;
 
   try {
-    window.fbq?.("track", event, clean);
+    if (opts?.eventID) window.fbq?.("track", event, clean, { eventID: opts.eventID });
+    else window.fbq?.("track", event, clean);
   } catch {
     /* A blocked or half-loaded pixel must never break a CTA click. */
   }
