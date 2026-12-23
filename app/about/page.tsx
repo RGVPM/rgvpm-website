@@ -72,47 +72,6 @@ const LEADERSHIP: TeamMember[] = [
       "At RGV Performance Marketing, Kelsey runs onboarding, client communication, and delivery. When a new client comes on, she is the one mapping out how their systems should fit together, keeping the timeline honest, and making sure nothing gets lost between kickoff and launch. Clients get her directly, not a handoff.",
     ],
   },
-  {
-    id: `${SITE.url}/about#sarah-denham`,
-    first: "Sarah",
-    name: "Sarah Denham",
-    title: "Fractional Chief Growth Officer",
-    initials: "SD",
-    photo: "/founders/sarah.jpg",
-    facts: [
-      "Med spa growth strategy",
-      "The Spa Business Coach",
-      "Aesthetics industry leader",
-      "Speaker: Aesthetic Next, BeautiPHIcation, Twilio SIGNAL",
-    ],
-    bio: [
-      "Sarah has spent her career in the medical aesthetics industry, helping med spa owners grow their practices. As Director of LeadAR at Aesthetic Record, she grew the lead management platform from its 2023 launch into a market leader supporting hundreds of practices. Today, through The Spa Business Coach, she works directly with owners on the strategy behind a growing spa.",
-      "She is a regular speaker in the aesthetics industry, with sessions at Aesthetic Next, the BeautiPHIcation conference, and Twilio SIGNAL.",
-      "As our Fractional Chief Growth Officer, Sarah works alongside Derrick and Kelsey on where RGVPM goes next: sharpening what we offer med spas, building partnerships across the aesthetics industry, and making sure every practice we work with grows right alongside us.",
-    ],
-  },
-];
-
-const SALES_MARKETING: TeamMember[] = [
-  {
-    id: `${SITE.url}/about#anthony-lopez`,
-    first: "Anthony",
-    name: "Anthony Lopez",
-    title: "Director of Marketing",
-    initials: "AL",
-    photo: "/founders/anthony.jpg",
-    facts: [
-      "UTRGV alumnus",
-      "6 years in the beauty industry",
-      "Marketing & social media",
-      "Sales & operations growth",
-    ],
-    bio: [
-      "Anthony graduated from UTRGV and spent the next six years in the Valley's beauty industry at Valley Beauty Supply. He handled marketing and social media there, and helped grow the company's sales and operations along the way.",
-      "That mix is what he brings to our clients. He knows what gets a customer's attention online, and he knows what has to happen behind the counter to turn that attention into sales.",
-      "As Director of Marketing, Anthony leads marketing and social media strategy for our clients. Salons, med spas, and aesthetics businesses get someone who has already sold to their customers.",
-    ],
-  },
 ];
 
 const values = [
@@ -136,7 +95,7 @@ export default function AboutPage() {
             { name: "Home", path: "/" },
             { name: "About", path: "/about" },
           ]),
-          ...[...LEADERSHIP, ...SALES_MARKETING].map((f) => {
+          ...LEADERSHIP.map((f) => {
             const [name, suffix] = f.name.split(", ");
             return {
               "@context": "https://schema.org",
@@ -181,18 +140,6 @@ export default function AboutPage() {
           </ul>
         </PageHero>
 
-        {/* ── Coming soon: the sections below stay in the HTML (so Google still
-             reads them) but are blurred and inert until the new About page is
-             ready. To bring them back, unwrap .rg-soon. ── */}
-        <div className="rg-soon">
-          <div className="rg-soon-pin">
-            <div className="rg-soon-card" role="status">
-              <span className="rg-soon-kicker">New About page</span>
-              <p className="rg-display rg-soon-title">Coming Soon</p>
-              <p className="rg-soon-text">We&rsquo;re putting the finishing touches on this page. Check back shortly.</p>
-            </div>
-          </div>
-          <div className="rg-soon-blur" inert>
         {/* ── The team ─────────────────────────────────────────── */}
         <section aria-labelledby="team-heading" className="rg-svc-band" style={{ background: "#fff" }}>
           <div className="rg-container">
@@ -209,7 +156,6 @@ export default function AboutPage() {
             <TeamGrid
               groups={[
                 { label: "Leadership", members: LEADERSHIP },
-                { label: "Sales & Marketing", members: SALES_MARKETING },
               ]}
             />
 
@@ -329,8 +275,6 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-          </div>
-        </div>
 
         <InnerCTA />
       </main>
