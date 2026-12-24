@@ -849,9 +849,12 @@ body {
 }
 .rg-scroller:has(:focus-visible) .rg-marquee-track { animation-play-state: paused; }
 
-/* Client logo strip: a navy-outlined capsule (the "We handle it" card
-   shape from the social graphics). Per-logo height
-   comes in as --logo-mh so it can be scaled down on small screens. */
+/* Client logo wall (ClientMarquee): two rows of white tiles drifting in
+   opposite directions, edges faded with a mask on the row (not the moving
+   track). Each track holds four copies of its row, so -25% is one copy and
+   the loop is seamless on any screen width. Per-logo height comes in as
+   --logo-mh. Phones get smaller tiles and a shorter loop so the strip
+   visibly moves. */
 .rg-marquee-label {
   font-family: var(--font-dm-mono), ui-monospace, monospace;
   font-size: 11px;
@@ -859,56 +862,66 @@ body {
   text-transform: uppercase;
   color: var(--blue-ink);
   text-align: center;
-  margin: 0 auto 22px;
+  margin: 0 auto 26px;
   padding-bottom: 8px;
   width: fit-content;
   border-bottom: 1.5px solid var(--blue);
 }
-.rg-marquee-capsule {
-  background: #fff;
-  border: 1.5px solid var(--navy);
-  border-radius: 999px;
-  padding: 6px 0;
-  box-shadow: 0 24px 50px -34px rgba(16,34,63,0.45);
+.rg-lw { --tile-w: 216px; --tile-h: 104px; --tile-gap: 16px; --lw-speed: 70s; }
+.rg-lw-row {
   overflow: hidden;
+  padding: 10px 0 14px;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
-.rg-logo-cell {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
+.rg-lw-row + .rg-lw-row { margin-top: 2px; }
+@keyframes rgLwLeft {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-25%, 0, 0); }
+}
+@keyframes rgLwRight {
+  from { transform: translate3d(-25%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+.rg-lw-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: rgLwLeft var(--lw-speed) linear infinite;
+}
+.rg-lw-track[data-dir="right"] { animation-name: rgLwRight; }
+.rg-lw-pass { display: flex; gap: var(--tile-gap); padding-right: var(--tile-gap); }
+.rg-lw-tile {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   flex-shrink: 0;
-  padding: 0 44px;
-  height: 104px;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  padding: 14px 22px;
+  background: #fff;
+  border: 1px solid rgba(16,34,63,0.08);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(16,34,63,0.05), 0 14px 30px -18px rgba(16,34,63,0.28);
   text-decoration: none;
+  transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
 }
-/* Orange dot between logos */
-.rg-logo-cell::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  border-radius: 50%;
-  background: var(--orange);
-  opacity: 0.85;
-}
-.rg-logo-img {
-  height: auto;
+.rg-lw-img {
   width: auto;
-  max-width: 220px;
-  max-height: var(--logo-mh, 66px);
+  height: auto;
+  max-width: 100%;
+  max-height: min(var(--logo-mh, 52px), calc(var(--tile-h) - 28px));
   object-fit: contain;
-  transition: transform var(--t-med) var(--ease);
 }
-.rg-logo-cell:hover .rg-logo-img,
-.rg-logo-cell:focus-visible .rg-logo-img {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .rg-lw-row:hover .rg-lw-track { animation-play-state: paused; }
+  .rg-lw-tile:hover {
+    transform: translateY(-4px);
+    border-color: rgba(11,140,235,0.35);
+    box-shadow: 0 1px 2px rgba(16,34,63,0.05), 0 22px 36px -18px rgba(11,140,235,0.45);
+  }
 }
+.rg-lw-row:has(:focus-visible) .rg-lw-track { animation-play-state: paused; }
 .rg-logo-word {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 24px;
@@ -917,13 +930,23 @@ body {
   white-space: nowrap;
 }
 @media (max-width: 640px) {
-  .rg-hide-sm { display: none; }
   .rg-logo-strip { padding: 36px 0 !important; }
-  .rg-marquee-label { margin-bottom: 16px; }
-  .rg-marquee-capsule { border-radius: 28px; }
-  .rg-logo-cell { padding: 0 26px; height: 84px; gap: 6px; }
-  .rg-logo-img { max-width: 150px; max-height: calc(var(--logo-mh, 66px) * 0.72); }
+  .rg-marquee-label { margin-bottom: 18px; }
+  .rg-lw { --tile-w: 150px; --tile-h: 78px; --tile-gap: 10px; --lw-speed: 38s; }
+  .rg-lw-tile { padding: 10px 14px; border-radius: 16px; }
+  .rg-lw-row { padding: 6px 0 10px; mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
   .rg-logo-word { font-size: 19px; }
+}
+/* Reduce Motion: a still, centered grid of every logo, once. */
+@media (prefers-reduced-motion: reduce) {
+  .rg-lw-row { mask-image: none; -webkit-mask-image: none; overflow: visible; }
+  .rg-lw-track { animation: none !important; width: auto; justify-content: center; }
+  .rg-lw-pass[aria-hidden="true"] { display: none; }
+  .rg-lw-pass { flex-wrap: wrap; justify-content: center; padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+  .rg-lw { --tile-w: 104px; --tile-h: 64px; --tile-gap: 8px; }
+  .rg-lw-tile { padding: 8px 10px; border-radius: 14px; }
 }
 
 /* "The busywork, handled": problem cards with the "We handle it" pill
