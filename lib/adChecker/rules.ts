@@ -113,6 +113,17 @@ const LOOKS =
   "weight|extra pounds|extra weight|pounds|thighs|arms|flab|aging skin|tired eyes|under[- ]eye bags|eye bags|dark circles|" +
   "diabetes|depression|anxiety|insecurit(?:y|ies)|flaws|problem areas?";
 
+/**
+ * Prescription drug names for the "prescription-drugs" rule. check.ts also
+ * matches these loosely in picture text, because OCR on a photo of a vial
+ * often drops or swaps letters ("rZepatide" for tirzepatide).
+ */
+export const RX_DRUGS = [
+  "botox", "dysport", "xeomin", "jeuveau", "daxxify", "letybo",
+  "semaglutide", "tirzepatide", "ozempic", "wegovy", "mounjaro", "zepbound",
+  "rybelsus", "saxenda", "liraglutide", "phentermine",
+];
+
 export const TEXT_RULES: TextRule[] = [
   {
     id: "personal-attributes",
@@ -153,9 +164,7 @@ export const TEXT_RULES: TextRule[] = [
     id: "prescription-drugs",
     title: "Names a prescription drug",
     severity: "high",
-    patterns: [
-      /\b(?:botox|dysport|xeomin|jeuveau|daxxify|letybo|semaglutide|tirzepatide|ozempic|wegovy|mounjaro|zepbound|rybelsus|saxenda|liraglutide|phentermine|glp-?1s?)\b/gi,
-    ],
+    patterns: [new RegExp(`\\b(?:${RX_DRUGS.join("|")}|glp-?1s?)\\b`, "gi")],
     simple: "Your ad names a prescription drug. Only spas with a special license can do that on Meta.",
     reason:
       "These are prescription drugs. Meta's Drugs and Pharmaceuticals policy says ads that promote prescription drugs are only allowed from advertisers who are actively certified by LegitScript or approved through Meta's own review, who include a disclaimer to consult a licensed health professional or get a valid prescription, who finish Meta's onboarding for prescription drugs, and who target only people 18+ in the United States, Canada or New Zealand where they are certified. Meta's page does not list drugs by brand name.",

@@ -4,6 +4,7 @@ import {
   BEFORE_AFTER_HIGH_TOPICS,
   BEFORE_AFTER_RULE,
   RX_CERTIFIED_RULE,
+  RX_DRUGS,
   RX_NOT_CERTIFIED_NOTE,
   PROMO_RULE,
   TEXT_RULES,
@@ -38,7 +39,16 @@ export type AdInput = {
   certified?: boolean;
 };
 
-export type Hit = { ruleId: string; field: AdField; start: number; end: number; text: string; severity: Severity };
+export type Hit = {
+  ruleId: string;
+  field: AdField;
+  start: number;
+  end: number;
+  text: string;
+  severity: Severity;
+  /** For a loose match in picture text: the word we think OCR misread. */
+  means?: string;
+};
 
 export type Flag = {
   id: string;
@@ -50,7 +60,7 @@ export type Flag = {
   fix: string;
   sources: Source[];
   /** The exact words that triggered it, with where they were found. */
-  matches: { field: AdField; text: string }[];
+  matches: { field: AdField; text: string; means?: string }[];
 };
 
 export type Risk = "Low" | "Medium" | "High";
@@ -83,6 +93,7 @@ export function checkAd(input: AdInput): AdReport {
       }
     }
   }
+  raw.push(...looseDrugHits(input.image));
   raw.sort((a, b) => RANK[a.severity] - RANK[b.severity] || b.end - b.start - (a.end - a.start) || a.start - b.start);
   const hits: Hit[] = [];
   for (const h of raw) if (!hits.some((k) => overlaps(k, h))) hits.push(h);
@@ -101,7 +112,7 @@ export function checkAd(input: AdInput): AdReport {
         seen.add(key);
         return true;
       })
-      .map((h) => ({ field: h.field, text: h.text }));
+      .map((h) => ({ field: h.field, text: h.text, means: h.means }));
     if (rule.id === "prescription-drugs") {
       flags.push(
         input.certified
@@ -135,6 +146,40 @@ export function checkAd(input: AdInput): AdReport {
   const grade: Grade = n("high") > 0 || n("medium") > 0 ? "FAIL" : "PASS";
 
   return { risk, grade, flags, hits };
+}
+
+/**
+ * OCR on a photo of a vial or pen often gets a drug name a letter or two
+ * wrong, so an exact match misses it. In picture text only, a word within 1
+ * edit of a drug name (2 for names of 10+ letters) counts as that drug,
+ * reading 0, 1 and 5 as o, l and s.
+ * Names under 6 letters must match exactly to avoid false alarms.
+ */
+function looseDrugHits(text: string): Hit[] {
+  const hits: Hit[] = [];
+  for (const m of text.matchAll(/[a-z0-9]*[a-z][a-z0-9]*/gi)) {
+    if (m.index === undefined || m[0].length < 4) continue;
+    // OCR reads o, l and s as 0, 1 and 5.
+    const word = m[0].toLowerCase().replace(/0/g, "o").replace(/1/g, "l").replace(/5/g, "s");
+    for (const drug of RX_DRUGS) {
+      const max = drug.length >= 10 ? 2 : drug.length >= 6 ? 1 : 0;
+      if (Math.abs(word.length - drug.length) > max) continue;
+      if (editDistance(word, drug) > max) continue;
+      hits.push({ ruleId: "prescription-drugs", field: "image", start: m.index, end: m.index + m[0].length, text: m[0], severity: "high", means: drug });
+      break;
+    }
+  }
+  return hits;
+}
+
+function editDistance(a: string, b: string): number {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
 }
 
 /** Splits a field's text into plain and highlighted pieces for display. */
