@@ -28,6 +28,20 @@ const PAGES_LAST_MODIFIED = "2026-11-21";
  */
 const PRICING_3_PLANS = "2026-12-17";
 
+/** Pages whose meta description was shortened to fit Google's snippet (90-day plan W13). */
+const SNIPPET_PASS_W13 = [
+  "/learn-claude-code",
+  "/claude-code-templates",
+  "/med-spa-ad-checker",
+  "/ai-implementation-mcallen-tx",
+  "/website-design-mission-tx",
+  "/website-design-san-benito-tx",
+  "/website-design-pharr-tx",
+  "/med-spa-marketing-houston-tx",
+  "/med-spa-marketing-dallas-tx",
+  "/services/social-media-newsletter",
+];
+
 /** Pages updated after PAGES_LAST_MODIFIED, with their own date. */
 const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/": "2026-12-20",
@@ -58,6 +72,8 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/company-facts": PRICING_3_PLANS,
   ...Object.fromEntries(TEXAS_CITIES.map((c) => [c.path, PRICING_3_PLANS])),
   ...Object.fromEntries(MEDSPA_SERVICE_LIST.map((p) => [p.path, PRICING_3_PLANS])),
+  // Shorter meta descriptions (90-day plan W13). Listed last so they win over the dates above.
+  ...Object.fromEntries(SNIPPET_PASS_W13.map((path) => [path, "2026-12-28"])),
 };
 
 /** Pages with an /es twin (both sides of each pair). */

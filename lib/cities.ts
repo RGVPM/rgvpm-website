@@ -176,7 +176,7 @@ export const cities: City[] = [
       heroSub:
         "Put AI to work in your McAllen business — capture every lead, respond instantly, and out-operate the competition.",
       description:
-        "AI implementation and business automation for McAllen, TX businesses. AI voice receptionist, instant lead follow-up, and workflow automation from RGV Performance Marketing.",
+        "AI implementation for McAllen, TX businesses: an AI voice receptionist, instant lead follow-up and workflow automation from RGV Performance Marketing.",
       intro: {
         heading: "AI & Automation for McAllen Businesses",
         body: [
@@ -305,7 +305,7 @@ export const cities: City[] = [
       heroSub:
         "Fast, mobile-first websites for Mission businesses — built to rank on Google and turn local searches into booked customers.",
       description:
-        "Professional website design in Mission, TX. Fast, mobile-first, SEO-ready websites built for a growing Valley community. Custom-quoted by RGV Performance Marketing.",
+        "Website design in Mission, TX: fast, mobile-first, SEO-ready websites built for a growing Valley community. Custom-quoted by RGV Performance Marketing.",
       intro: {
         heading: "Websites Built for Mission Businesses",
         body: [
@@ -369,7 +369,7 @@ export const cities: City[] = [
       heroSub:
         "Fast, mobile-first websites for San Benito businesses — built to rank on Google and turn your community into loyal customers.",
       description:
-        "Professional website design in San Benito, TX. Fast, mobile-first, SEO-ready websites for a close-knit Valley community. Custom-quoted by RGV Performance Marketing.",
+        "Website design in San Benito, TX: fast, mobile-first, SEO-ready websites for a close-knit Valley community. Custom-quoted by RGV Performance Marketing.",
       intro: {
         heading: "Websites Built for San Benito Businesses",
         body: [
@@ -401,7 +401,7 @@ export const cities: City[] = [
       heroSub:
         "Websites for Pharr businesses built to load fast, rank locally, and turn a major Valley commerce hub into customers.",
       description:
-        "Professional website design in Pharr, TX. Fast, mobile-first, SEO-ready websites built for a busy commerce and logistics hub. Custom-quoted by RGV Performance Marketing.",
+        "Website design in Pharr, TX: fast, mobile-first, SEO-ready websites for a busy commerce and logistics hub. Custom-quoted by RGV Performance Marketing.",
       intro: {
         heading: "Websites Built for Pharr Businesses",
         body: [

@@ -124,7 +124,7 @@ export const TEXAS_CITIES: TexasCity[] = [
     metroName: "Houston-Pasadena-The Woodlands",
     metaTitle: "Med Spa Marketing in Houston, TX",
     metaDescription:
-      "Med spa marketing for Houston practices: website, Google, social and ads, run remotely from Harlingen, Texas. Published prices, month-to-month, Texas rules built in.",
+      "Houston med spa marketing: website, Google, social and ads, run remotely from Harlingen, TX. Published prices, month-to-month, Texas rules built in.",
     keywordCluster: [
       "med spa marketing houston",
       "medspa marketing houston tx",
@@ -186,7 +186,7 @@ export const TEXAS_CITIES: TexasCity[] = [
     metroName: "Dallas-Fort Worth-Arlington",
     metaTitle: "Med Spa Marketing in Dallas, TX",
     metaDescription:
-      "Med spa marketing for Dallas-Fort Worth practices: website, Google, social and ads, run remotely from Harlingen, Texas. Published prices and month-to-month plans.",
+      "Med spa marketing for Dallas-Fort Worth practices: website, Google, social and ads, run remotely from Harlingen, TX. Published prices, month-to-month.",
     keywordCluster: [
       "med spa marketing dallas",
       "medspa marketing dallas tx",

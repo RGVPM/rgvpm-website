@@ -20,7 +20,7 @@ const url = canonical(path);
 export const metadata: Metadata = {
   title: "Free AI Inbox Agent + Claude Code Starter Kit",
   description:
-    "A free AI agent that reviews your Gmail every morning at 8 and emails you what needs a reply. Set up in 10 minutes, no coding. Plus Claude Code templates, a cheat sheet, and a 5-day email course.",
+    "A free AI agent that checks your Gmail every morning at 8 and emails you what needs a reply. 10-minute setup, no coding. Plus Claude Code templates.",
   alternates: { canonical: url },
   keywords: ["claude code templates", "claude.md template", "claude code cheat sheet", "claude code best practices"],
   ...socialMeta({

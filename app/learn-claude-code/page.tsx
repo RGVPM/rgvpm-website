@@ -21,7 +21,7 @@ const url = canonical(path);
 export const metadata: Metadata = {
   title: "Learn Claude Code & Codex 1-on-1 | AI Build Sessions",
   description:
-    "Learn Claude Code and Codex by building a real tool for your business, one-on-one. Remote or in person in the Rio Grande Valley. No coding background needed. You keep everything you build.",
+    "Learn Claude Code and Codex one-on-one by building a real tool for your business. Remote or in person in the Rio Grande Valley. No coding needed.",
   alternates: { canonical: url },
   keywords: ["learn claude code", "claude code course", "claude code training", "codex tutorial", "build ai agents", "ai coaching"],
   ...socialMeta({
