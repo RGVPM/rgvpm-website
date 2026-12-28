@@ -12,7 +12,7 @@ const path = "/med-spa-ad-checker";
 const url = canonical(path);
 const title = "Med Spa Ad Checker: Will Meta Reject Your Ad?";
 const description =
-  "Free Med Spa Ad Checker. Add your Facebook or Instagram ad, tap Grade, and get a simple PASS or FAIL with why and how to fix it. Runs in your browser. No email needed.";
+  "Free Med Spa Ad Checker. Add your Facebook or Instagram ad, tap Grade, and get PASS or FAIL with why and how to fix it. Runs in your browser, no email.";
 
 export const metadata: Metadata = {
   title,

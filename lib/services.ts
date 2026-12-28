@@ -483,7 +483,7 @@ export const services: Service[] = [
     ],
     metaTitle: "Social Media Management & Newsletter Marketing",
     metaDescription:
-      "Consistent social content and a monthly newsletter your customers actually read. Social planner, scheduling, and bilingual content from RGV Performance Marketing.",
+      "Social content and a monthly newsletter your customers actually read. Planning, scheduling and bilingual content from RGV Performance Marketing.",
     primaryKeyword: "social media management",
     keywordCluster: [
       "social media management",
