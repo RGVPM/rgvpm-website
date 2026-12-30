@@ -3,10 +3,9 @@ import ClientMarquee from "@/components/ClientMarquee";
 
 export function IndustryStrip() {
   return (
+    // Full width on purpose: the logo rows run edge to edge.
     <section className="rg-logo-strip" style={{ padding: "52px 0 60px", background: "var(--cream)" }}>
-      <div style={{ maxWidth: 1140, margin: "0 auto", padding: "0 24px" }}>
-        <ClientMarquee />
-      </div>
+      <ClientMarquee />
     </section>
   );
 }
